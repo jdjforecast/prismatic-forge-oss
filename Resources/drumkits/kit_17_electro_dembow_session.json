@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "electro_dembow_session",
+ "name": "Electro Dembow Session",
+ "kick": {
+  "startHz": 565.685,
+  "endHz": 50,
+  "pitchDecayMs": 20,
+  "bodyDecayMs": 300,
+  "drive": 0.8,
+  "click": 0.85
+ },
+ "snare": {
+  "mode": "clap",
+  "toneHz": 230,
+  "noiseMix": 0.65,
+  "decayMs": 130,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 9200,
+  "closedDecayMs": 32,
+  "openDecayMs": 249.6
+ },
+ "perc": {
+  "mode": "tom",
+  "freqHz": 200,
+  "ratio": 2.76,
+  "decayMs": 180
+ }
+}

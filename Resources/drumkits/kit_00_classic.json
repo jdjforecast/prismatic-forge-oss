@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "classic",
+ "name": "Classic",
+ "kick": {
+  "startHz": 180,
+  "endHz": 45,
+  "pitchDecayMs": 35,
+  "bodyDecayMs": 320,
+  "drive": 0.4,
+  "click": 0.5
+ },
+ "snare": {
+  "mode": "snare",
+  "toneHz": 195,
+  "noiseMix": 0.65,
+  "decayMs": 240,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 7500,
+  "closedDecayMs": 45,
+  "openDecayMs": 350
+ },
+ "perc": {
+  "mode": "bell",
+  "freqHz": 840,
+  "ratio": 2.76,
+  "decayMs": 500
+ }
+}

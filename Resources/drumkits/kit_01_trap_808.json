@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "trap_808",
+ "name": "Trap 808",
+ "kick": {
+  "startHz": 150,
+  "endHz": 41,
+  "pitchDecayMs": 55,
+  "bodyDecayMs": 900,
+  "drive": 0.3,
+  "click": 0.2
+ },
+ "snare": {
+  "mode": "snare",
+  "toneHz": 200,
+  "noiseMix": 0.65,
+  "decayMs": 180,
+  "noiseHpHz": 4200
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 8200,
+  "closedDecayMs": 32,
+  "openDecayMs": 300
+ },
+ "perc": {
+  "mode": "bell",
+  "freqHz": 540,
+  "ratio": 1.48,
+  "decayMs": 320
+ }
+}

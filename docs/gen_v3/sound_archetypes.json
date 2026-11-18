@@ -1,0 +1,1071 @@
+{
+  "schema_version": "3.0.0",
+  "$comment": "Per-category synthesis archetypes. Numbers are either fixed values or {min, default, max}. Params use canonical keys from dna_param_map.json.",
+  "legacy_ids": {
+    "drums.hat": "drums.hat_closed",
+    "cymbals.crash": "drums.cymbal",
+    "cymbals.ride": "drums.cymbal",
+    "basses.drill_808": "basses.bass_808",
+    "pads.ambient_fdn_pad": "pads.ambient_pad",
+    "pads.vocal_chiff_pad": "pads.vocal_pad",
+    "synths.hypersaw_lead": "synths.supersaw_lead",
+    "synths.sync_solo_lead": "synths.sync_lead",
+    "plucks.kalimba_fm_pluck": "plucks.fm_pluck",
+    "plucks.trance_pluck": "plucks.saw_pluck",
+    "bells.fm_metallic_bell": "bells.fm_bell",
+    "bells.chime_shimmer": "bells.chime"
+  },
+  "categories": {
+    "drums": {
+      "kick": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "kick",
+          "pitch_drop_st": {
+            "min": 12,
+            "default": 36,
+            "max": 60
+          },
+          "pitch_decay_ms": {
+            "min": 10,
+            "default": 30,
+            "max": 80
+          },
+          "end_hz": {
+            "min": 38,
+            "default": 48,
+            "max": 60
+          },
+          "decay_ms": {
+            "min": 150,
+            "default": 350,
+            "max": 1500
+          },
+          "click": {
+            "min": 0,
+            "default": 0.4,
+            "max": 1
+          },
+          "drive": {
+            "min": 0,
+            "default": 0.3,
+            "max": 1
+          },
+          "stereo_width": 0
+        },
+        "guards": [
+          "kick_attack",
+          "sub_mono"
+        ]
+      },
+      "snare": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "snare",
+          "tone_hz": {
+            "min": 150,
+            "default": 195,
+            "max": 280
+          },
+          "noise_mix": {
+            "min": 0.3,
+            "default": 0.65,
+            "max": 0.9
+          },
+          "decay_ms": {
+            "min": 80,
+            "default": 220,
+            "max": 400
+          },
+          "hp_hz": {
+            "min": 1500,
+            "default": 4500,
+            "max": 8000
+          },
+          "noise_color": "white"
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "clap": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "clap",
+          "decay_ms": {
+            "min": 100,
+            "default": 180,
+            "max": 400
+          },
+          "hp_hz": {
+            "min": 600,
+            "default": 800,
+            "max": 2000
+          },
+          "stereo_width": {
+            "min": 0,
+            "default": 0.45,
+            "max": 0.8
+          }
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "rim": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "rim",
+          "tone_hz": {
+            "min": 700,
+            "default": 840,
+            "max": 1800
+          },
+          "decay_ms": {
+            "min": 20,
+            "default": 60,
+            "max": 150
+          }
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "hat_closed": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "hat_closed",
+          "hp_hz": {
+            "min": 6000,
+            "default": 7500,
+            "max": 11000
+          },
+          "decay_ms": {
+            "min": 15,
+            "default": 45,
+            "max": 90
+          },
+          "metal_tune": {
+            "min": 0.6,
+            "default": 1.0,
+            "max": 1.6
+          },
+          "choke": true
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "hat_open": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "hat_open",
+          "hp_hz": {
+            "min": 6000,
+            "default": 7500,
+            "max": 11000
+          },
+          "decay_ms": {
+            "min": 150,
+            "default": 350,
+            "max": 900
+          },
+          "metal_tune": {
+            "min": 0.6,
+            "default": 1.0,
+            "max": 1.6
+          }
+        },
+        "guards": []
+      },
+      "tom": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "tom",
+          "tone_hz": {
+            "min": 60,
+            "default": 110,
+            "max": 300
+          },
+          "pitch_drop_st": {
+            "min": 0,
+            "default": 7,
+            "max": 24
+          },
+          "decay_ms": {
+            "min": 100,
+            "default": 300,
+            "max": 800
+          }
+        },
+        "guards": [
+          "kick_attack"
+        ]
+      },
+      "shaker": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "shaker",
+          "hp_hz": {
+            "min": 3000,
+            "default": 6000,
+            "max": 10000
+          },
+          "decay_ms": {
+            "min": 20,
+            "default": 60,
+            "max": 150
+          }
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "perc_bell": {
+        "engine": "drum_voice",
+        "params": {
+          "drum_mode": "bell",
+          "tone_hz": {
+            "min": 300,
+            "default": 840,
+            "max": 3000
+          },
+          "fm_ratio": {
+            "min": 1.4,
+            "default": 2.76,
+            "max": 3.5
+          },
+          "decay_ms": {
+            "min": 100,
+            "default": 500,
+            "max": 2000
+          }
+        },
+        "guards": []
+      },
+      "cymbal": {
+        "engine": "drum_voice",
+        "status": "later",
+        "fallback": "drums.hat_open",
+        "params": {
+          "drum_mode": "cymbal",
+          "cymbal_type": "crash",
+          "decay_ms": {
+            "min": 400,
+            "default": 2500,
+            "max": 4500
+          },
+          "hp_hz": {
+            "min": 3000,
+            "default": 6000,
+            "max": 9000
+          },
+          "stereo_width": {
+            "min": 0.5,
+            "default": 0.9,
+            "max": 1.0
+          }
+        },
+        "guards": []
+      }
+    },
+    "basses": {
+      "sub_bass": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "legato",
+          "osc_wave": "sine",
+          "cutoff_hz": {
+            "min": 120,
+            "default": 180,
+            "max": 400
+          },
+          "drive": {
+            "min": 0,
+            "default": 0.2,
+            "max": 0.5
+          },
+          "glide_ms": {
+            "min": 0,
+            "default": 20,
+            "max": 120
+          },
+          "mono": true,
+          "unison": 1
+        },
+        "guards": [
+          "sub_mono",
+          "piercing"
+        ]
+      },
+      "bass_808": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "legato",
+          "osc_wave": "sine",
+          "drive": {
+            "min": 0.3,
+            "default": 0.7,
+            "max": 1.0
+          },
+          "drive_model": "hard",
+          "decay_ms": {
+            "min": 400,
+            "default": 1200,
+            "max": 3000
+          },
+          "pitch_drop_st": {
+            "min": 0,
+            "default": 12,
+            "max": 24
+          },
+          "pitch_decay_ms": {
+            "min": 10,
+            "default": 40,
+            "max": 120
+          },
+          "glide_ms": {
+            "min": 0,
+            "default": 80,
+            "max": 200
+          },
+          "pitch_bend_range_st": 24,
+          "mono": true,
+          "unison": 1
+        },
+        "guards": [
+          "sub_mono",
+          "kick_attack"
+        ]
+      },
+      "reese_bass": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "mono",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 2,
+            "default": 3,
+            "max": 5
+          },
+          "detune": {
+            "min": 0.2,
+            "default": 0.35,
+            "max": 0.6
+          },
+          "cutoff_hz": {
+            "min": 300,
+            "default": 900,
+            "max": 3000
+          },
+          "sub_level": {
+            "min": 0.3,
+            "default": 0.6,
+            "max": 0.9
+          },
+          "chorus": {
+            "min": 0,
+            "default": 0.3,
+            "max": 0.6
+          },
+          "mono": true
+        },
+        "guards": [
+          "sub_mono",
+          "mud"
+        ]
+      },
+      "pluck_bass": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "mono",
+          "osc_wave": "saw",
+          "cutoff_hz": {
+            "min": 200,
+            "default": 500,
+            "max": 2000
+          },
+          "filter_env_amount": {
+            "min": 0.4,
+            "default": 0.75,
+            "max": 1.0
+          },
+          "filter_env_decay_ms": {
+            "min": 90,
+            "default": 150,
+            "max": 220
+          },
+          "resonance": {
+            "min": 0.1,
+            "default": 0.4,
+            "max": 0.6
+          },
+          "sub_level": {
+            "min": 0.2,
+            "default": 0.5,
+            "max": 0.8
+          },
+          "mono": true
+        },
+        "guards": [
+          "sub_mono",
+          "transient"
+        ]
+      },
+      "acid_bass": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "legato",
+          "osc_wave": "saw",
+          "filter_model": "diode",
+          "cutoff_hz": {
+            "min": 200,
+            "default": 600,
+            "max": 3000
+          },
+          "resonance": {
+            "min": 0.5,
+            "default": 0.75,
+            "max": 0.95
+          },
+          "filter_env_amount": {
+            "min": 0.4,
+            "default": 0.7,
+            "max": 1.0
+          },
+          "filter_env_decay_ms": {
+            "min": 80,
+            "default": 200,
+            "max": 600
+          },
+          "glide_ms": {
+            "min": 20,
+            "default": 60,
+            "max": 120
+          },
+          "drive": {
+            "min": 0.1,
+            "default": 0.4,
+            "max": 0.8
+          },
+          "mono": true
+        },
+        "guards": [
+          "sub_mono"
+        ]
+      },
+      "growl_bass": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "mono",
+          "osc_wave": "wavetable",
+          "fm_amount": {
+            "min": 0.3,
+            "default": 0.6,
+            "max": 1.0
+          },
+          "filter_model": "formant",
+          "drive": {
+            "min": 0.5,
+            "default": 0.8,
+            "max": 1.0
+          },
+          "drive_model": "fold",
+          "trance_gate": {
+            "min": 0,
+            "default": 0.3,
+            "max": 0.7
+          },
+          "mono": true
+        },
+        "guards": [
+          "sub_mono",
+          "piercing"
+        ]
+      }
+    },
+    "pads": {
+      "warm_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 3,
+            "default": 5,
+            "max": 7
+          },
+          "detune": {
+            "min": 0.2,
+            "default": 0.35,
+            "max": 0.5
+          },
+          "attack_ms": {
+            "min": 200,
+            "default": 600,
+            "max": 2000
+          },
+          "release_ms": {
+            "min": 800,
+            "default": 1800,
+            "max": 4000
+          },
+          "cutoff_hz": {
+            "min": 600,
+            "default": 1500,
+            "max": 4000
+          },
+          "analog_drift": {
+            "min": 0.1,
+            "default": 0.3,
+            "max": 0.5
+          }
+        },
+        "guards": [
+          "mud",
+          "piercing"
+        ]
+      },
+      "ambient_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "wavetable",
+          "unison": 7,
+          "attack_ms": {
+            "min": 600,
+            "default": 1200,
+            "max": 1800
+          },
+          "release_ms": {
+            "min": 1200,
+            "default": 2500,
+            "max": 3500
+          },
+          "reverb_send": {
+            "min": 0.4,
+            "default": 0.7,
+            "max": 0.9
+          },
+          "cutoff_hz": {
+            "min": 800,
+            "default": 2500,
+            "max": 8000
+          }
+        },
+        "guards": [
+          "mud"
+        ]
+      },
+      "supersaw_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": 7,
+          "detune": {
+            "min": 0.4,
+            "default": 0.65,
+            "max": 0.8
+          },
+          "trance_gate": {
+            "min": 0,
+            "default": 0.5,
+            "max": 1.0
+          },
+          "cutoff_hz": {
+            "min": 2000,
+            "default": 6000,
+            "max": 12000
+          },
+          "attack_ms": {
+            "min": 5,
+            "default": 40,
+            "max": 300
+          }
+        },
+        "guards": [
+          "mud",
+          "piercing"
+        ]
+      },
+      "vocal_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "filter_model": "formant",
+          "vowel": "o",
+          "sidechain_duck": {
+            "min": 0.3,
+            "default": 0.8,
+            "max": 1.0
+          },
+          "attack_ms": {
+            "min": 100,
+            "default": 400,
+            "max": 1200
+          }
+        },
+        "guards": [
+          "mud"
+        ]
+      },
+      "brass_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 2,
+            "default": 4,
+            "max": 7
+          },
+          "detune": {
+            "min": 0.2,
+            "default": 0.4,
+            "max": 0.6
+          },
+          "filter_env_amount": {
+            "min": 0.2,
+            "default": 0.4,
+            "max": 0.7
+          },
+          "attack_ms": {
+            "min": 40,
+            "default": 120,
+            "max": 400
+          },
+          "cutoff_hz": {
+            "min": 800,
+            "default": 2500,
+            "max": 6000
+          }
+        },
+        "guards": [
+          "mud",
+          "piercing"
+        ]
+      },
+      "string_pad": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 3,
+            "default": 5,
+            "max": 7
+          },
+          "detune": {
+            "min": 0.1,
+            "default": 0.25,
+            "max": 0.4
+          },
+          "attack_ms": {
+            "min": 150,
+            "default": 500,
+            "max": 1500
+          },
+          "cutoff_hz": {
+            "min": 600,
+            "default": 1400,
+            "max": 4000
+          },
+          "wow_flutter": {
+            "min": 0,
+            "default": 0.2,
+            "max": 0.5
+          }
+        },
+        "guards": [
+          "mud",
+          "piercing"
+        ]
+      }
+    },
+    "synths": {
+      "saw_lead": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "mono",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 1,
+            "default": 3,
+            "max": 5
+          },
+          "cutoff_hz": {
+            "min": 1500,
+            "default": 4000,
+            "max": 12000
+          },
+          "drive": {
+            "min": 0.2,
+            "default": 0.6,
+            "max": 0.9
+          },
+          "glide_ms": {
+            "min": 0,
+            "default": 30,
+            "max": 120
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      },
+      "supersaw_lead": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": 7,
+          "detune": {
+            "min": 0.4,
+            "default": 0.65,
+            "max": 0.8
+          },
+          "filter_model": "ladder",
+          "cutoff_hz": {
+            "min": 2000,
+            "default": 6000,
+            "max": 14000
+          },
+          "drive": {
+            "min": 0.3,
+            "default": 0.7,
+            "max": 0.9
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      },
+      "mono_lead": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "legato",
+          "osc_wave": "saw",
+          "filter_model": "ladder",
+          "resonance": {
+            "min": 0.2,
+            "default": 0.5,
+            "max": 0.8
+          },
+          "glide_ms": {
+            "min": 30,
+            "default": 90,
+            "max": 200
+          },
+          "drive": {
+            "min": 0.4,
+            "default": 0.8,
+            "max": 1.0
+          },
+          "delay_send": {
+            "min": 0.2,
+            "default": 0.4,
+            "max": 0.6
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      },
+      "sync_lead": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "legato",
+          "osc_wave": "saw",
+          "osc_sync": true,
+          "glide_ms": {
+            "min": 20,
+            "default": 60,
+            "max": 150
+          },
+          "delay_send": {
+            "min": 0.2,
+            "default": 0.4,
+            "max": 0.6
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      },
+      "poly_stab": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 1,
+            "default": 3,
+            "max": 5
+          },
+          "filter_env_amount": {
+            "min": 0.3,
+            "default": 0.6,
+            "max": 0.9
+          },
+          "filter_env_decay_ms": {
+            "min": 80,
+            "default": 180,
+            "max": 400
+          },
+          "decay_ms": {
+            "min": 100,
+            "default": 250,
+            "max": 600
+          },
+          "sustain": {
+            "min": 0,
+            "default": 0.1,
+            "max": 0.4
+          }
+        },
+        "guards": [
+          "transient",
+          "mud"
+        ]
+      }
+    },
+    "keys": {
+      "rhodes": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "sine",
+          "fm_amount": {
+            "min": 0.15,
+            "default": 0.3,
+            "max": 0.5
+          },
+          "fm_ratio": 1.0,
+          "decay_ms": {
+            "min": 800,
+            "default": 2000,
+            "max": 4000
+          },
+          "tremolo_rate_hz": {
+            "min": 0,
+            "default": 4.5,
+            "max": 7
+          }
+        },
+        "guards": [
+          "mud"
+        ],
+        "note": "FM tine approximation"
+      },
+      "organ_stab": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "square",
+          "osc_b_octave": 1,
+          "attack_ms": {
+            "min": 1,
+            "default": 3,
+            "max": 10
+          },
+          "decay_ms": {
+            "min": 100,
+            "default": 300,
+            "max": 800
+          },
+          "sustain": {
+            "min": 0,
+            "default": 0.3,
+            "max": 1.0
+          }
+        },
+        "guards": [
+          "mud"
+        ]
+      },
+      "piano_chop": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "triangle",
+          "fm_amount": {
+            "min": 0.05,
+            "default": 0.15,
+            "max": 0.3
+          },
+          "decay_ms": {
+            "min": 300,
+            "default": 600,
+            "max": 1500
+          },
+          "wow_flutter": {
+            "min": 0,
+            "default": 0.2,
+            "max": 0.4
+          }
+        },
+        "guards": [
+          "mud",
+          "transient"
+        ],
+        "note": "synthesized approximation; a sampled piano layer comes from the SAMPLE tab"
+      }
+    },
+    "plucks": {
+      "saw_pluck": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "unison": {
+            "min": 1,
+            "default": 3,
+            "max": 7
+          },
+          "filter_env_amount": {
+            "min": 0.4,
+            "default": 0.7,
+            "max": 1.0
+          },
+          "filter_env_decay_ms": {
+            "min": 60,
+            "default": 120,
+            "max": 250
+          },
+          "decay_ms": {
+            "min": 80,
+            "default": 150,
+            "max": 400
+          },
+          "sustain": 0,
+          "delay_send": {
+            "min": 0,
+            "default": 0.4,
+            "max": 0.6
+          }
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "fm_pluck": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "sine",
+          "fm_amount": {
+            "min": 0.2,
+            "default": 0.4,
+            "max": 0.7
+          },
+          "fm_ratio": {
+            "min": 1.0,
+            "default": 2.0,
+            "max": 3.5
+          },
+          "decay_ms": {
+            "min": 100,
+            "default": 180,
+            "max": 400
+          },
+          "sustain": 0
+        },
+        "guards": [
+          "transient"
+        ]
+      },
+      "string_pluck": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "saw",
+          "cutoff_hz": {
+            "min": 800,
+            "default": 2500,
+            "max": 6000
+          },
+          "filter_env_amount": {
+            "min": 0.5,
+            "default": 0.8,
+            "max": 1.0
+          },
+          "filter_env_decay_ms": {
+            "min": 40,
+            "default": 90,
+            "max": 200
+          },
+          "decay_ms": {
+            "min": 120,
+            "default": 200,
+            "max": 500
+          },
+          "sustain": 0
+        },
+        "guards": [
+          "transient"
+        ],
+        "note": "guitar / koto / pizzicato approximation"
+      }
+    },
+    "bells": {
+      "fm_bell": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "sine",
+          "fm_amount": {
+            "min": 0.3,
+            "default": 0.6,
+            "max": 0.9
+          },
+          "fm_ratio": {
+            "min": 1.4,
+            "default": 2.756,
+            "max": 3.5
+          },
+          "decay_ms": {
+            "min": 600,
+            "default": 1500,
+            "max": 4000
+          },
+          "reverb_send": {
+            "min": 0.2,
+            "default": 0.5,
+            "max": 0.8
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      },
+      "chime": {
+        "engine": "synth_voice",
+        "params": {
+          "voice_mode": "poly",
+          "osc_wave": "sine",
+          "filter_model": "comb",
+          "fm_amount": {
+            "min": 0.1,
+            "default": 0.3,
+            "max": 0.5
+          },
+          "decay_ms": {
+            "min": 800,
+            "default": 2000,
+            "max": 5000
+          },
+          "reverb_send": {
+            "min": 0.5,
+            "default": 0.75,
+            "max": 0.9
+          }
+        },
+        "guards": [
+          "piercing"
+        ]
+      }
+    }
+  }
+}

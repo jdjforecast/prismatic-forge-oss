@@ -1,0 +1,258 @@
+{
+  "schema_version": "3.0.0",
+  "$comment": "Rewritten from generator_drift_rules.json v2.0.0. The maintainer's variant deltas and guard thresholds are kept unless a note says otherwise.",
+  "pipeline": [
+    "parse_prompt",
+    "resolve_dna",
+    "pick_archetype",
+    "map_dna_to_params",
+    "apply_anchor_params",
+    "make_variants",
+    "run_guards",
+    "diversity_check",
+    "loudness_match",
+    "emit_patches"
+  ],
+  "invariants": {
+    "$comment": "Never changed by variants or jitter. User Locks (lockGroup) are added on top.",
+    "locked_params": [
+      "filter_model",
+      "osc_wave",
+      "voice_mode",
+      "drum_mode",
+      "osc_sync",
+      "cymbal_type"
+    ],
+    "per_category": {
+      "drums": {
+        "stereo_width_max": 0.0,
+        "applies_to": [
+          "kick",
+          "tom"
+        ]
+      },
+      "basses": {
+        "mono": true
+      }
+    },
+    "attack_ms_max_for": {
+      "drums": 2.0,
+      "plucks": 5.0
+    }
+  },
+  "jitter": {
+    "distribution": "uniform",
+    "base": 0.1,
+    "max": 0.25,
+    "mutate_slider_scales": true,
+    "rng": "pcg32 or splitmix64 implemented in project code (std::uniform_real_distribution is not identical across standard libraries)",
+    "seed": "hash(normalized_prompt) xor reroll_counter; stored in the patch so a variant can be rebuilt exactly",
+    "applies_to": "continuous canonical params only, as a fraction of each param's archetype range"
+  },
+  "variants": {
+    "A": {
+      "name": "Direct match",
+      "dna_deltas": {},
+      "param_multipliers": {},
+      "jitter_scale": 0.0
+    },
+    "B": {
+      "name": "Darker / atmospheric",
+      "dna_deltas": {
+        "brightness": -0.25,
+        "warmth": 0.2,
+        "space_decay": 0.3,
+        "drive_level": -0.15
+      },
+      "param_multipliers": {
+        "cutoff_hz": 0.65
+      },
+      "jitter_scale": 0.5
+    },
+    "C": {
+      "name": "Aggressive / punchy",
+      "dna_deltas": {
+        "transient_snap": 0.25,
+        "drive_level": 0.35,
+        "brightness": 0.15,
+        "space_decay": -0.2,
+        "pitch_env_depth": 0.2
+      },
+      "param_multipliers": {},
+      "jitter_scale": 0.5
+    },
+    "D": {
+      "name": "Experimental / warped",
+      "dna_deltas": {
+        "metallic_inharmonicity": 0.4,
+        "motion_rate": 0.35,
+        "stereo_spread": 0.3,
+        "drive_level": 0.25
+      },
+      "param_multipliers": {},
+      "jitter_scale": 1.0
+    }
+  },
+  "category_weights": {
+    "$comment": "Multiplies variant dna_deltas per category so 'darker' does not ruin a hat or put reverb on an 808.",
+    "drums": {
+      "space_decay": 0.4,
+      "stereo_spread": 0.0,
+      "brightness": 0.5
+    },
+    "basses": {
+      "space_decay": 0.2,
+      "stereo_spread": 0.3
+    },
+    "default": {}
+  },
+  "render": {
+    "sample_rate": 48000,
+    "block_size": 512,
+    "velocity": 100,
+    "notes_by_category": {
+      "drums": [
+        60
+      ],
+      "basses": [
+        36
+      ],
+      "pads": [
+        60,
+        63,
+        67
+      ],
+      "keys": [
+        60,
+        63,
+        67
+      ],
+      "synths": [
+        72
+      ],
+      "plucks": [
+        72
+      ],
+      "bells": [
+        84
+      ]
+    },
+    "note_length_ms": {
+      "drums": 100,
+      "basses": 600,
+      "pads": 1500,
+      "keys": 800,
+      "synths": 600,
+      "plucks": 300,
+      "bells": 300
+    },
+    "tail_ms": 800,
+    "$comment": "Pads and keys render a minor triad because mud builds up with polyphony."
+  },
+  "guards": {
+    "silence": {
+      "applies_to": "all",
+      "measure": "rms_dbfs",
+      "min": -50,
+      "on_fail": "reject variant, reseed, max 3 retries"
+    },
+    "clip": {
+      "applies_to": "all",
+      "measure": "sample_peak_dbfs",
+      "max": -1.0,
+      "also": "no NaN or Inf",
+      "on_fail": "lower output gain to reach -1 dBFS"
+    },
+    "mud": {
+      "applies_to": [
+        "pads",
+        "keys",
+        "synths",
+        "plucks",
+        "basses.reese_bass"
+      ],
+      "band_hz": [
+        200,
+        400
+      ],
+      "measure": "band_power_db - total_power_db",
+      "max_db": -6.0,
+      "$comment": "The maintainer's -4 dB kept as the ceiling for basses; -6 dB for everything else. Tune with GEN-07.",
+      "max_db_by_category": {
+        "basses": -4.0
+      },
+      "fix": "Filter 2 in serial HP mode: cutoff 150 Hz, raise by x1.25 per iteration",
+      "max_iterations": 3
+    },
+    "piercing": {
+      "applies_when_tags": [
+        "warm",
+        "dark",
+        "sub",
+        "lofi",
+        "deep",
+        "underwater",
+        "soft"
+      ],
+      "measure": "spectral_centroid_hz",
+      "max": 6500,
+      "fix": "cutoff_hz x0.8 per iteration, then Output tilt -2 dB",
+      "max_iterations": 3
+    },
+    "transient": {
+      "applies_to": [
+        "drums.snare",
+        "drums.clap",
+        "drums.rim",
+        "drums.hat_closed",
+        "drums.shaker",
+        "plucks",
+        "synths.poly_stab",
+        "basses.pluck_bass"
+      ],
+      "window_ms": 25,
+      "measure": "energy_first_window / energy_total",
+      "min": 0.6,
+      "fix": "attack_ms = min(attack_ms, 1.5); click or filter_env_amount +0.15",
+      "max_iterations": 2,
+      "$comment": "The maintainer's rule, but no longer applied to kicks: an 808 kick with a 1 s tail can never put 60% of its energy in 25 ms."
+    },
+    "kick_attack": {
+      "applies_to": [
+        "drums.kick",
+        "drums.tom",
+        "basses.bass_808"
+      ],
+      "measure": "time_to_peak_ms",
+      "max": 5.0,
+      "fix": "attack_ms = 0, click +0.1",
+      "max_iterations": 2
+    },
+    "sub_mono": {
+      "applies_to": "all",
+      "action": "set Output mono_bass on (crossover 120 Hz) in every generated patch; check side-channel energy below 120 Hz is < -40 dB relative to mid"
+    }
+  },
+  "diversity": {
+    "features": [
+      "log_onset_time",
+      "spectral_centroid",
+      "spectral_flux",
+      "rms_envelope_decay"
+    ],
+    "normalize": "z-score: each feature difference over its standard deviation across the factory prompts' 276 variations (kStd in featureDistance, Source/ai/PatchGenerator.cpp; printed by VibeForgeSQ --only guard, refreshed in GEN-07c and GEN-07e; differences need no means). Onset: 10-50 % of the 1 ms RMS envelope's maximum; decay: from the onset's end until it stays 20 dB down (GEN-07e: a held level's ripple moves neither)",
+    "min_distance_between_variants": 0.41,
+    "max_distance_from_A": 2.5,
+    "on_fail": "too close: double that variant's jitter_scale and retry once; too far: halve it and retry once",
+    "$comment": "The practical, deterministic part of 'generative timbre spaces': distances in a perceptual feature space."
+  },
+  "loudness_match": {
+    "measure": "rms over note duration, K-weighted if available",
+    "tolerance_db": 1.0,
+    "action": "set variant output gain so B, C, D sit within 1 dB of A (louder always sounds better in A/B)"
+  },
+  "budget": {
+    "max_total_ms": 600,
+    "machine": "M1 base, all 4 variants incl. guards, on a worker thread"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "epic_analog_hiphop",
+ "name": "Epic Analog Hip-Hop",
+ "kick": {
+  "startHz": 241.905,
+  "endHz": 48,
+  "pitchDecayMs": 35,
+  "bodyDecayMs": 300,
+  "drive": 0.65,
+  "click": 0.5
+ },
+ "snare": {
+  "mode": "snare",
+  "toneHz": 175,
+  "noiseMix": 0.65,
+  "decayMs": 280,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 6500,
+  "closedDecayMs": 50,
+  "openDecayMs": 390.0
+ },
+ "perc": {
+  "mode": "tom",
+  "freqHz": 110,
+  "ratio": 2.76,
+  "decayMs": 280
+ }
+}

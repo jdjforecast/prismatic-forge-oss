@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "drunk_hip_hop",
+ "name": "Drunk Hip-Hop",
+ "timeSignature": "4/4",
+ "swingPercent": 50,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 1,
+   "velocity": 0.78,
+   "microTimingMs": 9
+  },
+  {
+   "index": 2,
+   "velocity": 0.88,
+   "microTimingMs": -6
+  },
+  {
+   "index": 3,
+   "velocity": 0.82,
+   "microTimingMs": 16
+  },
+  {
+   "index": 4,
+   "velocity": 1.0,
+   "microTimingMs": 5
+  },
+  {
+   "index": 5,
+   "velocity": 0.78,
+   "microTimingMs": 9
+  },
+  {
+   "index": 6,
+   "velocity": 0.88,
+   "microTimingMs": -6
+  },
+  {
+   "index": 7,
+   "velocity": 0.82,
+   "microTimingMs": 16
+  },
+  {
+   "index": 8,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 9,
+   "velocity": 0.78,
+   "microTimingMs": 9
+  },
+  {
+   "index": 10,
+   "velocity": 0.88,
+   "microTimingMs": -6
+  },
+  {
+   "index": 11,
+   "velocity": 0.82,
+   "microTimingMs": 16
+  },
+  {
+   "index": 12,
+   "velocity": 1.0,
+   "microTimingMs": 5
+  },
+  {
+   "index": 13,
+   "velocity": 0.78,
+   "microTimingMs": 9
+  },
+  {
+   "index": 14,
+   "velocity": 0.88,
+   "microTimingMs": -6
+  },
+  {
+   "index": 15,
+   "velocity": 0.82,
+   "microTimingMs": 16
+  }
+ ]
+}

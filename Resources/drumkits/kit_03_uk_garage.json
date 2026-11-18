@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "uk_garage",
+ "name": "UK Garage",
+ "kick": {
+  "startHz": 160,
+  "endHz": 50,
+  "pitchDecayMs": 30,
+  "bodyDecayMs": 280,
+  "drive": 0.35,
+  "click": 0.4
+ },
+ "snare": {
+  "mode": "clap",
+  "toneHz": 210,
+  "noiseMix": 0.85,
+  "decayMs": 230,
+  "noiseHpHz": 2000
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 7200,
+  "closedDecayMs": 50,
+  "openDecayMs": 420
+ },
+ "perc": {
+  "mode": "rim",
+  "freqHz": 840,
+  "ratio": 2.76,
+  "decayMs": 70
+ }
+}

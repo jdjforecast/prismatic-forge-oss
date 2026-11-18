@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "brooklyn_drill",
+ "name": "Brooklyn Drill",
+ "kick": {
+  "startHz": 598.684,
+  "endHz": 42,
+  "pitchDecayMs": 18,
+  "bodyDecayMs": 700,
+  "drive": 0.4,
+  "click": 0.5
+ },
+ "snare": {
+  "mode": "clap",
+  "toneHz": 260,
+  "noiseMix": 0.65,
+  "decayMs": 100,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 9000,
+  "closedDecayMs": 28,
+  "openDecayMs": 218.4
+ },
+ "perc": {
+  "mode": "bell",
+  "freqHz": 560,
+  "ratio": 1.48,
+  "decayMs": 260
+ }
+}

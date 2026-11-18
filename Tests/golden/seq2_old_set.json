@@ -1,0 +1,6 @@
+{
+  "hash": "a4457fcee7e6d85b",
+  "fix04_note": "FIX-04 (approved by the maintainer 2026-11-04): the drums now wait the reported latency (9 samples); before it 6b48cdab1225d4f6, peak 1.0597",
+  "peak": 1.059679627418518,
+  "midiEvents": 103
+}

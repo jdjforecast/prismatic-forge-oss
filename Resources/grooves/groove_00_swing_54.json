@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "swing_54",
+ "name": "Swing 54",
+ "timeSignature": "4/4",
+ "swingPercent": 54,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0
+  },
+  {
+   "index": 1,
+   "velocity": 0.85
+  },
+  {
+   "index": 2,
+   "velocity": 0.92
+  },
+  {
+   "index": 3,
+   "velocity": 0.85
+  },
+  {
+   "index": 4,
+   "velocity": 1.0
+  },
+  {
+   "index": 5,
+   "velocity": 0.85
+  },
+  {
+   "index": 6,
+   "velocity": 0.92
+  },
+  {
+   "index": 7,
+   "velocity": 0.85
+  },
+  {
+   "index": 8,
+   "velocity": 1.0
+  },
+  {
+   "index": 9,
+   "velocity": 0.85
+  },
+  {
+   "index": 10,
+   "velocity": 0.92
+  },
+  {
+   "index": 11,
+   "velocity": 0.85
+  },
+  {
+   "index": 12,
+   "velocity": 1.0
+  },
+  {
+   "index": 13,
+   "velocity": 0.85
+  },
+  {
+   "index": 14,
+   "velocity": 0.92
+  },
+  {
+   "index": 15,
+   "velocity": 0.85
+  }
+ ]
+}

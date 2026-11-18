@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "about": "A3 finishing chains: what the generator adds to every generated sound, per role family (and per genre when a style asks), tuned on the A1 harness (docs/PRO_GAP.md, the raw rows: tail, crest, tilt, early). tiltAdd adds to Output Tilt; lowCutHz raises Output High-Pass to at least that; glue = Squash depth (0 = leave it); width = Dimension mix (0 = leave it); room / delay = the least reverb / delay mix (skipped when the prompt sets space); roomDecay = reverb decay in seconds (0 = leave it); saturation = the least drive amount (0 = leave it); outWidth = Output Width (0 = leave it).",
+ "roles": {
+  "bass":  { "tiltAdd": 0.05, "lowCutHz": 0, "glue": 0.0,  "width": 0.0,  "room": 0.0,  "roomDecay": 0.0, "delay": 0.0,  "saturation": 0.0, "outWidth": 0.0 },
+  "lead":  { "tiltAdd": 0.10, "lowCutHz": 90, "glue": 0.0,  "width": 0.25, "room": 0.25, "roomDecay": 0.0, "delay": 0.18, "saturation": 0.0, "outWidth": 0.0 },
+  "pluck": { "tiltAdd": 0.00, "lowCutHz": 80, "glue": 0.30, "width": 0.30, "room": 0.25, "roomDecay": 0.0, "delay": 0.0,  "saturation": 0.0, "outWidth": 0.0 },
+  "pad":   { "tiltAdd": 0.00, "lowCutHz": 70, "glue": 0.60, "width": 0.0,  "room": 0.0,  "roomDecay": 0.0, "delay": 0.0,  "saturation": 0.0, "outWidth": 1.15 },
+  "keys":  { "tiltAdd": 0.00, "lowCutHz": 50, "glue": 0.15, "width": 0.40, "room": 0.25, "roomDecay": 0.0, "delay": 0.0,  "saturation": 0.0, "outWidth": 0.0 },
+  "stab":  { "tiltAdd": 0.20, "lowCutHz": 90, "glue": 0.0,  "width": 0.20, "room": 0.45, "roomDecay": 1.6, "delay": 0.0,  "saturation": 0.25, "outWidth": 0.0 }
+ },
+ "styles": {
+ }
+}

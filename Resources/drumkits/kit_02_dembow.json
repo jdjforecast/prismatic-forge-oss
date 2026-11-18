@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "dembow",
+ "name": "Dembow",
+ "kick": {
+  "startHz": 230,
+  "endHz": 55,
+  "pitchDecayMs": 24,
+  "bodyDecayMs": 260,
+  "drive": 0.5,
+  "click": 0.65
+ },
+ "snare": {
+  "mode": "rim",
+  "toneHz": 220,
+  "noiseMix": 0.3,
+  "decayMs": 120,
+  "noiseHpHz": 3500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 9000,
+  "closedDecayMs": 30,
+  "openDecayMs": 260
+ },
+ "perc": {
+  "mode": "tom",
+  "freqHz": 190,
+  "ratio": 2.76,
+  "decayMs": 180
+ }
+}

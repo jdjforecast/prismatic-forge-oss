@@ -1,0 +1,1357 @@
+{
+  "schema_version": "3.0.0",
+  "$comment": "Offline prompt vocabulary. English + Spanish. Genres give weighted style mixes plus absolute biases; descriptors give additive deltas; roles pick an archetype.",
+  "normalization": {
+    "lowercase": true,
+    "strip_accents": true,
+    "separators_to_space": [
+      "-",
+      "_",
+      "/",
+      ",",
+      "."
+    ],
+    "strip_plural_s": false,
+    "match": "longest_phrase_first",
+    "max_phrase_words": 4
+  },
+  "combination_rules": {
+    "genre_bias_weight": 0.5,
+    "$comment": "dna = mix(style dnas by weight); then dna[d] = lerp(dna[d], genre.bias[d], genre_bias_weight); then add descriptor deltas * intensity; clamp 0..1. Several genres: average them by order of appearance weights 1.0, 0.6, 0.4.",
+    "max_descriptors": 6,
+    "duplicate_descriptors": "count once (acid + squelch = one acid)"
+  },
+  "intensity_modifiers": {
+    "very": 1.5,
+    "super": 1.6,
+    "extremely": 1.8,
+    "really": 1.4,
+    "slightly": 0.5,
+    "a bit": 0.5,
+    "a little": 0.5,
+    "kinda": 0.6,
+    "muy": 1.5,
+    "re": 1.4,
+    "demasiado": 1.7,
+    "un poco": 0.5,
+    "algo": 0.6,
+    "ligeramente": 0.5
+  },
+  "negation": {
+    "words": [
+      "no",
+      "not",
+      "without",
+      "less",
+      "non",
+      "sin",
+      "menos",
+      "nada de",
+      "ni"
+    ],
+    "scope_words": 2,
+    "descriptor_effect": "multiply delta by -0.7",
+    "effect_noun_effect": "cap the dimension at 0.1"
+  },
+  "effect_nouns": {
+    "reverb": {
+      "aliases": [
+        "reverb",
+        "verb",
+        "reverberacion",
+        "hall",
+        "room"
+      ],
+      "dimension": "space_decay",
+      "with_delta": 0.3
+    },
+    "delay": {
+      "aliases": [
+        "delay",
+        "echo",
+        "eco"
+      ],
+      "dimension": "space_decay",
+      "with_delta": 0.2
+    },
+    "distortion": {
+      "aliases": [
+        "distortion",
+        "drive",
+        "saturation",
+        "distorsion",
+        "saturacion"
+      ],
+      "dimension": "drive_level",
+      "with_delta": 0.3
+    },
+    "noise": {
+      "aliases": [
+        "noise",
+        "ruido",
+        "hiss",
+        "crackle"
+      ],
+      "dimension": "noise_mix",
+      "with_delta": 0.3
+    },
+    "glide": {
+      "aliases": [
+        "glide",
+        "portamento"
+      ],
+      "dimension": "glide_amount",
+      "with_delta": 0.4
+    },
+    "sidechain": {
+      "aliases": [
+        "sidechain",
+        "ducking"
+      ],
+      "dimension": "motion_rate",
+      "with_delta": 0.3
+    }
+  },
+  "with_words": [
+    "with",
+    "con",
+    "plus",
+    "and"
+  ],
+  "patterns": {
+    "bpm": {
+      "regex": "\\b(\\d{2,3})\\s*(?:bpm)\\b",
+      "min": 60,
+      "max": 200
+    },
+    "key_en": {
+      "regex": "\\b(?:in|key of|key)\\s+([a-g])\\s*(#|b|sharp|flat)?\\s*(major|minor|maj|min|m)?\\b"
+    },
+    "key_compact": {
+      "regex": "\\b([a-g])(#|b)?(m|min|maj)\\b",
+      "$comment": "F#m, Cmaj, Abm. Never matches a lone 'a' (article)."
+    },
+    "key_es": {
+      "regex": "\\ben\\s+(do|re|mi|fa|sol|la|si)\\s*(sostenido|bemol|#|b)?\\s*(mayor|menor)?\\b",
+      "solfege_to_letter": {
+        "do": "c",
+        "re": "d",
+        "mi": "e",
+        "fa": "f",
+        "sol": "g",
+        "la": "a",
+        "si": "b"
+      }
+    },
+    "scale_words": {
+      "major": [
+        "major",
+        "mayor",
+        "maj"
+      ],
+      "minor": [
+        "minor",
+        "menor",
+        "min",
+        "m"
+      ],
+      "dorian": [
+        "dorian",
+        "dorico"
+      ],
+      "phrygian": [
+        "phrygian",
+        "frigio"
+      ],
+      "lydian": [
+        "lydian",
+        "lidio"
+      ],
+      "mixolydian": [
+        "mixolydian",
+        "mixolidio"
+      ],
+      "harmonic_minor": [
+        "harmonic minor",
+        "menor armonica"
+      ]
+    }
+  },
+  "defaults": {
+    "role": "synth",
+    "$comment": "used when no role word is found"
+  },
+  "genres": {
+    "hiphop": {
+      "aliases": [
+        "hip hop",
+        "hiphop",
+        "rap"
+      ],
+      "styles": [
+        {
+          "style_id": "epic_analog_hiphop",
+          "weight": 0.4
+        },
+        {
+          "style_id": "dusty_boombap",
+          "weight": 0.3
+        },
+        {
+          "style_id": "dark_cinematic_trap",
+          "weight": 0.3
+        }
+      ],
+      "bias": {
+        "warmth": 0.75
+      },
+      "tempo_range_bpm": [
+        85,
+        100
+      ]
+    },
+    "trap": {
+      "aliases": [
+        "trap"
+      ],
+      "styles": [
+        {
+          "style_id": "dark_cinematic_trap",
+          "weight": 0.7
+        },
+        {
+          "style_id": "epic_analog_hiphop",
+          "weight": 0.3
+        }
+      ],
+      "bias": {
+        "sub_weight": 0.95,
+        "rhythm_subdiv": 0.75
+      },
+      "tempo_range_bpm": [
+        130,
+        150
+      ]
+    },
+    "boombap": {
+      "aliases": [
+        "boom bap",
+        "boombap"
+      ],
+      "styles": [
+        {
+          "style_id": "dusty_boombap",
+          "weight": 1.0
+        }
+      ],
+      "bias": {
+        "swing_bias": 0.7,
+        "noise_mix": 0.5
+      },
+      "tempo_range_bpm": [
+        82,
+        95
+      ]
+    },
+    "lofi": {
+      "aliases": [
+        "lofi",
+        "lo fi",
+        "chillhop"
+      ],
+      "styles": [
+        {
+          "style_id": "dusty_boombap",
+          "weight": 0.8
+        }
+      ],
+      "bias": {
+        "brightness": 0.35,
+        "noise_mix": 0.6,
+        "swing_bias": 0.55
+      },
+      "tempo_range_bpm": [
+        70,
+        90
+      ]
+    },
+    "drill": {
+      "aliases": [
+        "drill"
+      ],
+      "styles": [
+        {
+          "style_id": "sliding_drill",
+          "weight": 0.6
+        },
+        {
+          "style_id": "brooklyn_drill",
+          "weight": 0.4
+        }
+      ],
+      "bias": {
+        "glide_amount": 0.9,
+        "transient_snap": 0.97
+      },
+      "tempo_range_bpm": [
+        140,
+        145
+      ]
+    },
+    "uk_drill": {
+      "aliases": [
+        "uk drill",
+        "ukdrill"
+      ],
+      "styles": [
+        {
+          "style_id": "sliding_drill",
+          "weight": 1.0
+        }
+      ],
+      "bias": {
+        "glide_amount": 0.95,
+        "pitch_env_depth": 0.85
+      },
+      "tempo_range_bpm": [
+        140,
+        145
+      ]
+    },
+    "ny_drill": {
+      "aliases": [
+        "ny drill",
+        "brooklyn drill",
+        "bk drill"
+      ],
+      "styles": [
+        {
+          "style_id": "brooklyn_drill",
+          "weight": 1.0
+        }
+      ],
+      "bias": {},
+      "tempo_range_bpm": [
+        140,
+        145
+      ]
+    },
+    "reggaeton": {
+      "aliases": [
+        "reggaeton",
+        "regueton",
+        "reguetón",
+        "perreo"
+      ],
+      "styles": [
+        {
+          "style_id": "neon_reggaeton",
+          "weight": 0.7
+        },
+        {
+          "style_id": "electro_dembow_session",
+          "weight": 0.3
+        }
+      ],
+      "bias": {
+        "sub_weight": 0.95
+      },
+      "tempo_range_bpm": [
+        88,
+        100
+      ]
+    },
+    "dembow": {
+      "aliases": [
+        "dembow"
+      ],
+      "styles": [
+        {
+          "style_id": "neon_reggaeton",
+          "weight": 0.5
+        },
+        {
+          "style_id": "electro_dembow_session",
+          "weight": 0.5
+        }
+      ],
+      "bias": {
+        "transient_snap": 0.95
+      },
+      "tempo_range_bpm": [
+        95,
+        125
+      ]
+    },
+    "latin_trap": {
+      "aliases": [
+        "latin trap",
+        "trap latino"
+      ],
+      "styles": [
+        {
+          "style_id": "electro_dembow_session",
+          "weight": 0.5
+        },
+        {
+          "style_id": "dark_cinematic_trap",
+          "weight": 0.5
+        }
+      ],
+      "bias": {},
+      "tempo_range_bpm": [
+        130,
+        150
+      ]
+    },
+    "house": {
+      "aliases": [
+        "house"
+      ],
+      "styles": [
+        {
+          "style_id": "melodic_drift_house",
+          "weight": 0.5
+        },
+        {
+          "style_id": "emotional_ukg",
+          "weight": 0.3
+        }
+      ],
+      "bias": {
+        "rhythm_subdiv": 0.5,
+        "motion_rate": 0.6
+      },
+      "tempo_range_bpm": [
+        120,
+        128
+      ]
+    },
+    "melodic_house": {
+      "aliases": [
+        "melodic house",
+        "melodic techno",
+        "afterlife"
+      ],
+      "styles": [
+        {
+          "style_id": "melodic_drift_house",
+          "weight": 1.0
+        }
+      ],
+      "bias": {
+        "warmth": 0.85,
+        "space_decay": 0.8
+      },
+      "tempo_range_bpm": [
+        118,
+        126
+      ]
+    },
+    "ukg": {
+      "aliases": [
+        "ukg",
+        "uk garage",
+        "garage",
+        "2 step",
+        "2step"
+      ],
+      "styles": [
+        {
+          "style_id": "emotional_ukg",
+          "weight": 1.0
+        }
+      ],
+      "bias": {
+        "swing_bias": 0.62
+      },
+      "tempo_range_bpm": [
+        128,
+        136
+      ]
+    },
+    "trance": {
+      "aliases": [
+        "trance",
+        "rave",
+        "hard dance",
+        "eurodance"
+      ],
+      "styles": [
+        {
+          "style_id": "neo_rave_trance",
+          "weight": 1.0
+        }
+      ],
+      "bias": {
+        "brightness": 0.9,
+        "motion_rate": 0.9
+      },
+      "tempo_range_bpm": [
+        138,
+        150
+      ]
+    },
+    "techno": {
+      "aliases": [
+        "techno"
+      ],
+      "styles": [],
+      "bias": {
+        "brightness": 0.45,
+        "drive_level": 0.65,
+        "space_decay": 0.6,
+        "motion_rate": 0.6,
+        "swing_bias": 0.0
+      },
+      "tempo_range_bpm": [
+        125,
+        145
+      ],
+      "pending_styles": [
+        "peak_time_acid_techno",
+        "industrial_techno"
+      ]
+    },
+    "dnb": {
+      "aliases": [
+        "dnb",
+        "drum and bass",
+        "drum n bass",
+        "jungle"
+      ],
+      "styles": [],
+      "bias": {
+        "transient_snap": 0.9,
+        "rhythm_subdiv": 0.8,
+        "sub_weight": 0.9
+      },
+      "tempo_range_bpm": [
+        170,
+        176
+      ],
+      "pending_styles": [
+        "neurofunk",
+        "liquid_dnb"
+      ]
+    },
+    "dubstep": {
+      "aliases": [
+        "dubstep",
+        "riddim",
+        "bass music"
+      ],
+      "styles": [],
+      "bias": {
+        "drive_level": 0.9,
+        "metallic_inharmonicity": 0.6,
+        "sub_weight": 0.9
+      },
+      "tempo_range_bpm": [
+        140,
+        150
+      ],
+      "pending_styles": [
+        "modern_bass_growl"
+      ]
+    },
+    "synthwave": {
+      "aliases": [
+        "synthwave",
+        "retrowave",
+        "80s",
+        "outrun"
+      ],
+      "styles": [],
+      "bias": {
+        "warmth": 0.7,
+        "stereo_spread": 0.8,
+        "space_decay": 0.6
+      },
+      "tempo_range_bpm": [
+        80,
+        118
+      ],
+      "pending_styles": [
+        "darksynth"
+      ]
+    },
+    "ambient": {
+      "aliases": [
+        "ambient",
+        "drone",
+        "atmospheric"
+      ],
+      "styles": [],
+      "bias": {
+        "space_decay": 0.95,
+        "transient_snap": 0.1,
+        "motion_rate": 0.2
+      },
+      "tempo_range_bpm": [
+        60,
+        90
+      ],
+      "pending_styles": [
+        "generative_ambient"
+      ]
+    },
+    "afrobeats": {
+      "aliases": [
+        "afrobeats",
+        "afrobeat",
+        "amapiano"
+      ],
+      "styles": [],
+      "bias": {
+        "swing_bias": 0.3,
+        "warmth": 0.7,
+        "transient_snap": 0.8
+      },
+      "tempo_range_bpm": [
+        100,
+        115
+      ]
+    },
+    "baile_funk": {
+      "aliases": [
+        "baile funk",
+        "funk carioca",
+        "brazilian funk"
+      ],
+      "styles": [],
+      "bias": {
+        "transient_snap": 0.95,
+        "drive_level": 0.7
+      },
+      "tempo_range_bpm": [
+        125,
+        135
+      ]
+    },
+    "cinematic": {
+      "aliases": [
+        "cinematic",
+        "epic",
+        "film score"
+      ],
+      "styles": [
+        {
+          "style_id": "epic_analog_hiphop",
+          "weight": 0.4
+        }
+      ],
+      "bias": {
+        "space_decay": 0.85,
+        "stereo_spread": 0.85
+      },
+      "tempo_range_bpm": [
+        70,
+        120
+      ]
+    }
+  },
+  "sound_roles": {
+    "kick": {
+      "archetype": "drums.kick",
+      "aliases": [
+        "kick",
+        "kick drum",
+        "bd",
+        "bombo"
+      ]
+    },
+    "snare": {
+      "archetype": "drums.snare",
+      "aliases": [
+        "snare",
+        "sd",
+        "caja",
+        "redoblante"
+      ]
+    },
+    "clap": {
+      "archetype": "drums.clap",
+      "aliases": [
+        "clap",
+        "claps",
+        "palmas",
+        "aplauso"
+      ]
+    },
+    "rim": {
+      "archetype": "drums.rim",
+      "aliases": [
+        "rim",
+        "rimshot",
+        "aro",
+        "timbal",
+        "timbau"
+      ]
+    },
+    "hat": {
+      "archetype": "drums.hat_closed",
+      "aliases": [
+        "hat",
+        "hihat",
+        "hi hat",
+        "hh",
+        "closed hat",
+        "charles"
+      ]
+    },
+    "open_hat": {
+      "archetype": "drums.hat_open",
+      "aliases": [
+        "open hat",
+        "oh",
+        "hat abierto"
+      ]
+    },
+    "cymbal": {
+      "archetype": "drums.cymbal",
+      "aliases": [
+        "cymbal",
+        "crash",
+        "ride",
+        "splash",
+        "platillo"
+      ]
+    },
+    "tom": {
+      "archetype": "drums.tom",
+      "aliases": [
+        "tom",
+        "toms"
+      ]
+    },
+    "shaker": {
+      "archetype": "drums.shaker",
+      "aliases": [
+        "shaker",
+        "maraca",
+        "maracas",
+        "guiro"
+      ]
+    },
+    "perc": {
+      "archetype": "drums.perc_bell",
+      "aliases": [
+        "perc",
+        "percussion",
+        "percusion",
+        "cowbell",
+        "cencerro"
+      ]
+    },
+    "808": {
+      "archetype": "basses.bass_808",
+      "aliases": [
+        "808",
+        "808s",
+        "ocho cero ocho"
+      ]
+    },
+    "bass": {
+      "archetype": "basses.pluck_bass",
+      "aliases": [
+        "bass",
+        "bassline",
+        "bajo",
+        "linea de bajo"
+      ]
+    },
+    "sub": {
+      "archetype": "basses.sub_bass",
+      "aliases": [
+        "sub",
+        "sub bass",
+        "subbass",
+        "sub bajo"
+      ]
+    },
+    "reese": {
+      "archetype": "basses.reese_bass",
+      "aliases": [
+        "reese"
+      ]
+    },
+    "pad": {
+      "archetype": "pads.warm_pad",
+      "aliases": [
+        "pad",
+        "pads",
+        "colchon",
+        "atmosfera"
+      ]
+    },
+    "strings": {
+      "archetype": "pads.string_pad",
+      "aliases": [
+        "strings",
+        "cuerdas"
+      ]
+    },
+    "brass": {
+      "archetype": "pads.brass_pad",
+      "aliases": [
+        "brass",
+        "metales",
+        "horns"
+      ]
+    },
+    "lead": {
+      "archetype": "synths.saw_lead",
+      "aliases": [
+        "lead",
+        "melody",
+        "melodia",
+        "solo"
+      ]
+    },
+    "synth": {
+      "archetype": "synths.saw_lead",
+      "aliases": [
+        "synth",
+        "sinte",
+        "sintetizador"
+      ]
+    },
+    "stab": {
+      "archetype": "synths.poly_stab",
+      "aliases": [
+        "stab",
+        "stabs",
+        "chord stab",
+        "chords",
+        "acordes"
+      ]
+    },
+    "keys": {
+      "archetype": "keys.rhodes",
+      "aliases": [
+        "keys",
+        "rhodes",
+        "electric piano",
+        "ep",
+        "piano electrico"
+      ]
+    },
+    "organ": {
+      "archetype": "keys.organ_stab",
+      "aliases": [
+        "organ",
+        "organo"
+      ]
+    },
+    "piano": {
+      "archetype": "keys.piano_chop",
+      "aliases": [
+        "piano"
+      ]
+    },
+    "pluck": {
+      "archetype": "plucks.saw_pluck",
+      "aliases": [
+        "pluck",
+        "plucks",
+        "punteo"
+      ]
+    },
+    "arp": {
+      "archetype": "plucks.saw_pluck",
+      "aliases": [
+        "arp",
+        "arpeggio",
+        "arpegio"
+      ],
+      "sequencer_hint": "arp"
+    },
+    "bell": {
+      "archetype": "bells.fm_bell",
+      "aliases": [
+        "bell",
+        "bells",
+        "campana",
+        "campanas"
+      ]
+    },
+    "chime": {
+      "archetype": "bells.chime",
+      "aliases": [
+        "chime",
+        "chimes",
+        "music box",
+        "caja de musica"
+      ]
+    }
+  },
+  "descriptors": {
+    "dark": {
+      "aliases": [
+        "dark",
+        "oscuro",
+        "oscura",
+        "sombrio"
+      ],
+      "deltas": {
+        "brightness": -0.3,
+        "warmth": 0.2
+      }
+    },
+    "bright": {
+      "aliases": [
+        "bright",
+        "brillante",
+        "shiny"
+      ],
+      "deltas": {
+        "brightness": 0.35,
+        "transient_snap": 0.1
+      }
+    },
+    "warm": {
+      "aliases": [
+        "warm",
+        "calido",
+        "calida"
+      ],
+      "deltas": {
+        "warmth": 0.3,
+        "brightness": -0.1
+      }
+    },
+    "cold": {
+      "aliases": [
+        "cold",
+        "icy",
+        "frio",
+        "fria",
+        "helado"
+      ],
+      "deltas": {
+        "warmth": -0.3,
+        "metallic_inharmonicity": 0.15
+      }
+    },
+    "distorted": {
+      "aliases": [
+        "distorted",
+        "distorsionado",
+        "saturated",
+        "saturado"
+      ],
+      "deltas": {
+        "drive_level": 0.45,
+        "warmth": 0.2
+      }
+    },
+    "dirty": {
+      "aliases": [
+        "dirty",
+        "grimy",
+        "gritty",
+        "sucio",
+        "sucia"
+      ],
+      "deltas": {
+        "drive_level": 0.35,
+        "noise_mix": 0.3
+      }
+    },
+    "clean": {
+      "aliases": [
+        "clean",
+        "limpio",
+        "limpia",
+        "pure"
+      ],
+      "deltas": {
+        "drive_level": -0.35,
+        "noise_mix": -0.2
+      }
+    },
+    "punchy": {
+      "aliases": [
+        "punchy",
+        "con punch",
+        "pegado",
+        "contundente"
+      ],
+      "deltas": {
+        "sub_weight": 0.2,
+        "transient_snap": 0.3
+      }
+    },
+    "hard": {
+      "aliases": [
+        "hard",
+        "heavy",
+        "duro",
+        "pesado"
+      ],
+      "deltas": {
+        "transient_snap": 0.2,
+        "drive_level": 0.25,
+        "sub_weight": 0.15
+      }
+    },
+    "soft": {
+      "aliases": [
+        "soft",
+        "gentle",
+        "suave"
+      ],
+      "deltas": {
+        "transient_snap": -0.3,
+        "drive_level": -0.2
+      }
+    },
+    "aggressive": {
+      "aliases": [
+        "aggressive",
+        "agresivo",
+        "agresiva",
+        "angry"
+      ],
+      "deltas": {
+        "drive_level": 0.4,
+        "transient_snap": 0.25,
+        "brightness": 0.15
+      }
+    },
+    "sliding": {
+      "aliases": [
+        "sliding",
+        "slide",
+        "slides",
+        "gliding",
+        "deslizante"
+      ],
+      "deltas": {
+        "glide_amount": 0.5,
+        "pitch_env_depth": 0.3
+      }
+    },
+    "ambient": {
+      "aliases": [
+        "spacey",
+        "espacial",
+        "ambiental",
+        "washed"
+      ],
+      "deltas": {
+        "space_decay": 0.4,
+        "transient_snap": -0.2
+      }
+    },
+    "dry": {
+      "aliases": [
+        "dry",
+        "seco",
+        "seca"
+      ],
+      "deltas": {
+        "space_decay": -0.5
+      }
+    },
+    "wide": {
+      "aliases": [
+        "wide",
+        "ancho",
+        "amplio",
+        "stereo"
+      ],
+      "deltas": {
+        "stereo_spread": 0.35
+      }
+    },
+    "narrow": {
+      "aliases": [
+        "mono",
+        "narrow",
+        "centered"
+      ],
+      "deltas": {
+        "stereo_spread": -0.5
+      }
+    },
+    "metallic": {
+      "aliases": [
+        "metallic",
+        "metalico",
+        "metalica"
+      ],
+      "deltas": {
+        "brightness": 0.2,
+        "metallic_inharmonicity": 0.5
+      }
+    },
+    "glassy": {
+      "aliases": [
+        "glassy",
+        "crystal",
+        "crystalline",
+        "cristalino"
+      ],
+      "deltas": {
+        "brightness": 0.3,
+        "metallic_inharmonicity": 0.3
+      }
+    },
+    "lofi": {
+      "aliases": [
+        "dusty",
+        "vintage",
+        "polvoriento",
+        "vinyl",
+        "vinilo",
+        "retro"
+      ],
+      "deltas": {
+        "brightness": -0.25,
+        "noise_mix": 0.35,
+        "warmth": 0.2
+      }
+    },
+    "analog": {
+      "aliases": [
+        "analog",
+        "analogico",
+        "analogica"
+      ],
+      "deltas": {
+        "warmth": 0.2,
+        "stereo_spread": 0.1
+      }
+    },
+    "digital": {
+      "aliases": [
+        "digital"
+      ],
+      "deltas": {
+        "warmth": -0.2,
+        "brightness": 0.1
+      }
+    },
+    "deep": {
+      "aliases": [
+        "deep",
+        "profundo",
+        "profunda"
+      ],
+      "deltas": {
+        "sub_weight": 0.3,
+        "brightness": -0.2
+      }
+    },
+    "fat": {
+      "aliases": [
+        "fat",
+        "thick",
+        "gordo",
+        "grueso"
+      ],
+      "deltas": {
+        "sub_weight": 0.2,
+        "stereo_spread": 0.2,
+        "warmth": 0.15
+      }
+    },
+    "thin": {
+      "aliases": [
+        "thin",
+        "delgado",
+        "fino"
+      ],
+      "deltas": {
+        "sub_weight": -0.3,
+        "warmth": -0.2
+      }
+    },
+    "short": {
+      "aliases": [
+        "short",
+        "tight",
+        "corto",
+        "corta"
+      ],
+      "deltas": {
+        "transient_snap": 0.2,
+        "space_decay": -0.2
+      }
+    },
+    "long": {
+      "aliases": [
+        "long",
+        "sustained",
+        "largo",
+        "larga"
+      ],
+      "deltas": {
+        "transient_snap": -0.2,
+        "space_decay": 0.2
+      }
+    },
+    "evolving": {
+      "aliases": [
+        "evolving",
+        "moving",
+        "evolutivo",
+        "animated"
+      ],
+      "deltas": {
+        "motion_rate": 0.4
+      }
+    },
+    "rolling": {
+      "aliases": [
+        "rolling",
+        "driving"
+      ],
+      "deltas": {
+        "motion_rate": 0.25,
+        "rhythm_subdiv": 0.15
+      }
+    },
+    "pumping": {
+      "aliases": [
+        "pumping",
+        "pump",
+        "bombeo"
+      ],
+      "deltas": {
+        "motion_rate": 0.4
+      }
+    },
+    "dreamy": {
+      "aliases": [
+        "dreamy",
+        "sonador",
+        "soñador",
+        "ethereal",
+        "etereo"
+      ],
+      "deltas": {
+        "space_decay": 0.35,
+        "stereo_spread": 0.25,
+        "transient_snap": -0.2
+      }
+    },
+    "airy": {
+      "aliases": [
+        "airy",
+        "breathy",
+        "aireado"
+      ],
+      "deltas": {
+        "brightness": 0.2,
+        "noise_mix": 0.2
+      }
+    },
+    "underwater": {
+      "aliases": [
+        "underwater",
+        "submarino",
+        "muffled",
+        "filtered"
+      ],
+      "deltas": {
+        "brightness": -0.45,
+        "space_decay": 0.2
+      }
+    },
+    "haunting": {
+      "aliases": [
+        "haunting",
+        "eerie",
+        "creepy",
+        "tenebroso",
+        "siniestro"
+      ],
+      "deltas": {
+        "space_decay": 0.3,
+        "metallic_inharmonicity": 0.2,
+        "brightness": -0.1
+      }
+    },
+    "detuned": {
+      "aliases": [
+        "detuned",
+        "desafinado"
+      ],
+      "deltas": {
+        "stereo_spread": 0.3,
+        "motion_rate": 0.1
+      }
+    },
+    "acid": {
+      "aliases": [
+        "acid",
+        "acido",
+        "squelch",
+        "squelchy",
+        "303"
+      ],
+      "deltas": {
+        "drive_level": 0.2,
+        "motion_rate": 0.2
+      },
+      "archetype_hint": {
+        "basses": "basses.acid_bass"
+      }
+    },
+    "growl": {
+      "aliases": [
+        "growl",
+        "growling",
+        "wobble",
+        "wobbly"
+      ],
+      "deltas": {
+        "metallic_inharmonicity": 0.4,
+        "motion_rate": 0.4,
+        "drive_level": 0.3
+      },
+      "archetype_hint": {
+        "basses": "basses.growl_bass"
+      }
+    },
+    "supersaw": {
+      "aliases": [
+        "supersaw",
+        "hypersaw"
+      ],
+      "deltas": {
+        "stereo_spread": 0.3
+      },
+      "archetype_hint": {
+        "synths": "synths.supersaw_lead",
+        "pads": "pads.supersaw_pad"
+      }
+    },
+    "happy": {
+      "aliases": [
+        "happy",
+        "uplifting",
+        "feliz",
+        "alegre"
+      ],
+      "deltas": {
+        "brightness": 0.2
+      }
+    },
+    "sad": {
+      "aliases": [
+        "sad",
+        "melancholic",
+        "triste",
+        "melancolico"
+      ],
+      "deltas": {
+        "brightness": -0.15,
+        "space_decay": 0.2
+      }
+    }
+  }
+}

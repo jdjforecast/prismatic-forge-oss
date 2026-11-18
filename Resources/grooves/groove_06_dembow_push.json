@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "dembow_push",
+ "name": "Dembow Push",
+ "timeSignature": "4/4",
+ "swingPercent": 50,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 1,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 2,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 3,
+   "velocity": 1.0,
+   "microTimingMs": -7
+  },
+  {
+   "index": 4,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 5,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 6,
+   "velocity": 1.0,
+   "microTimingMs": -3
+  },
+  {
+   "index": 7,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 8,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 9,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 10,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 11,
+   "velocity": 1.0,
+   "microTimingMs": -7
+  },
+  {
+   "index": 12,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 13,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  },
+  {
+   "index": 14,
+   "velocity": 1.0,
+   "microTimingMs": -3
+  },
+  {
+   "index": 15,
+   "velocity": 0.85,
+   "microTimingMs": 0
+  }
+ ]
+}

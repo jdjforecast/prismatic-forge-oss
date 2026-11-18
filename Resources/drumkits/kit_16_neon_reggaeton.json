@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "neon_reggaeton",
+ "name": "Neon Reggaeton",
+ "kick": {
+  "startHz": 448.985,
+  "endHz": 50,
+  "pitchDecayMs": 24,
+  "bodyDecayMs": 300,
+  "drive": 0.4,
+  "click": 0.5
+ },
+ "snare": {
+  "mode": "rim",
+  "toneHz": 260,
+  "noiseMix": 0.65,
+  "decayMs": 110,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 8500,
+  "closedDecayMs": 35,
+  "openDecayMs": 273.0
+ },
+ "perc": {
+  "mode": "tom",
+  "freqHz": 200,
+  "ratio": 2.76,
+  "decayMs": 180
+ }
+}

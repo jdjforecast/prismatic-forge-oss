@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "trap_ghosts",
+ "name": "Trap Ghosts",
+ "timeSignature": "4/4",
+ "swingPercent": 50,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0,
+   "probability": 1.0
+  },
+  {
+   "index": 1,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 2,
+   "velocity": 0.9,
+   "probability": 1.0
+  },
+  {
+   "index": 3,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 4,
+   "velocity": 1.0,
+   "probability": 1.0
+  },
+  {
+   "index": 5,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 6,
+   "velocity": 0.9,
+   "probability": 1.0
+  },
+  {
+   "index": 7,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 8,
+   "velocity": 1.0,
+   "probability": 1.0
+  },
+  {
+   "index": 9,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 10,
+   "velocity": 0.9,
+   "probability": 1.0
+  },
+  {
+   "index": 11,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 12,
+   "velocity": 1.0,
+   "probability": 1.0
+  },
+  {
+   "index": 13,
+   "velocity": 0.7,
+   "probability": 0.75
+  },
+  {
+   "index": 14,
+   "velocity": 0.9,
+   "probability": 1.0
+  },
+  {
+   "index": 15,
+   "velocity": 0.7,
+   "probability": 0.75
+  }
+ ]
+}

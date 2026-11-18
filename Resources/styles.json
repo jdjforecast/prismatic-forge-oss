@@ -1,0 +1,6464 @@
+{
+ "version": 1,
+ "notes": "VibeForge style catalog. dims: brightness warmth grit movement space width punch length thickness texture metallic pump energy vintage weight (0..1). flags: glide acid vocal pitch_drop. roles/genres use the keys in SoundIntent.cpp. recipes are implemented in Source/ai/Recipes.cpp. Add your own entries in ~/Music/VibeForge/styles.user.json using the same schema.",
+ "moods": [
+  {
+   "key": "happy",
+   "display": "Happy",
+   "aliases": [
+    "happy",
+    "joyful",
+    "cheerful",
+    "feliz",
+    "alegre",
+    "fun",
+    "upbeat",
+    "sunshine"
+   ],
+   "desc": "cheerful, bright, bouncy, major-key feeling",
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.7,
+    "warmth": 0.6,
+    "punch": 0.65
+   },
+   "scale": "major"
+  },
+  {
+   "key": "sad",
+   "display": "Sad",
+   "aliases": [
+    "sad",
+    "melancholic",
+    "melancholy",
+    "triste",
+    "melancolico",
+    "heartbreak",
+    "crying",
+    "blue"
+   ],
+   "desc": "sad, melancholic, minor-key, emotional",
+   "dims": {
+    "brightness": 0.35,
+    "energy": 0.3,
+    "space": 0.75,
+    "length": 0.7
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "emotional",
+   "display": "Emotional",
+   "aliases": [
+    "emotional",
+    "emotive",
+    "feels",
+    "touching",
+    "sentimental",
+    "emocional"
+   ],
+   "desc": "emotional, bittersweet, lush and spacious",
+   "dims": {
+    "space": 0.75,
+    "length": 0.7,
+    "width": 0.75,
+    "warmth": 0.6
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "dark",
+   "display": "Dark",
+   "aliases": [
+    "dark",
+    "moody",
+    "oscuro",
+    "oscura",
+    "night",
+    "nocturnal",
+    "shadowy"
+   ],
+   "desc": "dark, moody, low and shadowy",
+   "dims": {
+    "brightness": 0.15,
+    "energy": 0.5,
+    "space": 0.55
+   },
+   "scale": "phrygian"
+  },
+  {
+   "key": "sinister",
+   "display": "Sinister",
+   "aliases": [
+    "sinister",
+    "evil",
+    "menacing",
+    "villain",
+    "malevolo",
+    "diabolico"
+   ],
+   "desc": "evil, menacing, threatening, dissonant",
+   "dims": {
+    "brightness": 0.2,
+    "grit": 0.6,
+    "metallic": 0.45,
+    "movement": 0.55
+   },
+   "scale": "harmonic_minor"
+  },
+  {
+   "key": "eerie",
+   "display": "Eerie",
+   "aliases": [
+    "eerie",
+    "spooky",
+    "haunting",
+    "creepy",
+    "ghostly",
+    "horror",
+    "tenebroso",
+    "fantasmal",
+    "siniestro",
+    "siniestra"
+   ],
+   "desc": "eerie, haunting, ghostly, unsettling",
+   "dims": {
+    "brightness": 0.35,
+    "space": 0.85,
+    "metallic": 0.45,
+    "movement": 0.6,
+    "texture": 0.5
+   },
+   "scale": "harmonic_minor",
+   "recipes": [
+    "shimmer"
+   ]
+  },
+  {
+   "key": "mysterious",
+   "display": "Mysterious",
+   "aliases": [
+    "mysterious",
+    "mystery",
+    "enigmatic",
+    "misterioso",
+    "secret"
+   ],
+   "desc": "mysterious, veiled, curious",
+   "dims": {
+    "brightness": 0.35,
+    "space": 0.7,
+    "movement": 0.55
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "tense",
+   "display": "Tense",
+   "aliases": [
+    "tense",
+    "tension",
+    "suspense",
+    "anxious",
+    "nervous",
+    "tenso",
+    "suspenso"
+   ],
+   "desc": "tense, suspenseful, restless",
+   "dims": {
+    "movement": 0.7,
+    "brightness": 0.45,
+    "energy": 0.65
+   },
+   "scale": "harmonic_minor"
+  },
+  {
+   "key": "techy",
+   "display": "Techy",
+   "aliases": [
+    "techy",
+    "tech",
+    "technical",
+    "tecnico",
+    "precise",
+    "clinical",
+    "surgical"
+   ],
+   "desc": "techy: cold, precise, digital, slightly metallic, tight and dry",
+   "dims": {
+    "warmth": 0.2,
+    "metallic": 0.5,
+    "punch": 0.75,
+    "length": 0.35,
+    "space": 0.35,
+    "brightness": 0.6,
+    "grit": 0.35
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "futuristic",
+   "display": "Futuristic",
+   "aliases": [
+    "futuristic",
+    "sci fi",
+    "scifi",
+    "alien",
+    "space age",
+    "futurista",
+    "cyber"
+   ],
+   "desc": "futuristic, sci-fi, alien, digital",
+   "dims": {
+    "warmth": 0.25,
+    "metallic": 0.6,
+    "movement": 0.65,
+    "width": 0.8,
+    "vintage": 0.05
+   },
+   "scale": "lydian"
+  },
+  {
+   "key": "cyberpunk",
+   "display": "Cyberpunk",
+   "aliases": [
+    "cyberpunk",
+    "blade runner",
+    "neon",
+    "dystopian",
+    "dystopia"
+   ],
+   "desc": "cyberpunk: neon-noir, dark 80s synths, huge reverbs, gritty",
+   "dims": {
+    "brightness": 0.45,
+    "grit": 0.55,
+    "space": 0.8,
+    "vintage": 0.55,
+    "width": 0.8
+   },
+   "scale": "minor",
+   "recipes": [
+    "cs80-brass-lite"
+   ]
+  },
+  {
+   "key": "80s",
+   "display": "80s",
+   "aliases": [
+    "80s",
+    "eighties",
+    "ochentas",
+    "80s synth",
+    "1980s"
+   ],
+   "desc": "80s: analog polysynths, ensemble chorus, PWM, gated-style reverb",
+   "dims": {
+    "vintage": 0.7,
+    "brightness": 0.6,
+    "width": 0.75,
+    "warmth": 0.65
+   },
+   "scale": "minor",
+   "recipes": [
+    "pwm",
+    "ensemble",
+    "80s-reverb"
+   ]
+  },
+  {
+   "key": "synthwave",
+   "display": "Synthwave",
+   "aliases": [
+    "synthwave",
+    "outrun",
+    "retrowave",
+    "night drive",
+    "stranger things",
+    "darksynth"
+   ],
+   "desc": "synthwave / outrun: juno-like pads, sequenced basses, arps, neon nostalgia",
+   "dims": {
+    "vintage": 0.7,
+    "warmth": 0.65,
+    "space": 0.65,
+    "width": 0.8,
+    "brightness": 0.55
+   },
+   "scale": "minor",
+   "recipes": [
+    "juno",
+    "80s-reverb"
+   ]
+  },
+  {
+   "key": "90s",
+   "display": "90s",
+   "aliases": [
+    "90s",
+    "nineties",
+    "noventas",
+    "1990s"
+   ],
+   "desc": "90s: rave stabs, M1 organs and pianos, early digital synths",
+   "dims": {
+    "vintage": 0.6,
+    "brightness": 0.6,
+    "punch": 0.65
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "y2k_rave",
+   "display": "Y2K Rave",
+   "aliases": [
+    "y2k",
+    "2000s",
+    "rave",
+    "raver",
+    "early 2000s",
+    "dosmiles",
+    "old rave",
+    "90s rave"
+   ],
+   "desc": "late 90s / early 2000s rave: hoovers, trance plucks, hard energy, retro-futuristic",
+   "dims": {
+    "energy": 0.9,
+    "brightness": 0.65,
+    "grit": 0.55,
+    "vintage": 0.5,
+    "width": 0.75
+   },
+   "scale": "minor",
+   "recipes": [
+    "supersaw"
+   ]
+  },
+  {
+   "key": "vaporwave",
+   "display": "Vaporwave",
+   "aliases": [
+    "vaporwave",
+    "vapor",
+    "mall",
+    "aesthetic"
+   ],
+   "desc": "vaporwave: slowed, warped, detuned, dreamy, lo-fi tape",
+   "dims": {
+    "vintage": 0.9,
+    "warmth": 0.75,
+    "space": 0.8,
+    "energy": 0.2,
+    "movement": 0.5
+   },
+   "scale": "major",
+   "recipes": [
+    "tape-wobble"
+   ]
+  },
+  {
+   "key": "chiptune",
+   "display": "Chiptune",
+   "aliases": [
+    "chiptune",
+    "8bit",
+    "8 bit",
+    "8-bit",
+    "retro game",
+    "videogame",
+    "video game",
+    "nintendo",
+    "gameboy",
+    "arcade",
+    "pixel"
+   ],
+   "desc": "chiptune / 8-bit video game: square and pulse waves, no reverb, instant attack",
+   "dims": {
+    "brightness": 0.75,
+    "space": 0.1,
+    "punch": 0.85,
+    "vintage": 0.5,
+    "width": 0.1
+   },
+   "scale": "major",
+   "recipes": [
+    "chiptune"
+   ]
+  },
+  {
+   "key": "lofi",
+   "display": "Lo-fi",
+   "aliases": [
+    "lofi",
+    "lo fi",
+    "lo-fi",
+    "dusty",
+    "vinyl",
+    "cassette",
+    "tape"
+   ],
+   "desc": "lo-fi: dusty, warm, vinyl crackle, tape wobble",
+   "dims": {
+    "vintage": 0.95,
+    "warmth": 0.85,
+    "brightness": 0.3,
+    "texture": 0.55,
+    "energy": 0.3
+   },
+   "scale": "dorian",
+   "recipes": [
+    "tape-wobble",
+    "vinyl"
+   ]
+  },
+  {
+   "key": "dreamy",
+   "display": "Dreamy",
+   "aliases": [
+    "dreamy",
+    "dream",
+    "ethereal",
+    "etereo",
+    "floaty",
+    "floating",
+    "sonador",
+    "celestial",
+    "heavenly",
+    "angelic",
+    "angelical",
+    "cloudy"
+   ],
+   "desc": "dreamy, ethereal, floating, heavenly",
+   "dims": {
+    "space": 0.9,
+    "brightness": 0.65,
+    "energy": 0.3,
+    "width": 0.85,
+    "movement": 0.5,
+    "punch": 0.2
+   },
+   "scale": "lydian",
+   "recipes": [
+    "shimmer"
+   ]
+  },
+  {
+   "key": "euphoric",
+   "display": "Euphoric",
+   "aliases": [
+    "euphoric",
+    "uplifting",
+    "euforico",
+    "euforia",
+    "anthemic",
+    "hands up",
+    "festival"
+   ],
+   "desc": "euphoric, uplifting, anthemic, big and bright",
+   "dims": {
+    "energy": 0.85,
+    "brightness": 0.8,
+    "space": 0.75,
+    "width": 0.9,
+    "thickness": 0.8
+   },
+   "scale": "major",
+   "recipes": [
+    "supersaw"
+   ]
+  },
+  {
+   "key": "epic",
+   "display": "Epic",
+   "aliases": [
+    "epic",
+    "massive",
+    "huge",
+    "giant",
+    "heroic",
+    "majestic",
+    "enorme",
+    "gigante",
+    "epico",
+    "cinematic"
+   ],
+   "desc": "epic, massive, heroic, cinematic",
+   "dims": {
+    "thickness": 0.9,
+    "width": 0.85,
+    "space": 0.8,
+    "energy": 0.8
+   },
+   "scale": "minor",
+   "recipes": [
+    "big-reverb"
+   ]
+  },
+  {
+   "key": "aggressive",
+   "display": "Aggressive",
+   "aliases": [
+    "aggressive",
+    "angry",
+    "brutal",
+    "violent",
+    "rage",
+    "agresivo",
+    "rabioso",
+    "hard hitting"
+   ],
+   "desc": "aggressive, angry, brutal, distorted",
+   "dims": {
+    "grit": 0.9,
+    "energy": 0.95,
+    "punch": 0.85,
+    "brightness": 0.6
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "distorted"
+   ]
+  },
+  {
+   "key": "underground",
+   "display": "Underground",
+   "aliases": [
+    "underground",
+    "warehouse",
+    "basement",
+    "raw",
+    "subterraneo",
+    "sotano"
+   ],
+   "desc": "underground: raw, dark, minimal, gritty",
+   "dims": {
+    "brightness": 0.3,
+    "grit": 0.6,
+    "space": 0.45,
+    "vintage": 0.4
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "industrial",
+   "display": "Industrial",
+   "aliases": [
+    "industrial",
+    "mechanical",
+    "machine",
+    "factory",
+    "metal",
+    "metalico"
+   ],
+   "desc": "industrial: metallic, distorted, mechanical, harsh",
+   "dims": {
+    "metallic": 0.75,
+    "grit": 0.85,
+    "brightness": 0.55,
+    "warmth": 0.2
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "distorted"
+   ]
+  },
+  {
+   "key": "hypnotic",
+   "display": "Hypnotic",
+   "aliases": [
+    "hypnotic",
+    "hipnotico",
+    "hipnotica",
+    "trance-like",
+    "repetitive",
+    "mesmerizing"
+   ],
+   "desc": "hypnotic, repetitive, slowly evolving",
+   "dims": {
+    "movement": 0.7,
+    "space": 0.6,
+    "energy": 0.55
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "psychedelic",
+   "display": "Psychedelic",
+   "aliases": [
+    "psychedelic",
+    "trippy",
+    "acid trip",
+    "psicodelico",
+    "mind bending"
+   ],
+   "desc": "psychedelic, trippy, swirling, modulated",
+   "dims": {
+    "movement": 0.9,
+    "space": 0.75,
+    "width": 0.8,
+    "texture": 0.5
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "ping-delay"
+   ]
+  },
+  {
+   "key": "cosmic",
+   "display": "Cosmic",
+   "aliases": [
+    "cosmic",
+    "galactic",
+    "stellar",
+    "interstellar",
+    "cosmico",
+    "espacial",
+    "astral"
+   ],
+   "desc": "cosmic, spacey, vast, shimmering",
+   "dims": {
+    "space": 0.95,
+    "width": 0.9,
+    "brightness": 0.6,
+    "movement": 0.6
+   },
+   "scale": "lydian",
+   "recipes": [
+    "shimmer"
+   ]
+  },
+  {
+   "key": "underwater",
+   "display": "Underwater",
+   "aliases": [
+    "underwater",
+    "watery",
+    "aquatic",
+    "bubbly",
+    "fluid",
+    "submarino",
+    "acuatico"
+   ],
+   "desc": "underwater, liquid, muffled, bubbling",
+   "dims": {
+    "brightness": 0.25,
+    "movement": 0.65,
+    "space": 0.7,
+    "warmth": 0.6
+   },
+   "scale": "dorian",
+   "recipes": [
+    "chorus"
+   ]
+  },
+  {
+   "key": "organic",
+   "display": "Organic",
+   "aliases": [
+    "organic",
+    "natural",
+    "acoustic",
+    "earthy",
+    "organico",
+    "natural"
+   ],
+   "desc": "organic, natural, earthy, woody",
+   "dims": {
+    "warmth": 0.8,
+    "metallic": 0.1,
+    "texture": 0.4,
+    "grit": 0.15
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "tribal",
+   "display": "Tribal",
+   "aliases": [
+    "tribal",
+    "shamanic",
+    "ritual",
+    "spiritual",
+    "chamanico",
+    "ancestral"
+   ],
+   "desc": "tribal, ritual, percussive, earthy",
+   "dims": {
+    "punch": 0.8,
+    "warmth": 0.7,
+    "space": 0.55,
+    "length": 0.35
+   },
+   "scale": "phrygian"
+  },
+  {
+   "key": "tropical",
+   "display": "Tropical",
+   "aliases": [
+    "tropical",
+    "summer",
+    "sunny",
+    "beach",
+    "island",
+    "playa",
+    "verano",
+    "caribe",
+    "caribbean"
+   ],
+   "desc": "tropical, summery, sunny, marimba and steel-drum vibes",
+   "dims": {
+    "brightness": 0.75,
+    "warmth": 0.7,
+    "energy": 0.6,
+    "length": 0.35,
+    "punch": 0.6
+   },
+   "scale": "major"
+  },
+  {
+   "key": "groovy",
+   "display": "Groovy",
+   "aliases": [
+    "groovy",
+    "funky",
+    "funk",
+    "bouncy",
+    "bounce",
+    "swing",
+    "sabroso",
+    "rebote"
+   ],
+   "desc": "groovy, funky, bouncy",
+   "dims": {
+    "punch": 0.75,
+    "pump": 0.5,
+    "length": 0.35,
+    "warmth": 0.65
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "jazzy",
+   "display": "Jazzy",
+   "aliases": [
+    "jazzy",
+    "jazz",
+    "neo soul",
+    "neosoul",
+    "soulful",
+    "soul",
+    "gospel",
+    "rnb",
+    "r&b"
+   ],
+   "desc": "jazzy / soulful: warm keys, rich 7th and 9th chords",
+   "dims": {
+    "warmth": 0.85,
+    "vintage": 0.55,
+    "brightness": 0.45,
+    "grit": 0.1
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "romantic",
+   "display": "Romantic",
+   "aliases": [
+    "romantic",
+    "romantico",
+    "romantica",
+    "love",
+    "lovely",
+    "tender",
+    "sensual",
+    "sexy"
+   ],
+   "desc": "romantic, sensual, warm and intimate",
+   "dims": {
+    "warmth": 0.8,
+    "space": 0.6,
+    "energy": 0.4,
+    "brightness": 0.5
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "chill",
+   "display": "Chill",
+   "aliases": [
+    "chill",
+    "chilled",
+    "calm",
+    "relaxed",
+    "lazy",
+    "laid back",
+    "peaceful",
+    "tranquilo",
+    "relajado",
+    "zen"
+   ],
+   "desc": "chill, relaxed, calm",
+   "dims": {
+    "energy": 0.2,
+    "grit": 0.15,
+    "punch": 0.3,
+    "space": 0.6,
+    "warmth": 0.7
+   },
+   "scale": "major"
+  },
+  {
+   "key": "energetic",
+   "display": "Energetic",
+   "aliases": [
+    "energetic",
+    "hype",
+    "hyped",
+    "driving",
+    "intense",
+    "banger",
+    "energetico",
+    "potente",
+    "prendido"
+   ],
+   "desc": "energetic, driving, hype",
+   "dims": {
+    "energy": 0.9,
+    "punch": 0.8,
+    "brightness": 0.65
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "playful",
+   "display": "Playful",
+   "aliases": [
+    "playful",
+    "cute",
+    "kawaii",
+    "bubblegum",
+    "silly",
+    "quirky",
+    "juguete",
+    "tierno"
+   ],
+   "desc": "playful, cute, bouncy, toy-like",
+   "dims": {
+    "brightness": 0.8,
+    "length": 0.3,
+    "punch": 0.7,
+    "metallic": 0.35,
+    "energy": 0.65
+   },
+   "scale": "major"
+  },
+  {
+   "key": "cheesy",
+   "display": "Cheesy",
+   "aliases": [
+    "cheesy",
+    "eurodance",
+    "90s pop",
+    "kitsch",
+    "cursi"
+   ],
+   "desc": "cheesy eurodance / pop: bright supersaws and pianos",
+   "dims": {
+    "brightness": 0.8,
+    "energy": 0.8,
+    "width": 0.75
+   },
+   "scale": "major",
+   "recipes": [
+    "supersaw"
+   ]
+  },
+  {
+   "key": "woozy",
+   "display": "Woozy",
+   "aliases": [
+    "woozy",
+    "drunk",
+    "wonky",
+    "warped",
+    "seasick",
+    "wavy",
+    "mareado"
+   ],
+   "desc": "woozy, wonky, detuned, pitch-wobbling",
+   "dims": {
+    "movement": 0.75,
+    "vintage": 0.6,
+    "warmth": 0.6
+   },
+   "scale": "minor",
+   "recipes": [
+    "tape-wobble"
+   ]
+  },
+  {
+   "key": "glitchy",
+   "display": "Glitchy",
+   "aliases": [
+    "glitchy",
+    "glitch",
+    "stutter",
+    "stuttering",
+    "broken",
+    "idm",
+    "digital glitch"
+   ],
+   "desc": "glitchy, stuttering, broken digital textures",
+   "dims": {
+    "texture": 0.85,
+    "metallic": 0.55,
+    "movement": 0.75,
+    "warmth": 0.2
+   },
+   "scale": "minor",
+   "recipes": [
+    "bitcrush"
+   ]
+  },
+  {
+   "key": "cold",
+   "display": "Cold",
+   "aliases": [
+    "cold",
+    "icy",
+    "frozen",
+    "frio",
+    "fria",
+    "helado",
+    "sterile",
+    "arctic"
+   ],
+   "desc": "cold, icy, sterile: bright, digital, metallic, no warmth",
+   "dims": {
+    "warmth": 0.05,
+    "brightness": 0.75,
+    "metallic": 0.55,
+    "grit": 0.2,
+    "space": 0.55
+   },
+   "scale": "minor",
+   "recipes": [
+    "icy"
+   ]
+  },
+  {
+   "key": "warm",
+   "display": "Warm",
+   "aliases": [
+    "warm",
+    "cozy",
+    "analog warm",
+    "calido",
+    "calida",
+    "caliente",
+    "toasty"
+   ],
+   "desc": "warm, cozy, analog, rounded",
+   "dims": {
+    "warmth": 0.9,
+    "brightness": 0.4,
+    "grit": 0.3
+   },
+   "scale": "major"
+  },
+  {
+   "key": "hot",
+   "display": "Fiery",
+   "aliases": [
+    "hot",
+    "fiery",
+    "fire",
+    "burning",
+    "spicy",
+    "fuego",
+    "picante",
+    "candela"
+   ],
+   "desc": "hot, fiery, saturated and energetic",
+   "dims": {
+    "grit": 0.65,
+    "energy": 0.85,
+    "warmth": 0.75,
+    "brightness": 0.65
+   },
+   "scale": "phrygian"
+  },
+  {
+   "key": "clean",
+   "display": "Clean",
+   "aliases": [
+    "clean",
+    "polished",
+    "pristine",
+    "pure",
+    "hi fi",
+    "limpio",
+    "pulido"
+   ],
+   "desc": "clean, polished, pristine",
+   "dims": {
+    "grit": 0.05,
+    "texture": 0.05,
+    "vintage": 0.05
+   }
+  },
+  {
+   "key": "gritty",
+   "display": "Gritty",
+   "aliases": [
+    "gritty",
+    "dirty",
+    "filthy",
+    "grimy",
+    "nasty",
+    "sucio",
+    "mugroso"
+   ],
+   "desc": "gritty, dirty, grimy",
+   "dims": {
+    "grit": 0.85,
+    "texture": 0.4
+   },
+   "recipes": [
+    "distorted"
+   ]
+  },
+  {
+   "key": "minimal",
+   "display": "Minimal",
+   "aliases": [
+    "minimal",
+    "minimalist",
+    "sparse",
+    "stripped",
+    "simple"
+   ],
+   "desc": "minimal, sparse, stripped-back",
+   "dims": {
+    "length": 0.3,
+    "space": 0.4,
+    "thickness": 0.35,
+    "movement": 0.4
+   }
+  },
+  {
+   "key": "maximal",
+   "display": "Maximal",
+   "aliases": [
+    "maximal",
+    "maximalist",
+    "wall of sound",
+    "over the top",
+    "overkill"
+   ],
+   "desc": "maximal, stacked, huge wall of sound",
+   "dims": {
+    "thickness": 0.95,
+    "width": 0.95,
+    "energy": 0.9,
+    "space": 0.7
+   },
+   "recipes": [
+    "supersaw"
+   ]
+  },
+  {
+   "key": "nostalgic",
+   "display": "Nostalgic",
+   "aliases": [
+    "nostalgic",
+    "nostalgia",
+    "nostalgico",
+    "memories",
+    "childhood",
+    "throwback"
+   ],
+   "desc": "nostalgic, bittersweet, slightly vintage",
+   "dims": {
+    "vintage": 0.7,
+    "warmth": 0.75,
+    "space": 0.65,
+    "brightness": 0.45
+   },
+   "scale": "major",
+   "recipes": [
+    "tape-wobble"
+   ]
+  },
+  {
+   "key": "cinematic",
+   "display": "Cinematic",
+   "aliases": [
+    "cinematic",
+    "film",
+    "soundtrack",
+    "score",
+    "trailer",
+    "cinematografico"
+   ],
+   "desc": "cinematic, filmic, big spaces and slow swells",
+   "dims": {
+    "space": 0.85,
+    "length": 0.85,
+    "width": 0.85,
+    "punch": 0.25
+   },
+   "scale": "minor",
+   "recipes": [
+    "big-reverb"
+   ]
+  },
+  {
+   "key": "latin",
+   "display": "Latin",
+   "aliases": [
+    "latino",
+    "latin vibe",
+    "caliente latin",
+    "tropical latin",
+    "sabor"
+   ],
+   "desc": "latin urban feel: bright plucks, dembow bounce, warm keys",
+   "dims": {
+    "brightness": 0.65,
+    "punch": 0.7,
+    "warmth": 0.65,
+    "energy": 0.7
+   },
+   "scale": "minor"
+  },
+  {
+   "key": "img_icy",
+   "kind": "imagery",
+   "display": "Icy",
+   "aliases": [
+    "chilly",
+    "chill air",
+    "wintry",
+    "winter",
+    "snow",
+    "snowy",
+    "frost",
+    "frosty",
+    "glacier",
+    "glacial",
+    "ice",
+    "arctic",
+    "polar",
+    "nieve",
+    "invierno",
+    "escarcha",
+    "hielo"
+   ],
+   "desc": "chilly / icy / snowy imagery: glassy metallic partials, shimmering, bright undamped reverb, no warmth",
+   "dims": {
+    "warmth": 0.05,
+    "brightness": 0.75,
+    "metallic": 0.55,
+    "space": 0.7,
+    "grit": 0.1
+   },
+   "scale": "minor",
+   "recipes": [
+    "icy"
+   ]
+  },
+  {
+   "key": "img_space",
+   "kind": "imagery",
+   "display": "Outer space",
+   "aliases": [
+    "outer space",
+    "space",
+    "spacey",
+    "spacy",
+    "galaxy",
+    "nebula",
+    "stars",
+    "starry",
+    "universe",
+    "orbit",
+    "zero gravity",
+    "espacio",
+    "galaxia",
+    "estrellas",
+    "universo"
+   ],
+   "desc": "outer-space imagery: vast wide reverb, slow drift, shimmer, floating",
+   "dims": {
+    "space": 0.95,
+    "width": 0.9,
+    "movement": 0.6,
+    "brightness": 0.6,
+    "punch": 0.2
+   },
+   "scale": "lydian",
+   "recipes": [
+    "shimmer",
+    "slow-drift"
+   ]
+  },
+  {
+   "key": "img_dive",
+   "kind": "imagery",
+   "display": "Dive",
+   "aliases": [
+    "dive",
+    "diving",
+    "falling",
+    "descent",
+    "descending",
+    "sinking",
+    "plunge",
+    "freefall",
+    "free fall",
+    "caida",
+    "cayendo",
+    "clavado"
+   ],
+   "desc": "diving / falling imagery: slow downward pitch fall and darkening",
+   "dims": {
+    "movement": 0.7,
+    "brightness": 0.45
+   },
+   "recipes": [
+    "dive"
+   ]
+  },
+  {
+   "key": "img_rise",
+   "kind": "imagery",
+   "display": "Rise",
+   "aliases": [
+    "rising",
+    "ascending",
+    "lift off",
+    "liftoff",
+    "takeoff",
+    "elevating",
+    "subiendo",
+    "despegue"
+   ],
+   "desc": "rising / ascending imagery: upward pitch glide, brightening",
+   "dims": {
+    "movement": 0.7,
+    "brightness": 0.65,
+    "energy": 0.7
+   },
+   "recipes": [
+    "rise"
+   ]
+  },
+  {
+   "key": "img_ocean",
+   "kind": "imagery",
+   "display": "Ocean",
+   "aliases": [
+    "ocean",
+    "sea",
+    "waves",
+    "tide",
+    "surf",
+    "mar",
+    "oceano",
+    "olas"
+   ],
+   "desc": "ocean / waves imagery: slow 4-bar swells, washing noise, wide",
+   "dims": {
+    "movement": 0.7,
+    "space": 0.8,
+    "texture": 0.45,
+    "width": 0.85,
+    "punch": 0.15
+   },
+   "scale": "lydian",
+   "recipes": [
+    "swell"
+   ]
+  },
+  {
+   "key": "img_rain",
+   "kind": "imagery",
+   "display": "Rain",
+   "aliases": [
+    "rain",
+    "rainy",
+    "raindrops",
+    "drizzle",
+    "lluvia",
+    "llovizna"
+   ],
+   "desc": "rain imagery: soft crackling noise, melancholic, grey",
+   "dims": {
+    "texture": 0.65,
+    "brightness": 0.4,
+    "space": 0.65,
+    "energy": 0.3
+   },
+   "scale": "minor",
+   "recipes": [
+    "vinyl"
+   ]
+  },
+  {
+   "key": "img_wind",
+   "kind": "imagery",
+   "display": "Wind",
+   "aliases": [
+    "wind",
+    "windy",
+    "breeze",
+    "gust",
+    "whoosh",
+    "viento",
+    "brisa"
+   ],
+   "desc": "wind imagery: breathy filtered noise swept by a slow LFO",
+   "dims": {
+    "texture": 0.85,
+    "movement": 0.75,
+    "space": 0.7
+   },
+   "recipes": [
+    "wind"
+   ]
+  },
+  {
+   "key": "img_storm",
+   "kind": "imagery",
+   "display": "Storm",
+   "aliases": [
+    "storm",
+    "stormy",
+    "thunder",
+    "lightning",
+    "tempest",
+    "hurricane",
+    "tormenta",
+    "trueno"
+   ],
+   "desc": "storm imagery: dark, rumbling, turbulent, noisy",
+   "dims": {
+    "brightness": 0.25,
+    "grit": 0.6,
+    "movement": 0.8,
+    "texture": 0.7,
+    "energy": 0.8
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "wind"
+   ]
+  },
+  {
+   "key": "img_forest",
+   "kind": "imagery",
+   "display": "Forest",
+   "aliases": [
+    "forest",
+    "woods",
+    "jungle vibes",
+    "nature",
+    "leaves",
+    "bosque",
+    "selva",
+    "naturaleza"
+   ],
+   "desc": "forest / nature imagery: organic, woody, airy, gentle movement",
+   "dims": {
+    "warmth": 0.8,
+    "metallic": 0.1,
+    "texture": 0.45,
+    "space": 0.6,
+    "movement": 0.45
+   },
+   "scale": "dorian"
+  },
+  {
+   "key": "img_desert",
+   "kind": "imagery",
+   "display": "Desert",
+   "aliases": [
+    "desert",
+    "dune",
+    "dunes",
+    "sand",
+    "sahara",
+    "arabian",
+    "desierto",
+    "arena"
+   ],
+   "desc": "desert imagery: hot, dry, exotic (phrygian dominant), sparse",
+   "dims": {
+    "warmth": 0.8,
+    "space": 0.55,
+    "brightness": 0.6
+   },
+   "scale": "harmonic_minor"
+  },
+  {
+   "key": "img_neon_city",
+   "kind": "imagery",
+   "display": "Neon city",
+   "aliases": [
+    "neon",
+    "city",
+    "city lights",
+    "downtown",
+    "night city",
+    "tokyo",
+    "metropolis",
+    "ciudad",
+    "neones"
+   ],
+   "desc": "neon city at night imagery: 80s synths, glossy reverb, cool",
+   "dims": {
+    "vintage": 0.6,
+    "brightness": 0.6,
+    "space": 0.65,
+    "width": 0.8,
+    "warmth": 0.45
+   },
+   "scale": "minor",
+   "recipes": [
+    "juno",
+    "80s-reverb"
+   ]
+  },
+  {
+   "key": "img_cathedral",
+   "kind": "imagery",
+   "display": "Cathedral",
+   "aliases": [
+    "cathedral",
+    "church",
+    "choir hall",
+    "temple",
+    "sacred",
+    "holy",
+    "catedral",
+    "iglesia",
+    "templo"
+   ],
+   "desc": "cathedral / sacred imagery: huge long reverb, organ or choir character",
+   "dims": {
+    "space": 1.0,
+    "length": 0.9,
+    "punch": 0.2
+   },
+   "scale": "major",
+   "recipes": [
+    "big-reverb"
+   ]
+  },
+  {
+   "key": "img_cave",
+   "kind": "imagery",
+   "display": "Cave",
+   "aliases": [
+    "cave",
+    "cavern",
+    "tunnel",
+    "underground cave",
+    "cueva",
+    "tunel"
+   ],
+   "desc": "cave / tunnel imagery: dark, echoing, dripping",
+   "dims": {
+    "brightness": 0.25,
+    "space": 0.85,
+    "texture": 0.4
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "dub-delay"
+   ]
+  },
+  {
+   "key": "img_sunrise",
+   "kind": "imagery",
+   "display": "Sunrise",
+   "aliases": [
+    "sunrise",
+    "dawn",
+    "morning",
+    "sunrise set",
+    "amanecer",
+    "madrugada",
+    "golden hour"
+   ],
+   "desc": "sunrise imagery: warm, slowly brightening, hopeful, spacious",
+   "dims": {
+    "warmth": 0.75,
+    "brightness": 0.65,
+    "space": 0.75,
+    "energy": 0.5
+   },
+   "scale": "lydian",
+   "recipes": [
+    "swell"
+   ]
+  },
+  {
+   "key": "img_sunset",
+   "kind": "imagery",
+   "display": "Sunset",
+   "aliases": [
+    "sunset",
+    "dusk",
+    "twilight",
+    "atardecer",
+    "ocaso"
+   ],
+   "desc": "sunset imagery: warm, nostalgic, gently fading",
+   "dims": {
+    "warmth": 0.85,
+    "brightness": 0.45,
+    "space": 0.7,
+    "vintage": 0.45
+   },
+   "scale": "major"
+  },
+  {
+   "key": "img_fire",
+   "kind": "imagery",
+   "display": "Fire",
+   "aliases": [
+    "fire",
+    "flames",
+    "burning",
+    "lava",
+    "volcano",
+    "fuego",
+    "llamas",
+    "volcan"
+   ],
+   "desc": "fire imagery: hot, crackling, saturated, aggressive",
+   "dims": {
+    "grit": 0.75,
+    "warmth": 0.8,
+    "texture": 0.55,
+    "energy": 0.85
+   },
+   "scale": "phrygian",
+   "recipes": [
+    "distorted-light"
+   ]
+  },
+  {
+   "key": "img_clouds",
+   "kind": "imagery",
+   "display": "Clouds",
+   "aliases": [
+    "clouds",
+    "cloud",
+    "skies",
+    "heaven",
+    "nubes",
+    "cielo"
+   ],
+   "desc": "clouds / sky imagery: soft, airy, floating, slow attack",
+   "dims": {
+    "space": 0.85,
+    "punch": 0.1,
+    "brightness": 0.65,
+    "texture": 0.4,
+    "width": 0.85
+   },
+   "scale": "lydian",
+   "recipes": [
+    "shimmer"
+   ]
+  },
+  {
+   "key": "img_machine",
+   "kind": "imagery",
+   "display": "Machine",
+   "aliases": [
+    "machine",
+    "machinery",
+    "robot",
+    "robots",
+    "android",
+    "cyborg",
+    "maquina",
+    "robotico"
+   ],
+   "desc": "machine / robot imagery: metallic, precise, bit-crushed, formant talk",
+   "dims": {
+    "metallic": 0.8,
+    "warmth": 0.15,
+    "punch": 0.75,
+    "grit": 0.5
+   },
+   "scale": "dorian",
+   "recipes": [
+    "bitcrush"
+   ]
+  },
+  {
+   "key": "img_ghost",
+   "kind": "imagery",
+   "display": "Ghost",
+   "aliases": [
+    "ghost",
+    "ghosts",
+    "phantom",
+    "spirit",
+    "haunted",
+    "fantasma",
+    "espiritu"
+   ],
+   "desc": "ghost imagery: airy, pitch-wobbling, distant, eerie",
+   "dims": {
+    "space": 0.9,
+    "movement": 0.65,
+    "brightness": 0.5,
+    "punch": 0.1
+   },
+   "scale": "harmonic_minor",
+   "recipes": [
+    "tape-wobble",
+    "shimmer"
+   ]
+  },
+  {
+   "key": "img_underwater",
+   "kind": "imagery",
+   "display": "Underwater",
+   "aliases": [
+    "underwater",
+    "deep sea",
+    "submerged",
+    "abyss",
+    "bajo el agua",
+    "abismo"
+   ],
+   "desc": "underwater imagery: muffled, bubbling, slow swirling",
+   "dims": {
+    "brightness": 0.2,
+    "movement": 0.65,
+    "space": 0.75
+   },
+   "scale": "dorian",
+   "recipes": [
+    "chorus",
+    "slow-drift"
+   ]
+  },
+  {
+   "key": "fx_plate",
+   "kind": "fx",
+   "display": "Plate",
+   "aliases": [
+    "plate reverb",
+    "plate verb",
+    "plate",
+    "plated"
+   ],
+   "desc": "plate reverb: dense, bright, smooth tail (vocals, snares, keys)",
+   "dims": {
+    "space": 0.65
+   },
+   "recipes": [
+    "plate-reverb"
+   ]
+  },
+  {
+   "key": "fx_room",
+   "kind": "fx",
+   "display": "Room",
+   "aliases": [
+    "room reverb",
+    "small room",
+    "tight room",
+    "drum room",
+    "room sound",
+    "room"
+   ],
+   "desc": "room reverb: small, short, natural ambience",
+   "dims": {
+    "space": 0.4
+   },
+   "recipes": [
+    "room-reverb"
+   ]
+  },
+  {
+   "key": "fx_spring",
+   "kind": "fx",
+   "display": "Spring",
+   "aliases": [
+    "spring reverb",
+    "springy",
+    "spring tank",
+    "surf",
+    "surf guitar",
+    "dub reverb",
+    "spring verb"
+   ],
+   "desc": "spring reverb: boingy, drippy tank (dub, surf, guitar amps)",
+   "dims": {
+    "space": 0.6,
+    "vintage": 0.6
+   },
+   "recipes": [
+    "spring-reverb"
+   ]
+  },
+  {
+   "key": "fx_shimmer",
+   "kind": "fx",
+   "display": "Shimmer",
+   "aliases": [
+    "shimmer reverb",
+    "shimmer verb",
+    "octave reverb",
+    "halo",
+    "angelic"
+   ],
+   "desc": "shimmer reverb: an octave-up halo growing in the tail",
+   "dims": {
+    "space": 0.85,
+    "brightness": 0.65
+   },
+   "recipes": [
+    "shimmer"
+   ]
+  },
+  {
+   "key": "fx_tape_echo",
+   "kind": "fx",
+   "display": "Tape Echo",
+   "aliases": [
+    "tape delay",
+    "tape echo",
+    "space echo",
+    "echoplex",
+    "analog delay",
+    "dub echo",
+    "wobbly delay",
+    "wonky delay"
+   ],
+   "desc": "tape echo: warm, wobbly, darker repeats that saturate",
+   "dims": {
+    "space": 0.6,
+    "vintage": 0.6
+   },
+   "recipes": [
+    "tape-delay"
+   ]
+  },
+  {
+   "key": "fx_reverse",
+   "kind": "fx",
+   "display": "Reversed",
+   "aliases": [
+    "reverse delay",
+    "reversed delay",
+    "reverse echo",
+    "reversed",
+    "reverse",
+    "backwards",
+    "backward"
+   ],
+   "desc": "reverse delay: echoes that play backwards and swell into the beat",
+   "dims": {
+    "space": 0.6
+   },
+   "recipes": [
+    "reverse-delay"
+   ]
+  },
+  {
+   "key": "fx_tape_sat",
+   "kind": "fx",
+   "display": "Tape",
+   "aliases": [
+    "tape saturation",
+    "tape saturated",
+    "saturated tape",
+    "taped",
+    "tape warmth",
+    "glued",
+    "glue"
+   ],
+   "desc": "tape saturation: soft, glued, warm compression",
+   "dims": {
+    "warmth": 0.7,
+    "grit": 0.45
+   },
+   "recipes": [
+    "tape-drive"
+   ]
+  },
+  {
+   "key": "fx_transformer",
+   "kind": "fx",
+   "display": "Console",
+   "aliases": [
+    "transformer",
+    "console",
+    "analog console",
+    "mixing desk",
+    "iron",
+    "analog warmth",
+    "console warmth"
+   ],
+   "desc": "transformer / console saturation: fat, warm lows, clean highs",
+   "dims": {
+    "warmth": 0.75,
+    "thickness": 0.6
+   },
+   "recipes": [
+    "transformer-drive"
+   ]
+  },
+  {
+   "key": "fx_comb",
+   "kind": "fx",
+   "display": "Comb",
+   "aliases": [
+    "comb filter",
+    "comb filtered",
+    "comb",
+    "flangy",
+    "karplus",
+    "string resonator",
+    "resonator"
+   ],
+   "desc": "comb filter: metallic, pitched ringing at the note",
+   "dims": {
+    "metallic": 0.7
+   },
+   "recipes": [
+    "comb-filter"
+   ]
+  },
+  {
+   "key": "fx_diode",
+   "kind": "fx",
+   "display": "Diode",
+   "aliases": [
+    "diode",
+    "diode filter",
+    "diode ladder",
+    "303 filter"
+   ],
+   "desc": "diode ladder filter: squelchy, rubbery resonance",
+   "dims": {
+    "movement": 0.55
+   },
+   "recipes": [
+    "diode-filter"
+   ]
+  },
+  {
+   "key": "fx_scream",
+   "kind": "fx",
+   "display": "Screaming",
+   "aliases": [
+    "screaming",
+    "scream",
+    "screamy",
+    "screaming filter",
+    "ms20",
+    "ms-20",
+    "ms 20",
+    "korg filter",
+    "squealing"
+   ],
+   "desc": "screaming filter: aggressive resonance that distorts when pushed",
+   "dims": {
+    "grit": 0.7,
+    "energy": 0.75
+   },
+   "recipes": [
+    "scream-filter"
+   ]
+  },
+  {
+   "key": "fx_dual_filter",
+   "kind": "fx",
+   "display": "Dual Filter",
+   "aliases": [
+    "dual filter",
+    "two filters",
+    "band sweep",
+    "bandpass sweep",
+    "band-pass sweep",
+    "filter band"
+   ],
+   "desc": "dual filter: low-pass and high-pass moving together",
+   "dims": {
+    "movement": 0.6
+   },
+   "recipes": [
+    "dual-filter"
+   ]
+  }
+ ],
+ "references": [
+  {
+   "key": "deadmau5",
+   "display": "Pumping Electro Progressive",
+   "kind": "artist",
+   "aliases": [
+    "deadmau5",
+    "deadmaus",
+    "deadmau",
+    "dead mau5",
+    "deadmouse",
+    "deadmau5s",
+    "joel zimmerman",
+    "mau5",
+    "deadma5",
+    "pumping electro progressive"
+   ],
+   "genres": {
+    "progressive_house": 0.6,
+    "big_room": 0.2,
+    "tech_house": 0.2
+   },
+   "dims": {
+    "pump": 0.85,
+    "brightness": 0.6,
+    "grit": 0.35,
+    "warmth": 0.45,
+    "width": 0.7
+   },
+   "bpm": 128,
+   "scale": "minor",
+   "signature": "progressive/electro house: detuned saw basses and chords with heavy sidechain pumping, 'Strobe' plucks with long delays, square leads",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "detuned-saws",
+      "heavy-sidechain"
+     ],
+     "dims": {
+      "thickness": 0.8,
+      "movement": 0.45,
+      "weight": 0.75
+     }
+    },
+    "pluck": {
+     "recipes": [
+      "strobe-pluck"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "detuned-saws",
+      "heavy-sidechain"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "detuned-saws",
+      "sidechain"
+     ],
+     "dims": {
+      "brightness": 0.7
+     }
+    },
+    "pad": {
+     "recipes": [
+      "detuned-saws",
+      "heavy-sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "eric_prydz",
+   "display": "Filtered Epic Progressive",
+   "kind": "artist",
+   "aliases": [
+    "eric prydz",
+    "prydz",
+    "pryda",
+    "cirez d",
+    "filtered epic progressive"
+   ],
+   "genres": {
+    "progressive_house": 0.8,
+    "melodic_techno": 0.2
+   },
+   "dims": {
+    "width": 0.85,
+    "movement": 0.6,
+    "space": 0.7,
+    "thickness": 0.8
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "progressive house: huge filtered saw chords, long filter builds, wide stereo, emotional leads",
+   "roles": {
+    "stab": {
+     "recipes": [
+      "supersaw",
+      "sidechain"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "sidechain"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "supersaw"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "detuned-saws",
+      "sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "avicii",
+   "display": "Euphoric Folk Progressive",
+   "kind": "artist",
+   "aliases": [
+    "avicii",
+    "avici",
+    "tim bergling",
+    "euphoric folk progressive"
+   ],
+   "genres": {
+    "progressive_house": 0.6,
+    "big_room": 0.4
+   },
+   "dims": {
+    "brightness": 0.8,
+    "energy": 0.8,
+    "width": 0.85,
+    "pump": 0.6
+   },
+   "bpm": 126,
+   "scale": "major",
+   "signature": "euphoric progressive house: bright supersaw 'Levels' leads, piano chords, folk-tinged melodies",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "levels-lead"
+     ]
+    },
+    "supersaw_lead": {
+     "recipes": [
+      "levels-lead"
+     ]
+    },
+    "keys": {
+     "recipes": [
+      "m1-piano"
+     ]
+    },
+    "pluck": {
+     "recipes": [
+      "trance-pluck"
+     ]
+    }
+   }
+  },
+  {
+   "key": "swedish_house_mafia",
+   "display": "Stadium Anthem Progressive",
+   "kind": "artist",
+   "aliases": [
+    "swedish house mafia",
+    "shm",
+    "axwell",
+    "ingrosso",
+    "steve angello",
+    "stadium anthem progressive"
+   ],
+   "genres": {
+    "progressive_house": 0.6,
+    "big_room": 0.4
+   },
+   "dims": {
+    "width": 0.9,
+    "energy": 0.85,
+    "brightness": 0.7,
+    "pump": 0.65
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "anthemic progressive house: big supersaw chords, pumping, stadium energy",
+   "roles": {
+    "supersaw_lead": {
+     "recipes": [
+      "supersaw",
+      "sidechain"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "supersaw",
+      "sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "martin_garrix",
+   "display": "Festival Big Room",
+   "kind": "artist",
+   "aliases": [
+    "martin garrix",
+    "garrix",
+    "animals",
+    "festival big room"
+   ],
+   "genres": {
+    "big_room": 0.9,
+    "progressive_house": 0.1
+   },
+   "dims": {
+    "energy": 1.0,
+    "brightness": 0.75,
+    "punch": 0.85,
+    "grit": 0.5
+   },
+   "bpm": 128,
+   "scale": "minor",
+   "signature": "big room: punchy festival leads, 'Animals'-style screechy drops",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "distorted"
+     ],
+     "dims": {
+      "grit": 0.7
+     }
+    }
+   }
+  },
+  {
+   "key": "calvin_harris",
+   "display": "Sunny Dance-Pop House",
+   "kind": "artist",
+   "aliases": [
+    "calvin harris",
+    "sunny dance-pop house"
+   ],
+   "genres": {
+    "big_room": 0.4,
+    "deep_house": 0.3,
+    "progressive_house": 0.3
+   },
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.75,
+    "warmth": 0.55
+   },
+   "bpm": 124,
+   "scale": "major",
+   "signature": "polished dance-pop house: bright plucks, funky basses, sunny chords",
+   "roles": {}
+  },
+  {
+   "key": "fisher",
+   "display": "Rubber Groove Tech House",
+   "kind": "artist",
+   "aliases": [
+    "fisher",
+    "paul fisher",
+    "losing it",
+    "rubber groove tech house"
+   ],
+   "genres": {
+    "tech_house": 1.0
+   },
+   "dims": {
+    "punch": 0.85,
+    "grit": 0.5,
+    "pump": 0.55,
+    "energy": 0.85
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "tech house: groovy rubbery basslines, playful vocal hooks, punchy drums",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ],
+     "dims": {
+      "movement": 0.55
+     }
+    }
+   }
+  },
+  {
+   "key": "chris_lake",
+   "display": "Dark Rolling Tech House",
+   "kind": "artist",
+   "aliases": [
+    "chris lake",
+    "dark rolling tech house"
+   ],
+   "genres": {
+    "tech_house": 1.0
+   },
+   "dims": {
+    "punch": 0.8,
+    "brightness": 0.35,
+    "grit": 0.45,
+    "pump": 0.5
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "tech house: dark rolling basses, groove, hypnotic loops",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "john_summit",
+   "display": "Vocal Hook Tech House",
+   "kind": "artist",
+   "aliases": [
+    "john summit",
+    "vocal hook tech house"
+   ],
+   "genres": {
+    "tech_house": 0.7,
+    "progressive_house": 0.3
+   },
+   "dims": {
+    "energy": 0.85,
+    "punch": 0.8,
+    "pump": 0.55
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "tech house: big basslines, vocal hooks",
+   "roles": {}
+  },
+  {
+   "key": "dom_dolla",
+   "display": "Bouncy Bass Tech House",
+   "kind": "artist",
+   "aliases": [
+    "dom dolla",
+    "domdolla",
+    "bouncy bass tech house"
+   ],
+   "genres": {
+    "tech_house": 1.0
+   },
+   "dims": {
+    "punch": 0.85,
+    "energy": 0.8,
+    "warmth": 0.55
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "tech house: bouncy bass grooves",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "disclosure",
+   "display": "Organ Bass Garage House",
+   "kind": "artist",
+   "aliases": [
+    "disclosure",
+    "organ bass garage house"
+   ],
+   "genres": {
+    "uk_garage": 0.5,
+    "deep_house": 0.5
+   },
+   "dims": {
+    "warmth": 0.65,
+    "punch": 0.7,
+    "brightness": 0.55
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "UK garage / house: M1 organ basses, chord stabs, chopped vocals",
+   "roles": {
+    "organ_bass": {
+     "recipes": [
+      "m1-organ"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "m1-organ"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "m1-organ"
+     ]
+    }
+   }
+  },
+  {
+   "key": "mk",
+   "display": "Dubby Garage House",
+   "kind": "artist",
+   "aliases": [
+    "mk",
+    "marc kinchen",
+    "dubby garage house"
+   ],
+   "genres": {
+    "uk_garage": 0.6,
+    "deep_house": 0.4
+   },
+   "dims": {
+    "warmth": 0.6,
+    "punch": 0.75
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "house / garage: organ basses, vocal chops, dubby chords",
+   "roles": {
+    "organ_bass": {
+     "recipes": [
+      "m1-organ"
+     ]
+    }
+   }
+  },
+  {
+   "key": "fred_again",
+   "display": "Emotional UKG",
+   "kind": "artist",
+   "aliases": [
+    "fred again",
+    "fred again..",
+    "fredagain",
+    "emotional ukg"
+   ],
+   "genres": {
+    "uk_garage": 0.5,
+    "deep_house": 0.3,
+    "ambient": 0.2
+   },
+   "dims": {
+    "warmth": 0.75,
+    "texture": 0.5,
+    "vintage": 0.5,
+    "space": 0.7,
+    "pump": 0.5
+   },
+   "bpm": 132,
+   "scale": "major",
+   "signature": "emotional UK garage/house: warm chopped vocals, lo-fi textures, lush pads",
+   "roles": {
+    "vocal_chop": {
+     "recipes": [
+      "formant"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "tape-wobble"
+     ],
+     "params": {
+      "unison": 4,
+      "cutoff_hz": 2200,
+      "sidechain_duck": 0.85
+     }
+    },
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.85,
+      "width": 0.0
+     },
+     "params": {
+      "pitch_drop_st": 32,
+      "pitch_decay_ms": 28
+     },
+     "v3": true
+    },
+    "snare": {
+     "recipes": [
+      "room-reverb"
+     ],
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 140
+     },
+     "v3": true
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 40
+     },
+     "v3": true
+    },
+    "bass": {
+     "recipes": [
+      "distorted"
+     ],
+     "params": {
+      "cutoff_hz": 600,
+      "drive": 0.55,
+      "decay_ms": 280,
+      "filter_model": "lp12"
+     },
+     "v3": true
+    },
+    "keys": {
+     "recipes": [
+      "m1-organ",
+      "room-reverb",
+      "distorted",
+      "sidechain"
+     ],
+     "params": {
+      "filter_env_decay_ms": 180,
+      "drive": 0.6,
+      "filter_model": "lp12"
+     },
+     "v3": true
+    },
+    "pluck": {
+     "recipes": [
+      "room-reverb",
+      "sidechain"
+     ],
+     "params": {
+      "decay_ms": 110,
+      "filter_model": "lp12"
+     },
+     "v3": true
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "room-reverb"
+     ],
+     "params": {
+      "fm_ratio": 1.73,
+      "noise_level": 0.3
+     },
+     "v3": true
+    }
+   }
+  },
+  {
+   "key": "kerri_chandler",
+   "display": "Jazzy Deep House",
+   "kind": "artist",
+   "aliases": [
+    "kerri chandler",
+    "kerri",
+    "jazzy deep house"
+   ],
+   "genres": {
+    "deep_house": 1.0
+   },
+   "dims": {
+    "warmth": 0.85,
+    "vintage": 0.55,
+    "brightness": 0.45
+   },
+   "bpm": 123,
+   "scale": "dorian",
+   "signature": "classic deep house: rhodes and organ chords, warm pads, jazzy minor 9ths",
+   "roles": {
+    "keys": {
+     "recipes": [
+      "dx7-epiano"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "m1-organ"
+     ]
+    }
+   }
+  },
+  {
+   "key": "larry_heard",
+   "display": "Chicago Analog Deep House",
+   "kind": "artist",
+   "aliases": [
+    "larry heard",
+    "mr fingers",
+    "mr. fingers",
+    "chicago analog deep house"
+   ],
+   "genres": {
+    "deep_house": 1.0
+   },
+   "dims": {
+    "warmth": 0.9,
+    "vintage": 0.8,
+    "space": 0.65,
+    "energy": 0.4
+   },
+   "bpm": 120,
+   "scale": "dorian",
+   "signature": "classic Chicago deep house: warm analog pads and basses",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "juno"
+     ]
+    }
+   }
+  },
+  {
+   "key": "black_coffee",
+   "display": "Spiritual Afro House",
+   "kind": "artist",
+   "aliases": [
+    "black coffee",
+    "blackcoffee",
+    "spiritual afro house"
+   ],
+   "genres": {
+    "afro_house": 0.8,
+    "deep_house": 0.2
+   },
+   "dims": {
+    "warmth": 0.8,
+    "space": 0.7,
+    "energy": 0.45
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "afro house: deep, spiritual, warm plucks and pads",
+   "roles": {}
+  },
+  {
+   "key": "keinemusik",
+   "display": "Organic Afro Bounce",
+   "kind": "artist",
+   "aliases": [
+    "keinemusik",
+    "&me",
+    "and me",
+    "rampa",
+    "adam port",
+    "move d",
+    "andme",
+    "organic afro bounce"
+   ],
+   "genres": {
+    "afro_house": 0.7,
+    "deep_house": 0.3
+   },
+   "dims": {
+    "warmth": 0.75,
+    "punch": 0.7,
+    "space": 0.6
+   },
+   "bpm": 120,
+   "scale": "minor",
+   "signature": "afro/organic house: bouncy basses, marimba-like plucks, vocal hooks",
+   "roles": {
+    "bell": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "solomun",
+   "display": "Emotional Melodic Deep House",
+   "kind": "artist",
+   "aliases": [
+    "solomun",
+    "emotional melodic deep house"
+   ],
+   "genres": {
+    "deep_house": 0.5,
+    "melodic_techno": 0.5
+   },
+   "dims": {
+    "warmth": 0.65,
+    "space": 0.7,
+    "movement": 0.55
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "melodic deep house: emotional pads and arps",
+   "roles": {}
+  },
+  {
+   "key": "purple_disco_machine",
+   "display": "Nu-Disco Funk House",
+   "kind": "artist",
+   "aliases": [
+    "purple disco machine",
+    "pdm",
+    "nu-disco funk house"
+   ],
+   "genres": {
+    "deep_house": 1.0
+   },
+   "dims": {
+    "vintage": 0.7,
+    "warmth": 0.75,
+    "brightness": 0.65,
+    "punch": 0.7
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "nu-disco / funky house: 80s funk basses, disco strings and brass",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "prophet-brass"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "solina"
+     ]
+    }
+   }
+  },
+  {
+   "key": "daft_punk",
+   "display": "Filtered French House",
+   "kind": "artist",
+   "aliases": [
+    "daft punk",
+    "daftpunk",
+    "thomas bangalter",
+    "filtered french house"
+   ],
+   "genres": {
+    "deep_house": 0.7,
+    "generic": 0.3
+   },
+   "dims": {
+    "vintage": 0.7,
+    "warmth": 0.7,
+    "pump": 0.7,
+    "movement": 0.55
+   },
+   "bpm": 123,
+   "scale": "dorian",
+   "signature": "French house: filtered disco loops, vocoder and talkbox leads, pumping",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "vocoder"
+     ]
+    },
+    "vocal_chop": {
+     "recipes": [
+      "vocoder"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "justice",
+   "display": "Crunchy Electro House",
+   "kind": "artist",
+   "aliases": [
+    "justice",
+    "gaspard auge",
+    "crunchy electro house"
+   ],
+   "genres": {
+    "big_room": 0.4,
+    "generic": 0.6
+   },
+   "dims": {
+    "grit": 0.9,
+    "vintage": 0.5,
+    "energy": 0.85
+   },
+   "bpm": 120,
+   "scale": "minor",
+   "signature": "distorted electro house: crunchy saturated basses and stabs",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "kaytranada",
+   "display": "Swung Funk House",
+   "kind": "artist",
+   "aliases": [
+    "kaytranada",
+    "kaytra",
+    "swung funk house"
+   ],
+   "genres": {
+    "deep_house": 0.5,
+    "boom_bap": 0.5
+   },
+   "dims": {
+    "warmth": 0.75,
+    "pump": 0.5,
+    "punch": 0.7
+   },
+   "bpm": 110,
+   "scale": "dorian",
+   "signature": "funky house/hip hop: bouncy warm synth basses, swung drums",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "lane_8",
+   "display": "Warm Melodic Progressive",
+   "kind": "artist",
+   "aliases": [
+    "lane 8",
+    "lane8",
+    "warm melodic progressive"
+   ],
+   "genres": {
+    "progressive_house": 0.6,
+    "melodic_techno": 0.4
+   },
+   "dims": {
+    "warmth": 0.7,
+    "space": 0.75,
+    "energy": 0.5
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "melodic progressive house: warm emotional pads and plucks",
+   "roles": {}
+  },
+  {
+   "key": "ben_bohmer",
+   "display": "Organic Melodic House",
+   "kind": "artist",
+   "aliases": [
+    "ben bohmer",
+    "ben boehmer",
+    "bohmer",
+    "organic melodic house"
+   ],
+   "genres": {
+    "progressive_house": 0.6,
+    "melodic_techno": 0.4
+   },
+   "dims": {
+    "warmth": 0.7,
+    "space": 0.75,
+    "movement": 0.55
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "melodic house: organic textures, emotive arps and pads",
+   "roles": {}
+  },
+  {
+   "key": "rufus_du_sol",
+   "display": "Melodic Drift House",
+   "kind": "artist",
+   "aliases": [
+    "rufus du sol",
+    "rufus",
+    "rufus dusol",
+    "melodic drift house"
+   ],
+   "genres": {
+    "progressive_house": 0.5,
+    "melodic_techno": 0.5
+   },
+   "dims": {
+    "space": 0.8,
+    "warmth": 0.65,
+    "energy": 0.6
+   },
+   "bpm": 120,
+   "scale": "minor",
+   "signature": "melodic/indie dance: emotive synth pads, big spaces",
+   "roles": {
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.9,
+      "width": 0.0
+     },
+     "params": {
+      "pitch_drop_st": 24,
+      "pitch_decay_ms": 38,
+      "click": 0.3
+     },
+     "v3": true
+    },
+    "snare": {
+     "recipes": [
+      "plate-reverb"
+     ],
+     "params": {
+      "noise_color": "pink",
+      "decay_ms": 220,
+      "reverb_send": 0.45
+     },
+     "v3": true
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 65
+     },
+     "v3": true
+    },
+    "bass": {
+     "recipes": [],
+     "params": {
+      "cutoff_hz": 450,
+      "drive": 0.35,
+      "mono": true,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    },
+    "pad": {
+     "recipes": [
+      "juno",
+      "plate-reverb",
+      "sidechain"
+     ],
+     "dims": {
+      "space": 0.9
+     },
+     "params": {
+      "unison": 7,
+      "detune": 0.42,
+      "cutoff_hz": 1200,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    },
+    "stab": {
+     "recipes": [
+      "plate-reverb",
+      "slow-drift",
+      "sidechain"
+     ],
+     "params": {
+      "filter_env_amount": 0.55,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    },
+    "pluck": {
+     "recipes": [
+      "plate-reverb",
+      "slow-drift",
+      "sidechain"
+     ],
+     "params": {
+      "decay_ms": 320,
+      "wow_flutter": 0.25,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "plate-reverb",
+      "slow-drift"
+     ],
+     "dims": {
+      "space": 0.8
+     },
+     "params": {
+      "fm_ratio": 2.0,
+      "cutoff_hz": 3200
+     },
+     "v3": true
+    }
+   }
+  },
+  {
+   "key": "bicep",
+   "display": "Rave Breakbeat Melodic",
+   "kind": "artist",
+   "aliases": [
+    "bicep",
+    "rave breakbeat melodic"
+   ],
+   "genres": {
+    "melodic_techno": 0.5,
+    "jungle": 0.2,
+    "ambient": 0.3
+   },
+   "dims": {
+    "vintage": 0.6,
+    "space": 0.75,
+    "movement": 0.6,
+    "width": 0.8
+   },
+   "bpm": 128,
+   "scale": "minor",
+   "signature": "melodic breakbeat/techno: 90s rave pads, hypnotic arps, emotional",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "juno"
+     ]
+    },
+    "arp": {
+     "recipes": [
+      "ping-delay"
+     ]
+    }
+   }
+  },
+  {
+   "key": "peggy_gou",
+   "display": "Retro 90s House",
+   "kind": "artist",
+   "aliases": [
+    "peggy gou",
+    "peggy",
+    "retro 90s house"
+   ],
+   "genres": {
+    "deep_house": 0.6,
+    "tech_house": 0.4
+   },
+   "dims": {
+    "vintage": 0.6,
+    "warmth": 0.6,
+    "punch": 0.65
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "retro 90s house: playful organs and pianos",
+   "roles": {}
+  },
+  {
+   "key": "kygo",
+   "display": "Tropical Chill House",
+   "kind": "artist",
+   "aliases": [
+    "kygo",
+    "tropical chill house"
+   ],
+   "genres": {
+    "deep_house": 0.5,
+    "generic": 0.5
+   },
+   "dims": {
+    "brightness": 0.7,
+    "warmth": 0.7,
+    "energy": 0.5
+   },
+   "bpm": 105,
+   "scale": "major",
+   "signature": "tropical house: marimba and pan-flute plucks, piano, chilled sunny vibe",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "fm-bell"
+     ]
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "flute"
+     ]
+    }
+   }
+  },
+  {
+   "key": "charlotte_de_witte",
+   "display": "Dark Acid Hard Techno",
+   "kind": "artist",
+   "aliases": [
+    "charlotte de witte",
+    "de witte",
+    "cdw",
+    "dark acid hard techno"
+   ],
+   "genres": {
+    "hard_techno": 0.7,
+    "acid_techno": 0.3
+   },
+   "dims": {
+    "brightness": 0.25,
+    "grit": 0.7,
+    "energy": 0.9,
+    "movement": 0.6
+   },
+   "bpm": 138,
+   "scale": "phrygian",
+   "signature": "dark hard techno: acid lines, rumbling low end, hypnotic stabs",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303"
+     ]
+    },
+    "rumble": {
+     "recipes": [
+      "rumble-reverb"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "amelie_lens",
+   "display": "Hypnotic Rave Acid",
+   "kind": "artist",
+   "aliases": [
+    "amelie lens",
+    "amelie",
+    "hypnotic rave acid"
+   ],
+   "genres": {
+    "hard_techno": 0.6,
+    "acid_techno": 0.4
+   },
+   "dims": {
+    "energy": 0.9,
+    "grit": 0.65,
+    "movement": 0.6
+   },
+   "bpm": 136,
+   "scale": "minor",
+   "signature": "hypnotic acid/hard techno: squelchy acid lines, rave stabs",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303"
+     ]
+    },
+    "stab": {
+     "recipes": [
+      "rave-stab"
+     ]
+    }
+   }
+  },
+  {
+   "key": "funk_tribu",
+   "display": "Neo-Rave Trance",
+   "kind": "artist",
+   "aliases": [
+    "funk tribu",
+    "funktribu",
+    "funk tribe",
+    "funk tribo",
+    "phonky tribu",
+    "neo-rave trance"
+   ],
+   "genres": {
+    "hard_techno": 0.55,
+    "trance": 0.45
+   },
+   "dims": {
+    "energy": 0.9,
+    "grit": 0.6,
+    "brightness": 0.6,
+    "space": 0.65,
+    "vintage": 0.5,
+    "movement": 0.6
+   },
+   "bpm": 150,
+   "scale": "minor",
+   "signature": "Colombian hard techno x melancholic trance (~150 BPM): early-2000s rave plucks and leads, rolling distorted basslines, retro-futuristic",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "trance-pluck",
+      "distorted-light"
+     ],
+     "params": {
+      "decay_ms": 130,
+      "resonance": 0.65,
+      "delay_send": 0.5,
+      "delay_sync": "1/8d",
+      "filter_model": "scream"
+     }
+    },
+    "lead": {
+     "recipes": [
+      "supersaw",
+      "distorted-light"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "distorted"
+     ],
+     "dims": {
+      "movement": 0.6,
+      "length": 0.25
+     },
+     "params": {
+      "cutoff_hz": 850,
+      "drive": 0.8,
+      "trance_gate": 0.5,
+      "filter_model": "scream"
+     }
+    },
+    "stab": {
+     "recipes": [
+      "rave-stab"
+     ]
+    },
+    "arp": {
+     "recipes": [
+      "trance-pluck"
+     ]
+    },
+    "kick": {
+     "recipes": [
+      "distorted"
+     ],
+     "dims": {
+      "width": 0.0
+     },
+     "params": {
+      "pitch_drop_st": 36,
+      "pitch_decay_ms": 22,
+      "drive": 0.75
+     },
+     "v3": true
+    },
+    "snare": {
+     "recipes": [
+      "big-reverb",
+      "distorted"
+     ],
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 160,
+      "drive": 0.65
+     },
+     "v3": true
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 45
+     },
+     "v3": true
+    },
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "big-reverb",
+      "trance-gate"
+     ],
+     "params": {
+      "unison": 7,
+      "detune": 0.7,
+      "filter_model": "scream"
+     },
+     "v3": true
+    },
+    "supersaw_lead": {
+     "recipes": [
+      "supersaw",
+      "big-reverb",
+      "distorted"
+     ],
+     "params": {
+      "resonance": 0.8,
+      "drive": 0.85,
+      "filter_model": "scream"
+     },
+     "v3": true
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "big-reverb"
+     ],
+     "params": {
+      "fm_ratio": 3.5,
+      "cutoff_hz": 8000,
+      "reverb_send": 0.6
+     },
+     "v3": true
+    }
+   }
+  },
+  {
+   "key": "adam_beyer",
+   "display": "Driving Hypnotic Techno",
+   "kind": "artist",
+   "aliases": [
+    "adam beyer",
+    "drumcode",
+    "driving hypnotic techno"
+   ],
+   "genres": {
+    "hard_techno": 0.4,
+    "minimal_techno": 0.3,
+    "melodic_techno": 0.3
+   },
+   "dims": {
+    "energy": 0.8,
+    "punch": 0.8,
+    "brightness": 0.35
+   },
+   "bpm": 132,
+   "scale": "minor",
+   "signature": "driving Drumcode techno: hypnotic loops, rolling basses",
+   "roles": {}
+  },
+  {
+   "key": "richie_hawtin",
+   "display": "Precise Minimal Techno",
+   "kind": "artist",
+   "aliases": [
+    "richie hawtin",
+    "plastikman",
+    "hawtin",
+    "precise minimal techno"
+   ],
+   "genres": {
+    "minimal_techno": 0.7,
+    "acid_techno": 0.3
+   },
+   "dims": {
+    "length": 0.2,
+    "metallic": 0.5,
+    "warmth": 0.2,
+    "space": 0.45
+   },
+   "bpm": 128,
+   "scale": "phrygian",
+   "signature": "minimal techno: clicky, precise, dubby 303 bleeps",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "jeff_mills",
+   "display": "Detroit Sci-Fi Techno",
+   "kind": "artist",
+   "aliases": [
+    "jeff mills",
+    "the wizard",
+    "detroit sci-fi techno"
+   ],
+   "genres": {
+    "hard_techno": 0.5,
+    "minimal_techno": 0.5
+   },
+   "dims": {
+    "energy": 0.85,
+    "movement": 0.6,
+    "vintage": 0.5
+   },
+   "bpm": 135,
+   "scale": "minor",
+   "signature": "Detroit techno: hypnotic 909 loops, sci-fi stabs",
+   "roles": {}
+  },
+  {
+   "key": "carl_cox",
+   "display": "Driving Tech Techno",
+   "kind": "artist",
+   "aliases": [
+    "carl cox",
+    "driving tech techno"
+   ],
+   "genres": {
+    "tech_house": 0.5,
+    "hard_techno": 0.5
+   },
+   "dims": {
+    "energy": 0.85,
+    "punch": 0.8
+   },
+   "bpm": 130,
+   "scale": "minor",
+   "signature": "driving tech/techno",
+   "roles": {}
+  },
+  {
+   "key": "reinier_zonneveld",
+   "display": "Screaming Acid Live",
+   "kind": "artist",
+   "aliases": [
+    "reinier zonneveld",
+    "zonneveld",
+    "reinier",
+    "screaming acid live"
+   ],
+   "genres": {
+    "hard_techno": 0.6,
+    "acid_techno": 0.4
+   },
+   "dims": {
+    "grit": 0.8,
+    "energy": 0.95
+   },
+   "bpm": 140,
+   "scale": "minor",
+   "signature": "hard acid techno live sets: screaming acid, distorted",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303",
+      "distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "i_hate_models",
+   "display": "Industrial Cathedral Rave",
+   "kind": "artist",
+   "aliases": [
+    "i hate models",
+    "ihm",
+    "ihatemodels",
+    "industrial cathedral rave"
+   ],
+   "genres": {
+    "hard_techno": 0.8,
+    "trance": 0.2
+   },
+   "dims": {
+    "grit": 0.85,
+    "space": 0.75,
+    "brightness": 0.35,
+    "vintage": 0.45
+   },
+   "bpm": 145,
+   "scale": "harmonic_minor",
+   "signature": "industrial rave techno: distorted, emotional, cathedral reverbs, 90s rave",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "big-reverb",
+      "distorted-light"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "supersaw",
+      "distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "sara_landry",
+   "display": "Hypnotic Dark Techno",
+   "kind": "artist",
+   "aliases": [
+    "sara landry",
+    "landry",
+    "hypnotic dark techno"
+   ],
+   "genres": {
+    "hard_techno": 1.0
+   },
+   "dims": {
+    "grit": 0.8,
+    "brightness": 0.25,
+    "energy": 0.95
+   },
+   "bpm": 150,
+   "scale": "phrygian",
+   "signature": "hypnotic dark hard techno",
+   "roles": {
+    "rumble": {
+     "recipes": [
+      "rumble-reverb"
+     ]
+    }
+   }
+  },
+  {
+   "key": "indira_paganotto",
+   "display": "Psy Techno Fusion",
+   "kind": "artist",
+   "aliases": [
+    "indira paganotto",
+    "indira",
+    "paganotto",
+    "psy techno fusion"
+   ],
+   "genres": {
+    "hard_techno": 0.5,
+    "trance": 0.5
+   },
+   "dims": {
+    "energy": 0.95,
+    "movement": 0.7,
+    "grit": 0.6
+   },
+   "bpm": 145,
+   "scale": "phrygian",
+   "signature": "psy-techno: rolling psytrance basses meet hard techno",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "psy-roll"
+     ]
+    }
+   }
+  },
+  {
+   "key": "boris_brejcha",
+   "display": "High-Tech Minimal",
+   "kind": "artist",
+   "aliases": [
+    "boris brejcha",
+    "brejcha",
+    "high-tech minimal"
+   ],
+   "genres": {
+    "minimal_techno": 0.5,
+    "melodic_techno": 0.5
+   },
+   "dims": {
+    "brightness": 0.55,
+    "metallic": 0.45,
+    "length": 0.3,
+    "movement": 0.55
+   },
+   "bpm": 126,
+   "scale": "minor",
+   "signature": "high-tech minimal: playful techy plucks, precise basses",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "stephan_bodzin",
+   "display": "Analog Arp Melodic Techno",
+   "kind": "artist",
+   "aliases": [
+    "stephan bodzin",
+    "bodzin",
+    "analog arp melodic techno"
+   ],
+   "genres": {
+    "melodic_techno": 1.0
+   },
+   "dims": {
+    "warmth": 0.7,
+    "movement": 0.7,
+    "space": 0.7,
+    "thickness": 0.75,
+    "weight": 0.75
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "melodic techno: big Moog-like arpeggiated basses and analog leads",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    },
+    "arp": {
+     "recipes": [
+      "moog-bass"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "minimoog-lead"
+     ]
+    }
+   }
+  },
+  {
+   "key": "tale_of_us",
+   "display": "Cinematic Dark Melodic",
+   "kind": "artist",
+   "aliases": [
+    "tale of us",
+    "afterlife",
+    "taleofus",
+    "cinematic dark melodic"
+   ],
+   "genres": {
+    "melodic_techno": 1.0
+   },
+   "dims": {
+    "space": 0.85,
+    "brightness": 0.4,
+    "energy": 0.5,
+    "length": 0.7
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "Afterlife melodic techno: cinematic dark pads, emotional leads with delay",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "ping-delay"
+     ]
+    }
+   }
+  },
+  {
+   "key": "anyma",
+   "display": "Futuristic Stadium Melodic",
+   "kind": "artist",
+   "aliases": [
+    "anyma",
+    "matteo milleri",
+    "futuristic stadium melodic"
+   ],
+   "genres": {
+    "melodic_techno": 0.8,
+    "big_room": 0.2
+   },
+   "dims": {
+    "brightness": 0.6,
+    "width": 0.85,
+    "energy": 0.75,
+    "space": 0.75,
+    "metallic": 0.35
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "futuristic melodic techno: huge stadium leads, cinematic builds",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "supersaw",
+      "ping-delay"
+     ]
+    }
+   }
+  },
+  {
+   "key": "artbat",
+   "display": "Hypnotic Hook Melodic Techno",
+   "kind": "artist",
+   "aliases": [
+    "artbat",
+    "art bat",
+    "hypnotic hook melodic techno"
+   ],
+   "genres": {
+    "melodic_techno": 0.8,
+    "tech_house": 0.2
+   },
+   "dims": {
+    "movement": 0.65,
+    "punch": 0.7,
+    "space": 0.65
+   },
+   "bpm": 124,
+   "scale": "minor",
+   "signature": "melodic techno: groovy, hypnotic hooks",
+   "roles": {}
+  },
+  {
+   "key": "maceo_plex",
+   "display": "Dark Disco Techno",
+   "kind": "artist",
+   "aliases": [
+    "maceo plex",
+    "maceo",
+    "dark disco techno"
+   ],
+   "genres": {
+    "melodic_techno": 0.5,
+    "tech_house": 0.5
+   },
+   "dims": {
+    "warmth": 0.6,
+    "vintage": 0.45,
+    "brightness": 0.35
+   },
+   "bpm": 122,
+   "scale": "minor",
+   "signature": "dark disco / techno: analog basses, dubby chords",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "nina_kraviz",
+   "display": "Raw Lo-Fi Acid",
+   "kind": "artist",
+   "aliases": [
+    "nina kraviz",
+    "kraviz",
+    "raw lo-fi acid"
+   ],
+   "genres": {
+    "acid_techno": 0.5,
+    "minimal_techno": 0.5
+   },
+   "dims": {
+    "vintage": 0.6,
+    "grit": 0.55
+   },
+   "bpm": 132,
+   "scale": "phrygian",
+   "signature": "raw lo-fi acid techno",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "enrico_sangiuliano",
+   "display": "Epic Sci-Fi Techno",
+   "kind": "artist",
+   "aliases": [
+    "enrico sangiuliano",
+    "sangiuliano",
+    "epic sci-fi techno"
+   ],
+   "genres": {
+    "melodic_techno": 0.5,
+    "hard_techno": 0.5
+   },
+   "dims": {
+    "space": 0.7,
+    "metallic": 0.5,
+    "energy": 0.85
+   },
+   "bpm": 130,
+   "scale": "minor",
+   "signature": "sci-fi techno: epic builds, metallic stabs",
+   "roles": {}
+  },
+  {
+   "key": "armin_van_buuren",
+   "display": "Uplifting Anthem Trance",
+   "kind": "artist",
+   "aliases": [
+    "armin van buuren",
+    "armin",
+    "van buuren",
+    "avb",
+    "armin van buren",
+    "arminvanbuuren",
+    "uplifting anthem trance"
+   ],
+   "genres": {
+    "trance": 0.9,
+    "big_room": 0.1
+   },
+   "dims": {
+    "brightness": 0.75,
+    "width": 0.9,
+    "space": 0.85,
+    "energy": 0.75,
+    "thickness": 0.8
+   },
+   "bpm": 138,
+   "scale": "minor",
+   "signature": "uplifting trance: huge supersaw pads and leads, big compressed reverbs, delayed plucks, gated arps",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "big-reverb"
+     ],
+     "dims": {
+      "punch": 0.15,
+      "length": 0.9
+     }
+    },
+    "lead": {
+     "recipes": [
+      "supersaw",
+      "big-reverb"
+     ]
+    },
+    "supersaw_lead": {
+     "recipes": [
+      "supersaw",
+      "big-reverb"
+     ]
+    },
+    "pluck": {
+     "recipes": [
+      "trance-pluck"
+     ]
+    },
+    "arp": {
+     "recipes": [
+      "trance-gate",
+      "trance-pluck"
+     ]
+    }
+   }
+  },
+  {
+   "key": "above_and_beyond",
+   "display": "Emotional Warm Trance",
+   "kind": "artist",
+   "aliases": [
+    "above and beyond",
+    "above & beyond",
+    "anjunabeats",
+    "a&b",
+    "above beyond",
+    "emotional warm trance"
+   ],
+   "genres": {
+    "trance": 0.7,
+    "progressive_house": 0.3
+   },
+   "dims": {
+    "space": 0.8,
+    "width": 0.85,
+    "warmth": 0.6,
+    "brightness": 0.65
+   },
+   "bpm": 132,
+   "scale": "minor",
+   "signature": "emotional trance: warm supersaw pads, plucks, anthemic leads",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "big-reverb"
+     ]
+    },
+    "pluck": {
+     "recipes": [
+      "trance-pluck"
+     ]
+    }
+   }
+  },
+  {
+   "key": "tiesto",
+   "display": "Soaring Classic Trance",
+   "kind": "artist",
+   "aliases": [
+    "tiesto",
+    "tiësto",
+    "soaring classic trance"
+   ],
+   "genres": {
+    "trance": 0.5,
+    "big_room": 0.5
+   },
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.85,
+    "width": 0.85
+   },
+   "bpm": 128,
+   "scale": "minor",
+   "signature": "classic trance to big room: soaring leads",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "supersaw"
+     ]
+    }
+   }
+  },
+  {
+   "key": "paul_van_dyk",
+   "display": "Gated Classic Trance",
+   "kind": "artist",
+   "aliases": [
+    "paul van dyk",
+    "pvd",
+    "gated classic trance"
+   ],
+   "genres": {
+    "trance": 1.0
+   },
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.8
+   },
+   "bpm": 138,
+   "scale": "minor",
+   "signature": "classic trance: gated pads, bright arps",
+   "roles": {
+    "arp": {
+     "recipes": [
+      "trance-gate"
+     ]
+    }
+   }
+  },
+  {
+   "key": "ferry_corsten",
+   "display": "Bright Lead Trance",
+   "kind": "artist",
+   "aliases": [
+    "ferry corsten",
+    "system f",
+    "gouryella",
+    "bright lead trance"
+   ],
+   "genres": {
+    "trance": 1.0
+   },
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.85
+   },
+   "bpm": 138,
+   "scale": "minor",
+   "signature": "classic trance leads",
+   "roles": {}
+  },
+  {
+   "key": "darude",
+   "display": "Stutter Saw Trance",
+   "kind": "artist",
+   "aliases": [
+    "darude",
+    "sandstorm",
+    "stutter saw trance"
+   ],
+   "genres": {
+    "trance": 1.0
+   },
+   "dims": {
+    "brightness": 0.75,
+    "energy": 0.95,
+    "pump": 0.7
+   },
+   "bpm": 136,
+   "scale": "minor",
+   "signature": "'Sandstorm' trance lead: stuttering sidechained saw lead",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "detuned-saws",
+      "trance-gate"
+     ]
+    }
+   }
+  },
+  {
+   "key": "vini_vici",
+   "display": "Rolling Psytrance",
+   "kind": "artist",
+   "aliases": [
+    "vini vici",
+    "infected mushroom",
+    "astrix",
+    "rolling psytrance"
+   ],
+   "genres": {
+    "trance": 1.0
+   },
+   "dims": {
+    "energy": 0.95,
+    "movement": 0.75,
+    "metallic": 0.5
+   },
+   "bpm": 140,
+   "scale": "phrygian",
+   "signature": "psytrance: rolling 16th basslines, squelchy acid leads, trippy FX",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "psy-roll"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "skrillex",
+   "display": "Screeching Brostep",
+   "kind": "artist",
+   "aliases": [
+    "skrillex",
+    "sonny moore",
+    "screeching brostep"
+   ],
+   "genres": {
+    "dubstep": 0.7,
+    "future_bass": 0.3
+   },
+   "dims": {
+    "grit": 0.95,
+    "movement": 0.85,
+    "metallic": 0.7,
+    "energy": 1.0
+   },
+   "bpm": 140,
+   "scale": "minor",
+   "signature": "brostep: screeching growls, talking basses, glitchy vocal chops",
+   "roles": {
+    "growl": {
+     "recipes": [
+      "vocoder",
+      "distorted"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "wobble-1/8",
+      "distorted"
+     ]
+    },
+    "vocal_chop": {
+     "recipes": [
+      "formant"
+     ]
+    }
+   }
+  },
+  {
+   "key": "excision",
+   "display": "Heavy Riddim Wobble",
+   "kind": "artist",
+   "aliases": [
+    "excision",
+    "subtronics",
+    "virtual riot",
+    "zomboy",
+    "riddim",
+    "heavy riddim wobble"
+   ],
+   "genres": {
+    "dubstep": 1.0
+   },
+   "dims": {
+    "grit": 0.95,
+    "thickness": 0.95,
+    "energy": 1.0,
+    "weight": 0.85
+   },
+   "bpm": 140,
+   "scale": "phrygian",
+   "signature": "heavy riddim/dubstep: massive wobbles and growls",
+   "roles": {
+    "growl": {
+     "recipes": [
+      "wobble-1/8",
+      "distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "flume",
+   "display": "Wonky Future Bass",
+   "kind": "artist",
+   "aliases": [
+    "flume",
+    "harley streten",
+    "wonky future bass"
+   ],
+   "genres": {
+    "future_bass": 1.0
+   },
+   "dims": {
+    "texture": 0.6,
+    "width": 0.9,
+    "pump": 0.7,
+    "movement": 0.6,
+    "warmth": 0.55
+   },
+   "bpm": 150,
+   "scale": "major",
+   "signature": "future bass: wonky detuned supersaw chords, heavy sidechain, glitchy textures",
+   "roles": {
+    "supersaw_lead": {
+     "recipes": [
+      "supersaw",
+      "heavy-sidechain"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "heavy-sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "illenium",
+   "display": "Melodic Emotional Bass",
+   "kind": "artist",
+   "aliases": [
+    "illenium",
+    "seven lions",
+    "said the sky",
+    "melodic emotional bass"
+   ],
+   "genres": {
+    "future_bass": 0.6,
+    "dubstep": 0.2,
+    "trance": 0.2
+   },
+   "dims": {
+    "brightness": 0.7,
+    "width": 0.9,
+    "space": 0.8,
+    "energy": 0.75
+   },
+   "bpm": 150,
+   "scale": "major",
+   "signature": "melodic future bass / melodic dubstep: emotional supersaw chords",
+   "roles": {
+    "supersaw_lead": {
+     "recipes": [
+      "supersaw",
+      "heavy-sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "porter_robinson",
+   "display": "Bright Chiptune Future Bass",
+   "kind": "artist",
+   "aliases": [
+    "porter robinson",
+    "madeon",
+    "porter",
+    "bright chiptune future bass"
+   ],
+   "genres": {
+    "future_bass": 1.0
+   },
+   "dims": {
+    "brightness": 0.85,
+    "width": 0.85,
+    "energy": 0.75
+   },
+   "bpm": 128,
+   "scale": "major",
+   "signature": "bright emotional electro / future bass, chiptune touches",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "chiptune"
+     ]
+    }
+   }
+  },
+  {
+   "key": "marshmello",
+   "display": "Happy Future Bass",
+   "kind": "artist",
+   "aliases": [
+    "marshmello",
+    "marsh",
+    "happy future bass"
+   ],
+   "genres": {
+    "future_bass": 1.0
+   },
+   "dims": {
+    "brightness": 0.8,
+    "energy": 0.75,
+    "pump": 0.7
+   },
+   "bpm": 140,
+   "scale": "major",
+   "signature": "happy future bass plucks and chords",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "trance-pluck",
+      "heavy-sidechain"
+     ]
+    }
+   }
+  },
+  {
+   "key": "noisia",
+   "display": "Precision Neurofunk",
+   "kind": "artist",
+   "aliases": [
+    "noisia",
+    "vision recordings",
+    "precision neurofunk"
+   ],
+   "genres": {
+    "neuro_dnb": 1.0
+   },
+   "dims": {
+    "grit": 0.85,
+    "metallic": 0.6,
+    "movement": 0.8,
+    "brightness": 0.45
+   },
+   "bpm": 174,
+   "scale": "phrygian",
+   "signature": "neurofunk: precise heavy reese and growl basses",
+   "roles": {
+    "reese": {
+     "recipes": [
+      "reese",
+      "distorted"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "reese",
+      "distorted"
+     ]
+    },
+    "growl": {
+     "recipes": [
+      "vocoder",
+      "distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "pendulum",
+   "display": "Rock Stadium DnB",
+   "kind": "artist",
+   "aliases": [
+    "pendulum",
+    "knife party",
+    "rob swire",
+    "rock stadium dnb"
+   ],
+   "genres": {
+    "neuro_dnb": 0.5,
+    "big_room": 0.3,
+    "liquid_dnb": 0.2
+   },
+   "dims": {
+    "energy": 0.95,
+    "grit": 0.75,
+    "width": 0.85
+   },
+   "bpm": 174,
+   "scale": "minor",
+   "signature": "rock-infused DnB: huge supersaw leads, heavy reeses",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "supersaw",
+      "distorted-light"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "reese"
+     ]
+    }
+   }
+  },
+  {
+   "key": "sub_focus",
+   "display": "Big Room DnB",
+   "kind": "artist",
+   "aliases": [
+    "sub focus",
+    "subfocus",
+    "dimension",
+    "wilkinson",
+    "culture shock",
+    "big room dnb"
+   ],
+   "genres": {
+    "neuro_dnb": 0.5,
+    "liquid_dnb": 0.5
+   },
+   "dims": {
+    "brightness": 0.65,
+    "energy": 0.85,
+    "width": 0.85
+   },
+   "bpm": 174,
+   "scale": "minor",
+   "signature": "big-room DnB: bright supersaws, rolling basses",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "supersaw"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "reese"
+     ]
+    }
+   }
+  },
+  {
+   "key": "netsky",
+   "display": "Warm Liquid DnB",
+   "kind": "artist",
+   "aliases": [
+    "netsky",
+    "high contrast",
+    "calibre",
+    "ltj bukem",
+    "hospital records",
+    "warm liquid dnb"
+   ],
+   "genres": {
+    "liquid_dnb": 1.0
+   },
+   "dims": {
+    "warmth": 0.8,
+    "space": 0.7,
+    "brightness": 0.55
+   },
+   "bpm": 174,
+   "scale": "major",
+   "signature": "liquid DnB: warm pads, rhodes, smooth reese",
+   "roles": {
+    "keys": {
+     "recipes": [
+      "dx7-epiano"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "juno"
+     ]
+    }
+   }
+  },
+  {
+   "key": "goldie",
+   "display": "Atmospheric Jungle",
+   "kind": "artist",
+   "aliases": [
+    "goldie",
+    "metalheadz",
+    "atmospheric jungle"
+   ],
+   "genres": {
+    "jungle": 1.0
+   },
+   "dims": {
+    "space": 0.7,
+    "vintage": 0.6
+   },
+   "bpm": 170,
+   "scale": "minor",
+   "signature": "atmospheric jungle: pads, subs, breaks",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "big-reverb"
+     ]
+    }
+   }
+  },
+  {
+   "key": "metro_boomin",
+   "display": "Dark Cinematic Trap",
+   "kind": "artist",
+   "aliases": [
+    "metro boomin",
+    "metroboomin",
+    "dark cinematic trap",
+    "metro"
+   ],
+   "genres": {
+    "trap": 1.0
+   },
+   "dims": {
+    "brightness": 0.3,
+    "space": 0.65,
+    "grit": 0.45
+   },
+   "bpm": 140,
+   "scale": "harmonic_minor",
+   "signature": "dark trap: sliding 808s, eerie bells and orchestral pads",
+   "roles": {
+    "sub_808": {
+     "recipes": [
+      "808-slide"
+     ],
+     "params": {
+      "drive": 0.82,
+      "glide_ms": 85
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell"
+     ],
+     "params": {
+      "fm_ratio": 2.414,
+      "decay_ms": 1200,
+      "cutoff_hz": 4200
+     }
+    },
+    "pad": {
+     "recipes": [
+      "big-reverb"
+     ],
+     "params": {
+      "cutoff_hz": 1400,
+      "filter_model": "ladder"
+     }
+    },
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.95
+     },
+     "params": {
+      "pitch_drop_st": 48,
+      "pitch_decay_ms": 18,
+      "click": 0.7
+     },
+     "v3": true
+    },
+    "snare": {
+     "recipes": [
+      "room-reverb"
+     ],
+     "dims": {
+      "punch": 0.95
+     },
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 150
+     },
+     "v3": true
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 30
+     },
+     "v3": true
+    },
+    "lead": {
+     "recipes": [
+      "room-reverb",
+      "distorted"
+     ],
+     "params": {
+      "drive": 0.75,
+      "osc_b_octave": 1,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    },
+    "pluck": {
+     "recipes": [
+      "room-reverb"
+     ],
+     "params": {
+      "decay_ms": 160,
+      "reverb_send": 0.4,
+      "filter_model": "ladder"
+     },
+     "v3": true
+    }
+   }
+  },
+  {
+   "key": "travis_scott",
+   "display": "Psychedelic Reverb Trap",
+   "kind": "artist",
+   "aliases": [
+    "travis scott",
+    "la flame",
+    "cactus jack",
+    "psychedelic reverb trap"
+   ],
+   "genres": {
+    "trap": 1.0
+   },
+   "dims": {
+    "space": 0.85,
+    "texture": 0.5,
+    "brightness": 0.35,
+    "movement": 0.5
+   },
+   "bpm": 150,
+   "scale": "minor",
+   "signature": "psychedelic trap: reverb-drenched synths, distorted 808s",
+   "roles": {
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ]
+    },
+    "pad": {
+     "recipes": [
+      "big-reverb",
+      "tape-wobble"
+     ]
+    }
+   }
+  },
+  {
+   "key": "southside",
+   "display": "Booming Hard Trap",
+   "kind": "artist",
+   "aliases": [
+    "southside",
+    "808 mafia",
+    "tm88",
+    "wheezy",
+    "tay keith",
+    "booming hard trap"
+   ],
+   "genres": {
+    "trap": 1.0
+   },
+   "dims": {
+    "grit": 0.55,
+    "energy": 0.8
+   },
+   "bpm": 140,
+   "scale": "harmonic_minor",
+   "signature": "hard trap: booming 808s, bell melodies",
+   "roles": {
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ]
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "pierre_bourne",
+   "display": "Playful Bright Trap",
+   "kind": "artist",
+   "aliases": [
+    "pierre bourne",
+    "pi erre bourne",
+    "playful bright trap"
+   ],
+   "genres": {
+    "trap": 1.0
+   },
+   "dims": {
+    "brightness": 0.7,
+    "warmth": 0.6,
+    "energy": 0.6
+   },
+   "bpm": 145,
+   "scale": "major",
+   "signature": "playful bright trap: flutes, bouncy synths",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "flute"
+     ]
+    }
+   }
+  },
+  {
+   "key": "pop_smoke",
+   "display": "Dark Piano Drill",
+   "kind": "artist",
+   "aliases": [
+    "pop smoke",
+    "central cee",
+    "uk drill",
+    "dark piano drill"
+   ],
+   "genres": {
+    "drill": 1.0
+   },
+   "dims": {
+    "brightness": 0.3,
+    "grit": 0.5
+   },
+   "bpm": 142,
+   "scale": "minor",
+   "signature": "drill: sliding 808s, dark piano and strings",
+   "roles": {
+    "sub_808": {
+     "recipes": [
+      "808-slide"
+     ]
+    }
+   }
+  },
+  {
+   "key": "j_dilla",
+   "display": "Soulful Swing Boom Bap",
+   "kind": "artist",
+   "aliases": [
+    "j dilla",
+    "dilla",
+    "jay dee",
+    "soulful swing boom bap"
+   ],
+   "genres": {
+    "boom_bap": 0.7,
+    "lofi": 0.3
+   },
+   "dims": {
+    "vintage": 0.9,
+    "warmth": 0.9,
+    "brightness": 0.35
+   },
+   "bpm": 90,
+   "scale": "dorian",
+   "signature": "soulful boom bap: warm dusty keys and basses",
+   "roles": {
+    "keys": {
+     "recipes": [
+      "dx7-epiano",
+      "tape-wobble"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "nujabes",
+   "display": "Lo-Fi Jazz Hop",
+   "kind": "artist",
+   "aliases": [
+    "nujabes",
+    "lofi girl",
+    "lo-fi jazz hop"
+   ],
+   "genres": {
+    "lofi": 0.7,
+    "boom_bap": 0.3
+   },
+   "dims": {
+    "vintage": 0.85,
+    "warmth": 0.85,
+    "space": 0.6
+   },
+   "bpm": 88,
+   "scale": "dorian",
+   "signature": "lo-fi jazz hip hop: rhodes, strings, vinyl",
+   "roles": {
+    "keys": {
+     "recipes": [
+      "dx7-epiano",
+      "vinyl"
+     ]
+    }
+   }
+  },
+  {
+   "key": "dr_dre",
+   "display": "West Coast G-Funk",
+   "kind": "artist",
+   "aliases": [
+    "dr dre",
+    "g funk",
+    "gfunk",
+    "g-funk",
+    "west coast",
+    "west coast g-funk"
+   ],
+   "genres": {
+    "boom_bap": 1.0
+   },
+   "dims": {
+    "warmth": 0.75,
+    "vintage": 0.6
+   },
+   "bpm": 92,
+   "scale": "minor",
+   "signature": "G-funk: whiny portamento sine leads, funky Moog basses",
+   "roles": {
+    "lead": {
+     "recipes": [
+      "gfunk-whine"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "kanye",
+   "display": "Soul Sample Hip Hop",
+   "kind": "artist",
+   "aliases": [
+    "kanye",
+    "kanye west",
+    "soul sample hip hop"
+   ],
+   "genres": {
+    "boom_bap": 0.4,
+    "trap": 0.4,
+    "ambient": 0.2
+   },
+   "dims": {
+    "warmth": 0.6,
+    "space": 0.65
+   },
+   "bpm": 90,
+   "scale": "minor",
+   "signature": "soul samples and big 808s & heartbreak synths",
+   "roles": {}
+  },
+  {
+   "key": "kordhell",
+   "display": "Drift Phonk",
+   "kind": "artist",
+   "aliases": [
+    "kordhell",
+    "dvrst",
+    "drift phonk",
+    "phonk drift"
+   ],
+   "genres": {
+    "phonk": 1.0
+   },
+   "dims": {
+    "grit": 0.8,
+    "vintage": 0.55,
+    "energy": 0.9
+   },
+   "bpm": 130,
+   "scale": "phrygian",
+   "signature": "drift phonk: distorted cowbell melodies, blown-out 808s",
+   "roles": {
+    "bell": {
+     "recipes": [
+      "cowbell"
+     ]
+    },
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ]
+    }
+   }
+  },
+  {
+   "key": "tainy",
+   "display": "Neon Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "tainy",
+    "neon reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 1.0
+   },
+   "dims": {
+    "space": 0.7,
+    "texture": 0.5,
+    "movement": 0.5,
+    "warmth": 0.6
+   },
+   "bpm": 92,
+   "scale": "minor",
+   "signature": "modern atmospheric reggaeton: ambient pads, experimental textures, deep 808s",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "big-reverb"
+     ],
+     "params": {
+      "unison": 5,
+      "detune": 0.4,
+      "cutoff_hz": 2600
+     }
+    },
+    "pluck": {
+     "recipes": [
+      "ping-delay"
+     ],
+     "params": {
+      "decay_ms": 150,
+      "delay_send": 0.45,
+      "delay_pingpong": true,
+      "cutoff_hz": 4800
+     }
+    },
+    "sub_808": {
+     "recipes": [
+      "808-slide"
+     ],
+     "params": {
+      "cutoff_hz": 380,
+      "drive": 0.45
+     }
+    },
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.95,
+      "punch": 0.95
+     },
+     "params": {
+      "pitch_drop_st": 38,
+      "pitch_decay_ms": 24
+     },
+     "v3": true
+    },
+    "perc": {
+     "recipes": [],
+     "dims": {
+      "brightness": 0.88
+     },
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 110
+     },
+     "v3": true
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 35
+     },
+     "v3": true
+    },
+    "lead": {
+     "recipes": [
+      "big-reverb"
+     ],
+     "params": {
+      "glide_ms": 40,
+      "chorus": 0.5
+     },
+     "v3": true
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "big-reverb"
+     ],
+     "dims": {
+      "space": 0.7
+     },
+     "params": {
+      "fm_ratio": 2.75,
+      "cutoff_hz": 7000
+     },
+     "v3": true
+    }
+   }
+  },
+  {
+   "key": "bad_bunny",
+   "display": "Latin Trap Bounce",
+   "kind": "artist",
+   "aliases": [
+    "bad bunny",
+    "benito",
+    "badbunny",
+    "latin trap bounce"
+   ],
+   "genres": {
+    "reggaeton": 0.6,
+    "trap": 0.2,
+    "dembow": 0.2
+   },
+   "dims": {
+    "energy": 0.75,
+    "punch": 0.75
+   },
+   "bpm": 95,
+   "scale": "minor",
+   "signature": "reggaeton / latin trap: dembow bounce, bright plucks, 808s",
+   "roles": {}
+  },
+  {
+   "key": "ovy_on_the_drums",
+   "display": "Romantic Colombian Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "ovy on the drums",
+    "ovyonthedrums",
+    "romantic colombian reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 1.0
+   },
+   "dims": {
+    "brightness": 0.65,
+    "warmth": 0.65,
+    "space": 0.55
+   },
+   "bpm": 94,
+   "scale": "minor",
+   "signature": "Colombian romantic reggaeton: bright melodic plucks and keys",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "trance-pluck"
+     ]
+    }
+   }
+  },
+  {
+   "key": "sky_rompiendo",
+   "display": "Catchy Colombian Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "sky rompiendo",
+    "rompiendo",
+    "catchy colombian reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 1.0
+   },
+   "dims": {
+    "brightness": 0.6,
+    "punch": 0.75,
+    "energy": 0.75
+   },
+   "bpm": 95,
+   "scale": "minor",
+   "signature": "Colombian reggaeton (J Balvin / Karol G): catchy plucks, clean 808s",
+   "roles": {}
+  },
+  {
+   "key": "feid",
+   "display": "Chill R&B Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "feid",
+    "ferxxo",
+    "karol g",
+    "j balvin",
+    "balvin",
+    "chill r&b reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 1.0
+   },
+   "dims": {
+    "warmth": 0.7,
+    "space": 0.6,
+    "energy": 0.55
+   },
+   "bpm": 90,
+   "scale": "minor",
+   "signature": "chill Colombian reggaeton with R&B pads",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "chorus"
+     ]
+    }
+   }
+  },
+  {
+   "key": "daddy_yankee",
+   "display": "Classic 2000s Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "daddy yankee",
+    "luny tunes",
+    "don omar",
+    "wisin y yandel",
+    "old school reggaeton",
+    "reggaeton viejo",
+    "wisin yandel",
+    "classic 2000s reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 1.0
+   },
+   "dims": {
+    "vintage": 0.5,
+    "energy": 0.85,
+    "brightness": 0.6
+   },
+   "bpm": 96,
+   "scale": "minor",
+   "signature": "2000s reggaeton: orchestra hits, brass stabs, dembow",
+   "roles": {
+    "stab": {
+     "recipes": [
+      "prophet-brass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "rauw_alejandro",
+   "display": "Retro Electro Reggaeton",
+   "kind": "artist",
+   "aliases": [
+    "rauw alejandro",
+    "rauw",
+    "retro electro reggaeton"
+   ],
+   "genres": {
+    "reggaeton": 0.7,
+    "generic": 0.3
+   },
+   "dims": {
+    "vintage": 0.5,
+    "brightness": 0.65,
+    "width": 0.75
+   },
+   "bpm": 100,
+   "scale": "minor",
+   "signature": "reggaeton meets 80s electro-pop synths",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "juno"
+     ]
+    }
+   }
+  },
+  {
+   "key": "el_alfa",
+   "display": "Hype Dominican Dembow",
+   "kind": "artist",
+   "aliases": [
+    "el alfa",
+    "rochy rd",
+    "dembow dominicano",
+    "hype dominican dembow"
+   ],
+   "genres": {
+    "dembow": 1.0
+   },
+   "dims": {
+    "energy": 1.0,
+    "punch": 0.9
+   },
+   "bpm": 120,
+   "scale": "minor",
+   "signature": "Dominican dembow: fast, percussive, hype",
+   "roles": {}
+  },
+  {
+   "key": "guaracha",
+   "display": "Guaracha / Aleteo",
+   "kind": "artist",
+   "aliases": [
+    "guaracha",
+    "aleteo",
+    "zapateo",
+    "tribal colombiano",
+    "guaracha aleteo"
+   ],
+   "genres": {
+    "tech_house": 0.5,
+    "afro_house": 0.5
+   },
+   "dims": {
+    "energy": 0.95,
+    "punch": 0.85,
+    "brightness": 0.6
+   },
+   "bpm": 130,
+   "scale": "minor",
+   "signature": "Colombian guaracha / aleteo: fast tribal house, whistles, hype",
+   "roles": {}
+  },
+  {
+   "key": "burna_boy",
+   "display": "Bright Afrobeats",
+   "kind": "artist",
+   "aliases": [
+    "burna boy",
+    "wizkid",
+    "rema",
+    "afrobeats",
+    "bright afrobeats"
+   ],
+   "genres": {
+    "afrobeats": 1.0
+   },
+   "dims": {
+    "warmth": 0.7,
+    "brightness": 0.6,
+    "punch": 0.65
+   },
+   "bpm": 105,
+   "scale": "major",
+   "signature": "afrobeats: bright plucks, log-like percussion, bouncy",
+   "roles": {
+    "pluck": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "kabza_de_small",
+   "display": "Log Drum Amapiano",
+   "kind": "artist",
+   "aliases": [
+    "kabza de small",
+    "kabza",
+    "dj maphorisa",
+    "maphorisa",
+    "uncle waffles",
+    "log drum amapiano"
+   ],
+   "genres": {
+    "amapiano": 1.0
+   },
+   "dims": {
+    "warmth": 0.75,
+    "space": 0.5
+   },
+   "bpm": 112,
+   "scale": "minor",
+   "signature": "amapiano: log drums, jazzy keys, airy pads",
+   "roles": {
+    "log_drum": {
+     "recipes": [
+      "log-drum"
+     ]
+    },
+    "keys": {
+     "recipes": [
+      "dx7-epiano"
+     ]
+    }
+   }
+  },
+  {
+   "key": "kavinsky",
+   "display": "Neon Synthwave",
+   "kind": "artist",
+   "aliases": [
+    "kavinsky",
+    "nightcall",
+    "the midnight",
+    "carpenter brut",
+    "perturbator",
+    "gunship",
+    "neon synthwave"
+   ],
+   "genres": {
+    "generic": 1.0
+   },
+   "dims": {
+    "vintage": 0.8,
+    "warmth": 0.6,
+    "grit": 0.45,
+    "space": 0.65
+   },
+   "bpm": 110,
+   "scale": "minor",
+   "signature": "synthwave: juno pads, sequenced basses, neon leads",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "juno"
+     ]
+    },
+    "bass": {
+     "recipes": [
+      "juno"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "pwm",
+      "ensemble"
+     ]
+    }
+   }
+  },
+  {
+   "key": "vangelis",
+   "display": "Retro-Future Cinematic",
+   "kind": "artist",
+   "aliases": [
+    "vangelis",
+    "blade runner",
+    "cs80",
+    "cs 80",
+    "retro-future cinematic"
+   ],
+   "genres": {
+    "ambient": 1.0
+   },
+   "dims": {
+    "space": 0.95,
+    "warmth": 0.7,
+    "vintage": 0.7,
+    "length": 0.9
+   },
+   "bpm": 90,
+   "scale": "minor",
+   "signature": "Blade Runner CS-80 brass pads with vibrato and huge reverbs",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "cs80-brass"
+     ]
+    },
+    "lead": {
+     "recipes": [
+      "cs80-brass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "boards_of_canada",
+   "display": "Nostalgic Tape Ambient",
+   "kind": "artist",
+   "aliases": [
+    "boards of canada",
+    "boc",
+    "nostalgic tape ambient"
+   ],
+   "genres": {
+    "ambient": 0.6,
+    "lofi": 0.4
+   },
+   "dims": {
+    "vintage": 0.95,
+    "warmth": 0.8,
+    "movement": 0.5
+   },
+   "bpm": 95,
+   "scale": "major",
+   "signature": "warped nostalgic analog tape textures",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "tape-wobble",
+      "juno"
+     ]
+    }
+   }
+  },
+  {
+   "key": "aphex_twin",
+   "display": "Glitch Acid IDM",
+   "kind": "artist",
+   "aliases": [
+    "aphex twin",
+    "aphex",
+    "richard d james",
+    "glitch acid idm"
+   ],
+   "genres": {
+    "ambient": 0.4,
+    "acid_techno": 0.3,
+    "generic": 0.3
+   },
+   "dims": {
+    "texture": 0.7,
+    "metallic": 0.5,
+    "movement": 0.7
+   },
+   "bpm": 130,
+   "scale": "minor",
+   "signature": "IDM: acid, glitch, detuned ambient",
+   "roles": {
+    "acid_bass": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "hans_zimmer",
+   "display": "Epic Cinematic Swell",
+   "kind": "artist",
+   "aliases": [
+    "hans zimmer",
+    "zimmer",
+    "interstellar",
+    "epic cinematic swell"
+   ],
+   "genres": {
+    "ambient": 1.0
+   },
+   "dims": {
+    "thickness": 0.9,
+    "space": 0.9,
+    "length": 0.9,
+    "punch": 0.2
+   },
+   "bpm": 90,
+   "scale": "minor",
+   "signature": "cinematic: massive swelling synth pads and organs",
+   "roles": {
+    "pad": {
+     "recipes": [
+      "big-reverb",
+      "supersaw"
+     ]
+    }
+   }
+  },
+  {
+   "key": "mike_dean",
+   "display": "Epic Analog Hip-Hop",
+   "kind": "artist",
+   "aliases": [
+    "mike dean",
+    "epic analog hip-hop"
+   ],
+   "genres": {
+    "trap": 1.0
+   },
+   "dims": {
+    "brightness": 0.75,
+    "warmth": 0.95,
+    "punch": 0.7,
+    "space": 0.8,
+    "grit": 0.92,
+    "weight": 0.9,
+    "metallic": 0.25,
+    "texture": 0.35,
+    "width": 0.9,
+    "movement": 0.7,
+    "length": 0.65,
+    "energy": 0.79
+   },
+   "bpm": 130,
+   "signature": "massive analog synthesizer solos, screaming fuzz leads, cinematic brass swarms",
+   "roles": {
+    "kick": {
+     "recipes": [
+      "distorted-light"
+     ],
+     "params": {
+      "pitch_drop_st": 28,
+      "pitch_decay_ms": 35,
+      "drive": 0.65
+     }
+    },
+    "snare": {
+     "recipes": [
+      "big-reverb",
+      "distorted-light"
+     ],
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 280,
+      "drive": 0.7
+     }
+    },
+    "hihat": {
+     "recipes": [
+      "distorted-light"
+     ],
+     "params": {
+      "decay_ms": 50,
+      "drive": 0.5
+     }
+    },
+    "sub_808": {
+     "recipes": [
+      "808-slide"
+     ],
+     "dims": {
+      "weight": 0.95,
+      "warmth": 0.98
+     },
+     "params": {
+      "cutoff_hz": 350
+     }
+    },
+    "pad": {
+     "recipes": [
+      "cs80-brass",
+      "big-reverb",
+      "slow-drift"
+     ],
+     "dims": {
+      "space": 0.85
+     },
+     "params": {
+      "unison": 7,
+      "detune": 0.55,
+      "cutoff_hz": 2800,
+      "filter_model": "ladder"
+     }
+    },
+    "lead": {
+     "recipes": [
+      "minimoog-lead",
+      "big-reverb",
+      "ping-delay",
+      "distorted-light"
+     ],
+     "params": {
+      "drive": 0.95,
+      "glide_ms": 120,
+      "delay_send": 0.6,
+      "filter_model": "ladder"
+     }
+    },
+    "stab": {
+     "recipes": [
+      "big-reverb",
+      "slow-drift",
+      "distorted-light"
+     ],
+     "params": {
+      "decay_ms": 220,
+      "drive": 0.75,
+      "filter_model": "ladder"
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "big-reverb",
+      "slow-drift"
+     ],
+     "params": {
+      "osc_sync": true,
+      "cutoff_hz": 5000,
+      "reverb_send": 0.75
+     }
+    }
+   },
+   "from_v3": true
+  },
+  {
+   "key": "alchemist",
+   "display": "Dusty Boom Bap",
+   "kind": "artist",
+   "aliases": [
+    "alchemist",
+    "the alchemist",
+    "dusty boom bap"
+   ],
+   "genres": {
+    "boom_bap": 1.0,
+    "lofi": 0.4
+   },
+   "dims": {
+    "brightness": 0.35,
+    "warmth": 0.92,
+    "punch": 0.85,
+    "space": 0.35,
+    "weight": 0.8,
+    "metallic": 0.05,
+    "movement": 0.3,
+    "vintage": 0.9
+   },
+   "bpm": 88,
+   "signature": "gritty vinyl crackle, 12-bit crunch, acoustic thud punch, soulful electric piano plucks",
+   "roles": {
+    "kick": {
+     "recipes": [
+      "bitcrush"
+     ],
+     "dims": {
+      "width": 0.0
+     },
+     "params": {
+      "pitch_drop_st": 20,
+      "pitch_decay_ms": 45,
+      "bit_depth": 12
+     }
+    },
+    "snare": {
+     "recipes": [
+      "bitcrush",
+      "room-reverb"
+     ],
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 180,
+      "noise_mix": 0.7
+     }
+    },
+    "hihat": {
+     "recipes": [
+      "bitcrush"
+     ],
+     "params": {
+      "decay_ms": 70
+     }
+    },
+    "bass": {
+     "recipes": [],
+     "dims": {
+      "warmth": 0.95
+     },
+     "params": {
+      "cutoff_hz": 280,
+      "decay_ms": 450,
+      "filter_model": "lp12"
+     }
+    },
+    "pad": {
+     "recipes": [
+      "solina",
+      "room-reverb"
+     ],
+     "dims": {
+      "space": 0.35
+     },
+     "params": {
+      "cutoff_hz": 950,
+      "filter_model": "lp12"
+     }
+    },
+    "keys": {
+     "recipes": [
+      "dx7-epiano",
+      "room-reverb",
+      "tape-wobble"
+     ],
+     "params": {
+      "tremolo_rate_hz": 4.5,
+      "drive": 0.4,
+      "filter_model": "lp12"
+     }
+    },
+    "pluck": {
+     "recipes": [
+      "room-reverb",
+      "tape-wobble"
+     ],
+     "params": {
+      "decay_ms": 250,
+      "filter_model": "lp12"
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "room-reverb",
+      "tape-wobble"
+     ],
+     "params": {
+      "fm_ratio": 1.5,
+      "cutoff_hz": 2600
+     }
+    }
+   },
+   "from_v3": true
+  },
+  {
+   "key": "bizarrap",
+   "display": "Electro Dembow Session",
+   "kind": "artist",
+   "aliases": [
+    "bizarrap",
+    "biza",
+    "electro dembow session"
+   ],
+   "genres": {
+    "dembow": 1.0,
+    "trap": 0.4
+   },
+   "dims": {
+    "brightness": 0.88,
+    "punch": 0.96,
+    "grit": 0.88,
+    "weight": 0.9,
+    "texture": 0.3,
+    "width": 0.75,
+    "movement": 0.8,
+    "energy": 0.907
+   },
+   "bpm": 125,
+   "signature": "high impact, hard compressed transient punch, aggressive electro synth stabs, sliding bass",
+   "roles": {
+    "kick": {
+     "recipes": [
+      "distorted"
+     ],
+     "params": {
+      "pitch_drop_st": 42,
+      "pitch_decay_ms": 20,
+      "drive": 0.8,
+      "click": 0.85
+     }
+    },
+    "clap": {
+     "recipes": [
+      "distorted"
+     ],
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 130,
+      "drive": 0.75
+     }
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 32
+     }
+    },
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ],
+     "dims": {
+      "weight": 0.92
+     },
+     "params": {
+      "drive": 0.88,
+      "glide_ms": 70
+     }
+    },
+    "pad": {
+     "recipes": [
+      "supersaw",
+      "plate-reverb",
+      "sidechain"
+     ],
+     "params": {
+      "unison": 7,
+      "sidechain_duck": 0.9,
+      "cutoff_hz": 3500,
+      "filter_model": "ladder"
+     }
+    },
+    "lead": {
+     "recipes": [
+      "plate-reverb",
+      "distorted"
+     ],
+     "params": {
+      "drive": 0.9,
+      "resonance": 0.75,
+      "filter_model": "ladder"
+     }
+    },
+    "stab": {
+     "recipes": [
+      "plate-reverb",
+      "distorted",
+      "sidechain"
+     ],
+     "params": {
+      "decay_ms": 95,
+      "drive": 0.65,
+      "filter_model": "ladder"
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "plate-reverb"
+     ],
+     "dims": {
+      "punch": 0.9
+     },
+     "params": {
+      "fm_ratio": 3.14,
+      "cutoff_hz": 8500
+     }
+    }
+   },
+   "from_v3": true
+  },
+  {
+   "key": "808_melo",
+   "display": "Sliding Drill",
+   "kind": "artist",
+   "aliases": [
+    "808melo",
+    "808 melo",
+    "sliding drill"
+   ],
+   "genres": {
+    "drill": 1.0
+   },
+   "dims": {
+    "brightness": 0.65,
+    "punch": 0.98,
+    "grit": 0.95,
+    "weight": 1.0,
+    "energy": 0.86
+   },
+   "bpm": 142,
+   "scale": "minor",
+   "signature": "wild sliding 808s across 2 octaves, rapid 32nd/triplet hat rolls, crisp snare on the 3/8, cold bells",
+   "roles": {
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.88
+     },
+     "params": {
+      "pitch_drop_st": 52,
+      "pitch_decay_ms": 16,
+      "click": 0.9
+     }
+    },
+    "perc": {
+     "recipes": [],
+     "dims": {
+      "punch": 0.98
+     },
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 90
+     }
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 25
+     }
+    },
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ],
+     "dims": {
+      "weight": 1.0
+     },
+     "params": {
+      "drive": 0.95,
+      "glide_ms": 140,
+      "pitch_bend_range_st": 24
+     }
+    },
+    "pad": {
+     "recipes": [
+      "plate-reverb"
+     ],
+     "params": {
+      "cutoff_hz": 1100,
+      "filter_model": "lp12"
+     }
+    },
+    "keys": {
+     "recipes": [
+      "m1-piano",
+      "plate-reverb"
+     ],
+     "params": {
+      "decay_ms": 400,
+      "wow_flutter": 0.2,
+      "filter_model": "lp12"
+     }
+    },
+    "pluck": {
+     "recipes": [
+      "plate-reverb"
+     ],
+     "params": {
+      "decay_ms": 140,
+      "reverb_send": 0.35,
+      "filter_model": "lp12"
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "plate-reverb"
+     ],
+     "params": {
+      "fm_ratio": 3.414,
+      "decay_ms": 1800,
+      "cutoff_hz": 4000,
+      "reverb_send": 0.5
+     }
+    }
+   },
+   "from_v3": true
+  },
+  {
+   "key": "axl_beats",
+   "display": "Brooklyn Drill",
+   "kind": "artist",
+   "aliases": [
+    "axl beats",
+    "axl",
+    "brooklyn drill"
+   ],
+   "genres": {
+    "drill": 1.0
+   },
+   "dims": {
+    "brightness": 0.7,
+    "punch": 0.97,
+    "space": 0.35,
+    "grit": 0.92,
+    "weight": 0.98,
+    "metallic": 0.35,
+    "energy": 0.863
+   },
+   "bpm": 142,
+   "scale": "minor",
+   "signature": "gritty, aggressive sliding 808s, haunting minor keys, sparse spatial environment",
+   "roles": {
+    "kick": {
+     "recipes": [],
+     "dims": {
+      "weight": 0.9
+     },
+     "params": {
+      "pitch_drop_st": 46,
+      "pitch_decay_ms": 18
+     }
+    },
+    "clap": {
+     "recipes": [],
+     "dims": {
+      "punch": 0.97
+     },
+     "params": {
+      "noise_color": "white",
+      "decay_ms": 100
+     }
+    },
+    "hihat": {
+     "recipes": [],
+     "params": {
+      "decay_ms": 28
+     }
+    },
+    "sub_808": {
+     "recipes": [
+      "808-distorted"
+     ],
+     "dims": {
+      "weight": 0.98
+     },
+     "params": {
+      "drive": 0.92,
+      "glide_ms": 125
+     }
+    },
+    "pad": {
+     "recipes": [
+      "formant",
+      "room-reverb"
+     ],
+     "params": {
+      "cutoff_hz": 1300
+     }
+    },
+    "stab": {
+     "recipes": [
+      "room-reverb",
+      "distorted"
+     ],
+     "params": {
+      "decay_ms": 220,
+      "drive": 0.7,
+      "filter_model": "ladder"
+     }
+    },
+    "pluck": {
+     "recipes": [
+      "room-reverb"
+     ],
+     "params": {
+      "decay_ms": 160,
+      "stereo_width": 0.4,
+      "filter_model": "ladder"
+     }
+    },
+    "bell": {
+     "recipes": [
+      "fm-bell",
+      "room-reverb"
+     ],
+     "params": {
+      "fm_ratio": 2.6,
+      "cutoff_hz": 4800,
+      "decay_ms": 1400
+     }
+    }
+   },
+   "from_v3": true
+  },
+  {
+   "key": "juno_pad",
+   "display": "Luna-60 Pad",
+   "kind": "sound",
+   "role": "pad",
+   "aliases": [
+    "juno",
+    "juno pad",
+    "juno 106",
+    "juno106",
+    "juno 60",
+    "luna-60 pad"
+   ],
+   "genres": {},
+   "dims": {
+    "warmth": 0.8,
+    "vintage": 0.7,
+    "width": 0.8
+   },
+   "signature": "Roland Juno: PWM saw/pulse with lush ensemble chorus",
+   "roles": {
+    "*": {
+     "recipes": [
+      "juno"
+     ]
+    }
+   }
+  },
+  {
+   "key": "jupiter",
+   "display": "Jupi-Ate",
+   "kind": "sound",
+   "role": "pad",
+   "aliases": [
+    "jupiter",
+    "jupiter 8",
+    "jupiter8",
+    "jp8",
+    "jupi-ate"
+   ],
+   "genres": {},
+   "dims": {
+    "warmth": 0.8,
+    "thickness": 0.85,
+    "vintage": 0.6
+   },
+   "signature": "Roland Jupiter-8: big analog poly pads and brass",
+   "roles": {
+    "*": {
+     "recipes": [
+      "detuned-saws",
+      "ensemble"
+     ]
+    }
+   }
+  },
+  {
+   "key": "dx7_epiano",
+   "display": "Yammy FM Tines",
+   "kind": "sound",
+   "role": "keys",
+   "aliases": [
+    "dx7",
+    "dx7 piano",
+    "dx7 epiano",
+    "fm piano",
+    "fm epiano",
+    "80s epiano",
+    "yammy fm tines"
+   ],
+   "genres": {},
+   "dims": {
+    "metallic": 0.5,
+    "brightness": 0.65
+   },
+   "signature": "Yamaha DX7 FM electric piano",
+   "roles": {
+    "*": {
+     "recipes": [
+      "dx7-epiano"
+     ]
+    }
+   }
+  },
+  {
+   "key": "dx7_bell",
+   "display": "FM bell",
+   "kind": "sound",
+   "role": "bell",
+   "aliases": [
+    "fm bell",
+    "dx7 bell",
+    "tubular bell",
+    "fm bells"
+   ],
+   "genres": {},
+   "dims": {
+    "metallic": 0.8,
+    "brightness": 0.75
+   },
+   "signature": "FM bell / chime",
+   "roles": {
+    "*": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "m1_organ",
+   "display": "Corgi M-One Organ",
+   "kind": "sound",
+   "role": "organ_bass",
+   "aliases": [
+    "m1 organ",
+    "korg m1",
+    "m1",
+    "house organ",
+    "90s organ",
+    "corgi m-one organ"
+   ],
+   "genres": {
+    "uk_garage": 0.5,
+    "deep_house": 0.5
+   },
+   "dims": {
+    "vintage": 0.6
+   },
+   "signature": "Korg M1 organ: 90s house organ basses and stabs",
+   "roles": {
+    "*": {
+     "recipes": [
+      "m1-organ"
+     ]
+    }
+   }
+  },
+  {
+   "key": "m1_piano",
+   "display": "House piano",
+   "kind": "sound",
+   "role": "keys",
+   "aliases": [
+    "m1 piano",
+    "house piano",
+    "90s piano",
+    "piano house"
+   ],
+   "genres": {
+    "deep_house": 0.6,
+    "big_room": 0.4
+   },
+   "dims": {
+    "brightness": 0.75,
+    "vintage": 0.5
+   },
+   "signature": "bright 90s house piano chords",
+   "roles": {
+    "*": {
+     "recipes": [
+      "m1-piano"
+     ]
+    }
+   }
+  },
+  {
+   "key": "ms20",
+   "display": "Corgi MZ-20",
+   "kind": "sound",
+   "role": "lead",
+   "aliases": [
+    "ms20",
+    "ms 20",
+    "korg ms20",
+    "screaming filter",
+    "corgi mz-20"
+   ],
+   "genres": {},
+   "dims": {
+    "grit": 0.75,
+    "brightness": 0.7
+   },
+   "signature": "Korg MS-20: screaming resonant filter",
+   "roles": {
+    "*": {
+     "recipes": [
+      "ms20"
+     ]
+    }
+   }
+  },
+  {
+   "key": "cs80",
+   "display": "Yammy Brass-80",
+   "kind": "sound",
+   "role": "pad",
+   "aliases": [
+    "cs80 brass",
+    "vangelis brass",
+    "blade runner brass",
+    "yammy brass-80"
+   ],
+   "genres": {
+    "ambient": 1.0
+   },
+   "dims": {
+    "space": 0.9,
+    "vintage": 0.7
+   },
+   "signature": "Yamaha CS-80 brass with vibrato",
+   "roles": {
+    "*": {
+     "recipes": [
+      "cs80-brass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "solina",
+   "display": "Saline String Machine",
+   "kind": "sound",
+   "role": "pad",
+   "aliases": [
+    "solina",
+    "string machine",
+    "string ensemble",
+    "synth strings",
+    "violins",
+    "cuerdas",
+    "saline string machine"
+   ],
+   "genres": {},
+   "dims": {
+    "vintage": 0.6,
+    "warmth": 0.7,
+    "width": 0.8
+   },
+   "signature": "string machine ensemble",
+   "roles": {
+    "*": {
+     "recipes": [
+      "solina"
+     ]
+    }
+   }
+  },
+  {
+   "key": "brass",
+   "display": "Synth brass",
+   "kind": "sound",
+   "role": "stab",
+   "aliases": [
+    "brass",
+    "horns",
+    "horn",
+    "trumpet",
+    "trompeta",
+    "metales",
+    "prophet brass",
+    "brass stab"
+   ],
+   "genres": {},
+   "dims": {
+    "brightness": 0.65,
+    "punch": 0.6
+   },
+   "signature": "Prophet-style synth brass",
+   "roles": {
+    "*": {
+     "recipes": [
+      "prophet-brass"
+     ]
+    }
+   }
+  },
+  {
+   "key": "minimoog",
+   "display": "Minimoo",
+   "kind": "sound",
+   "role": "lead",
+   "aliases": [
+    "minimoog",
+    "moog",
+    "moog lead",
+    "model d",
+    "moog bass",
+    "minimoo"
+   ],
+   "genres": {},
+   "dims": {
+    "warmth": 0.85,
+    "thickness": 0.8,
+    "weight": 0.75
+   },
+   "signature": "Minimoog: fat ladder-filtered leads and basses",
+   "roles": {
+    "bass": {
+     "recipes": [
+      "moog-bass"
+     ]
+    },
+    "*": {
+     "recipes": [
+      "minimoog-lead"
+     ]
+    }
+   }
+  },
+  {
+   "key": "tb303",
+   "display": "Tree-Oh-Three Squelcher",
+   "kind": "sound",
+   "role": "acid_bass",
+   "aliases": [
+    "tb303 line",
+    "303 line",
+    "acid line",
+    "acid bassline",
+    "tree-oh-three squelcher"
+   ],
+   "genres": {
+    "acid_techno": 1.0
+   },
+   "dims": {},
+   "signature": "Roland TB-303 acid line",
+   "roles": {
+    "*": {
+     "recipes": [
+      "303"
+     ]
+    }
+   }
+  },
+  {
+   "key": "reese_sound",
+   "display": "Reese",
+   "kind": "sound",
+   "role": "reese",
+   "aliases": [
+    "kevin saunderson",
+    "reese sound"
+   ],
+   "genres": {
+    "neuro_dnb": 0.5,
+    "jungle": 0.5
+   },
+   "dims": {
+    "movement": 0.75
+   },
+   "signature": "Reese: detuned phasing saws",
+   "roles": {
+    "*": {
+     "recipes": [
+      "reese"
+     ]
+    }
+   }
+  },
+  {
+   "key": "hoover_sound",
+   "display": "Hoover",
+   "kind": "sound",
+   "role": "hoover",
+   "aliases": [
+    "mentasm",
+    "alpha juno hoover",
+    "dominator"
+   ],
+   "genres": {
+    "hard_techno": 0.5,
+    "jungle": 0.5
+   },
+   "dims": {
+    "thickness": 0.9
+   },
+   "signature": "Alpha Juno hoover / mentasm",
+   "roles": {
+    "*": {
+     "recipes": [
+      "hoover"
+     ]
+    }
+   }
+  },
+  {
+   "key": "strobe",
+   "display": "Strobing Pluck",
+   "kind": "sound",
+   "role": "pluck",
+   "aliases": [
+    "strobe",
+    "strobe pluck",
+    "strobing pluck"
+   ],
+   "genres": {
+    "progressive_house": 1.0
+   },
+   "dims": {
+    "space": 0.7
+   },
+   "signature": "deadmau5 'Strobe' pluck with long delay",
+   "roles": {
+    "*": {
+     "recipes": [
+      "strobe-pluck"
+     ]
+    }
+   }
+  },
+  {
+   "key": "gfunk",
+   "display": "G-funk whistle",
+   "kind": "sound",
+   "role": "lead",
+   "aliases": [
+    "g funk lead",
+    "gfunk lead",
+    "whistle lead",
+    "whiny lead",
+    "portamento lead"
+   ],
+   "genres": {
+    "boom_bap": 1.0
+   },
+   "dims": {
+    "warmth": 0.7
+   },
+   "signature": "G-funk portamento sine whistle",
+   "roles": {
+    "*": {
+     "recipes": [
+      "gfunk-whine"
+     ]
+    }
+   }
+  },
+  {
+   "key": "trance_gate",
+   "display": "Trance gate",
+   "kind": "sound",
+   "role": "pad",
+   "aliases": [
+    "trance gate",
+    "gated pad",
+    "stutter pad"
+   ],
+   "genres": {
+    "trance": 1.0
+   },
+   "dims": {
+    "energy": 0.8
+   },
+   "signature": "16th-note gated pad",
+   "roles": {
+    "*": {
+     "recipes": [
+      "supersaw",
+      "trance-gate"
+     ]
+    }
+   }
+  },
+  {
+   "key": "chiptune_sound",
+   "display": "Chip lead",
+   "kind": "sound",
+   "role": "lead",
+   "aliases": [
+    "chip lead",
+    "square lead",
+    "nes lead",
+    "gameboy lead"
+   ],
+   "genres": {},
+   "dims": {
+    "vintage": 0.5
+   },
+   "signature": "chiptune pulse lead",
+   "roles": {
+    "*": {
+     "recipes": [
+      "chiptune"
+     ]
+    }
+   }
+  },
+  {
+   "key": "flute_sound",
+   "display": "Flute",
+   "kind": "sound",
+   "role": "lead",
+   "aliases": [
+    "flute",
+    "pan flute",
+    "panflute",
+    "flauta",
+    "whistle"
+   ],
+   "genres": {},
+   "dims": {
+    "warmth": 0.7,
+    "brightness": 0.55
+   },
+   "signature": "breathy flute-like synth lead",
+   "roles": {
+    "*": {
+     "recipes": [
+      "flute"
+     ]
+    }
+   }
+  },
+  {
+   "key": "marimba_sound",
+   "display": "Marimba",
+   "kind": "sound",
+   "role": "bell",
+   "aliases": [
+    "marimba",
+    "steel drum",
+    "steel pan",
+    "kalimba",
+    "xylophone"
+   ],
+   "genres": {},
+   "dims": {
+    "warmth": 0.65,
+    "length": 0.3
+   },
+   "signature": "marimba / steel-drum pluck",
+   "roles": {
+    "*": {
+     "recipes": [
+      "fm-bell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "cowbell_sound",
+   "display": "Phonk cowbell",
+   "kind": "sound",
+   "role": "bell",
+   "aliases": [
+    "cowbell",
+    "cencerro",
+    "phonk bell"
+   ],
+   "genres": {
+    "phonk": 1.0
+   },
+   "dims": {
+    "metallic": 0.85
+   },
+   "signature": "808 cowbell melody",
+   "roles": {
+    "*": {
+     "recipes": [
+      "cowbell"
+     ]
+    }
+   }
+  },
+  {
+   "key": "909_drums",
+   "display": "909 drums",
+   "kind": "sound",
+   "role": "kick",
+   "aliases": [
+    "tr909",
+    "tr 909",
+    "909 kick"
+   ],
+   "genres": {
+    "hard_techno": 0.5,
+    "tech_house": 0.5
+   },
+   "dims": {
+    "punch": 0.9
+   },
+   "signature": "Roland TR-909 punchy kick",
+   "roles": {
+    "*": {
+     "recipes": [
+      "kick-909"
+     ]
+    }
+   }
+  },
+  {
+   "key": "808_drums",
+   "display": "808 drums",
+   "kind": "sound",
+   "role": "kick",
+   "aliases": [
+    "tr808",
+    "tr 808",
+    "808 kick",
+    "808 drums"
+   ],
+   "genres": {
+    "trap": 0.5,
+    "boom_bap": 0.5
+   },
+   "dims": {
+    "length": 0.7
+   },
+   "signature": "Roland TR-808 booming kick",
+   "roles": {
+    "*": {
+     "recipes": [
+      "kick-808"
+     ]
+    }
+   }
+  }
+ ]
+}

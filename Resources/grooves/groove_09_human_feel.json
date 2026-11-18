@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "human_feel",
+ "name": "Human Feel",
+ "timeSignature": "4/4",
+ "swingPercent": 52,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0,
+   "microTimingMs": 2.0
+  },
+  {
+   "index": 1,
+   "velocity": 0.999,
+   "microTimingMs": 3.9
+  },
+  {
+   "index": 2,
+   "velocity": 0.912,
+   "microTimingMs": -3.9
+  },
+  {
+   "index": 3,
+   "velocity": 0.865,
+   "microTimingMs": 0.2
+  },
+  {
+   "index": 4,
+   "velocity": 1.0,
+   "microTimingMs": -1.0
+  },
+  {
+   "index": 5,
+   "velocity": 0.986,
+   "microTimingMs": -3.5
+  },
+  {
+   "index": 6,
+   "velocity": 0.881,
+   "microTimingMs": 4.6
+  },
+  {
+   "index": 7,
+   "velocity": 0.887,
+   "microTimingMs": 0.7
+  },
+  {
+   "index": 8,
+   "velocity": 1.0,
+   "microTimingMs": -0.3
+  },
+  {
+   "index": 9,
+   "velocity": 0.958,
+   "microTimingMs": 2.9
+  },
+  {
+   "index": 10,
+   "velocity": 0.863,
+   "microTimingMs": -4.8
+  },
+  {
+   "index": 11,
+   "velocity": 0.92,
+   "microTimingMs": -1.2
+  },
+  {
+   "index": 12,
+   "velocity": 1.0,
+   "microTimingMs": 1.8
+  },
+  {
+   "index": 13,
+   "velocity": 0.922,
+   "microTimingMs": -2.2
+  },
+  {
+   "index": 14,
+   "velocity": 0.862,
+   "microTimingMs": 4.5
+  },
+  {
+   "index": 15,
+   "velocity": 0.955,
+   "microTimingMs": 1.4
+  },
+  {
+   "index": 16,
+   "velocity": 1.0,
+   "microTimingMs": -3.3
+  },
+  {
+   "index": 17,
+   "velocity": 0.889,
+   "microTimingMs": 1.6
+  },
+  {
+   "index": 18,
+   "velocity": 0.879,
+   "microTimingMs": -3.6
+  },
+  {
+   "index": 19,
+   "velocity": 0.984,
+   "microTimingMs": -1.3
+  },
+  {
+   "index": 20,
+   "velocity": 1.0,
+   "microTimingMs": 4.5
+  },
+  {
+   "index": 21,
+   "velocity": 0.866,
+   "microTimingMs": -1.2
+  },
+  {
+   "index": 22,
+   "velocity": 0.909,
+   "microTimingMs": 2.3
+  },
+  {
+   "index": 23,
+   "velocity": 0.999,
+   "microTimingMs": 1.1
+  },
+  {
+   "index": 24,
+   "velocity": 1.0,
+   "microTimingMs": -5.3
+  },
+  {
+   "index": 25,
+   "velocity": 0.86,
+   "microTimingMs": 1.1
+  },
+  {
+   "index": 26,
+   "velocity": 0.945,
+   "microTimingMs": -0.7
+  },
+  {
+   "index": 27,
+   "velocity": 0.996,
+   "microTimingMs": -1.0
+  },
+  {
+   "index": 28,
+   "velocity": 1.0,
+   "microTimingMs": 5.5
+  },
+  {
+   "index": 29,
+   "velocity": 0.872,
+   "microTimingMs": -1.2
+  },
+  {
+   "index": 30,
+   "velocity": 0.977,
+   "microTimingMs": -1.0
+  },
+  {
+   "index": 31,
+   "velocity": 0.975,
+   "microTimingMs": 1.0
+  }
+ ]
+}

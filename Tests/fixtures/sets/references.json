@@ -1,0 +1,993 @@
+{
+  "made_by": "main 0fc5ab7 (states), main bf81200 (renders; Source unchanged); FIX-01 re-recorded 30_sample_layer's round trip (its sample is saved again bit-exact, so the saved-again set renders as the set); FIX-02, approved by the maintainer 2026-11-03: reported latency rounded from the summed fractional delays (55 latencies re-recorded, hashes unchanged); FIX-04, approved by the maintainer 2026-11-04: the drums wait for the voices, so 20_vibe_lanes, 21_vibe_solo_keys and 92_au_vibe_lanes play their drums 9 samples later (8 at 96 kHz realtime): 8 renders and 3 round trips re-recorded, latencies unchanged",
+  "seconds": 6.0,
+  "bpm": 120.0,
+  "renders": [
+    {
+      "name": "00_defaults@48k",
+      "state": "00_defaults.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "c21f866b9897145f",
+      "peak_dbfs": -4.02,
+      "rms_dbfs": -18.98,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "00_defaults@44.1k",
+      "state": "00_defaults.state",
+      "rate": 44100.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "6973b9b52a1be5f6",
+      "peak_dbfs": -4.33,
+      "rms_dbfs": -18.97,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "00_defaults@96k",
+      "state": "00_defaults.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "44f94525cad4bd4e",
+      "peak_dbfs": -4.54,
+      "rms_dbfs": -18.97,
+      "midi_events": 0,
+      "latency": 8
+    },
+    {
+      "name": "00_defaults@48k/b333",
+      "state": "00_defaults.state",
+      "rate": 48000.0,
+      "block": 333,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "aefc2f1f4e916d63",
+      "peak_dbfs": -4.02,
+      "rms_dbfs": -18.98,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "00_defaults@96k/offline",
+      "state": "00_defaults.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": true,
+      "restore_while_playing": false,
+      "hash": "7056bc05835e82d1",
+      "peak_dbfs": -4.59,
+      "rms_dbfs": -18.97,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "10_factory_bass_e1@48k",
+      "state": "10_factory_bass_e1.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "70097083850b666a",
+      "peak_dbfs": -7.71,
+      "rms_dbfs": -16.02,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "10_factory_bass_e2@48k",
+      "state": "10_factory_bass_e2.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "3b87279ce4a94532",
+      "peak_dbfs": -8.11,
+      "rms_dbfs": -16.15,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "10_factory_bass_e3@48k",
+      "state": "10_factory_bass_e3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "395a5efdeabc1570",
+      "peak_dbfs": -7.93,
+      "rms_dbfs": -15.87,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "10_factory_bass_e4@48k",
+      "state": "10_factory_bass_e4.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "20c58768bbcabf3d",
+      "peak_dbfs": -7.85,
+      "rms_dbfs": -15.87,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "10_factory_bass_e5@48k",
+      "state": "10_factory_bass_e5.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "def7d83211903971",
+      "peak_dbfs": -6.98,
+      "rms_dbfs": -16.71,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "11_factory_acid_e1@48k",
+      "state": "11_factory_acid_e1.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "9f17e76da598b254",
+      "peak_dbfs": -6.67,
+      "rms_dbfs": -19.59,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "11_factory_acid_e2@48k",
+      "state": "11_factory_acid_e2.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "73010126adc087a5",
+      "peak_dbfs": -6.67,
+      "rms_dbfs": -19.56,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "11_factory_acid_e3@48k",
+      "state": "11_factory_acid_e3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "1659b5a2f6a1bc7c",
+      "peak_dbfs": -6.66,
+      "rms_dbfs": -19.56,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "11_factory_acid_e4@48k",
+      "state": "11_factory_acid_e4.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "1659b5a2f6a1bc7c",
+      "peak_dbfs": -6.66,
+      "rms_dbfs": -19.56,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "11_factory_acid_e5@48k",
+      "state": "11_factory_acid_e5.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "f39a87d4515a7a8e",
+      "peak_dbfs": -7.31,
+      "rms_dbfs": -20.07,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e1@48k",
+      "state": "12_factory_pad_e1.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "25f8818d198172fa",
+      "peak_dbfs": -4.94,
+      "rms_dbfs": -21.43,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e2@48k",
+      "state": "12_factory_pad_e2.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "baf88d8fe2e0a868",
+      "peak_dbfs": -4.82,
+      "rms_dbfs": -22.01,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e3@48k",
+      "state": "12_factory_pad_e3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "984676f6536aefc0",
+      "peak_dbfs": -4.75,
+      "rms_dbfs": -21.88,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e4@48k",
+      "state": "12_factory_pad_e4.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "374aa0e93079ad59",
+      "peak_dbfs": -3.74,
+      "rms_dbfs": -21.93,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e5@48k",
+      "state": "12_factory_pad_e5.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "66a0ac390d0a8139",
+      "peak_dbfs": -7.47,
+      "rms_dbfs": -23.13,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e5@44.1k",
+      "state": "12_factory_pad_e5.state",
+      "rate": 44100.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "6e16f9a34464b0ca",
+      "peak_dbfs": -6.75,
+      "rms_dbfs": -22.79,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e5@96k",
+      "state": "12_factory_pad_e5.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "6e0fbf78c3ea86dc",
+      "peak_dbfs": -6.63,
+      "rms_dbfs": -22.95,
+      "midi_events": 0,
+      "latency": 8
+    },
+    {
+      "name": "12_factory_pad_e5@96k/offline",
+      "state": "12_factory_pad_e5.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": true,
+      "restore_while_playing": false,
+      "hash": "b3dfb68747ee21c8",
+      "peak_dbfs": -6.67,
+      "rms_dbfs": -22.95,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "12_factory_pad_e5@48k/restore-playing",
+      "state": "12_factory_pad_e5.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": true,
+      "hash": "30cf392a35046173",
+      "peak_dbfs": -7.25,
+      "rms_dbfs": -23.0,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "20_vibe_lanes@48k",
+      "state": "20_vibe_lanes.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "bfd3820522132adc",
+      "peak_dbfs": 2.2,
+      "rms_dbfs": -13.12,
+      "midi_events": 290,
+      "latency": 9
+    },
+    {
+      "name": "20_vibe_lanes@44.1k",
+      "state": "20_vibe_lanes.state",
+      "rate": 44100.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "c4e0b1f3daaf01c8",
+      "peak_dbfs": 3.0,
+      "rms_dbfs": -13.11,
+      "midi_events": 290,
+      "latency": 9
+    },
+    {
+      "name": "20_vibe_lanes@96k",
+      "state": "20_vibe_lanes.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "f635b67d192866c6",
+      "peak_dbfs": 2.26,
+      "rms_dbfs": -13.13,
+      "midi_events": 290,
+      "latency": 8
+    },
+    {
+      "name": "20_vibe_lanes@96k/offline",
+      "state": "20_vibe_lanes.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": true,
+      "restore_while_playing": false,
+      "hash": "8c169a89b5e73499",
+      "peak_dbfs": 2.33,
+      "rms_dbfs": -13.13,
+      "midi_events": 290,
+      "latency": 9
+    },
+    {
+      "name": "20_vibe_lanes@48k/restore-playing",
+      "state": "20_vibe_lanes.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": true,
+      "hash": "a0ba996b0236a1a5",
+      "peak_dbfs": 2.45,
+      "rms_dbfs": -13.04,
+      "midi_events": 290,
+      "latency": 9
+    },
+    {
+      "name": "21_vibe_solo_keys@48k",
+      "state": "21_vibe_solo_keys.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "482fcfccd62dc3d5",
+      "peak_dbfs": 1.1,
+      "rms_dbfs": -15.61,
+      "midi_events": 98,
+      "latency": 9
+    },
+    {
+      "name": "21_vibe_solo_keys@48k/restore-playing",
+      "state": "21_vibe_solo_keys.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": true,
+      "hash": "4bdf0ce254ffa932",
+      "peak_dbfs": 1.47,
+      "rms_dbfs": -15.58,
+      "midi_events": 98,
+      "latency": 9
+    },
+    {
+      "name": "30_sample_layer@48k",
+      "state": "30_sample_layer.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "bb12323d93d9bd0f",
+      "peak_dbfs": -0.18,
+      "rms_dbfs": -18.25,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "30_sample_layer@48k/restore-playing",
+      "state": "30_sample_layer.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": true,
+      "hash": "190fc7f515855261",
+      "peak_dbfs": -0.18,
+      "rms_dbfs": -18.19,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "40_mpe@48k/mpe",
+      "state": "40_mpe.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "mpe",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "61ba6c8501231505",
+      "peak_dbfs": -3.44,
+      "rms_dbfs": -17.85,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "50_drive_tube_0.3@48k",
+      "state": "50_drive_tube_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "a3e3109b91eb1229",
+      "peak_dbfs": -8.47,
+      "rms_dbfs": -17.13,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "50_drive_tube_0.8@48k",
+      "state": "50_drive_tube_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "438c90d7658fda6d",
+      "peak_dbfs": -11.04,
+      "rms_dbfs": -18.85,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "50_drive_tube_hot@48k",
+      "state": "50_drive_tube_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "9950c1618102b9d0",
+      "peak_dbfs": -8.94,
+      "rms_dbfs": -18.96,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "51_drive_fold_0.3@48k",
+      "state": "51_drive_fold_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "7a7cc363afc1bfc9",
+      "peak_dbfs": -5.4,
+      "rms_dbfs": -13.73,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "51_drive_fold_0.8@48k",
+      "state": "51_drive_fold_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "9ccb513c6029c93d",
+      "peak_dbfs": -7.68,
+      "rms_dbfs": -16.07,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "51_drive_fold_hot@48k",
+      "state": "51_drive_fold_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "d4350fb05854e252",
+      "peak_dbfs": -5.57,
+      "rms_dbfs": -20.05,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "52_drive_crush_0.3@48k",
+      "state": "52_drive_crush_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "c8f3e773da97e76f",
+      "peak_dbfs": -6.03,
+      "rms_dbfs": -19.26,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "52_drive_crush_0.8@48k",
+      "state": "52_drive_crush_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "5617a8e541bda37a",
+      "peak_dbfs": -5.72,
+      "rms_dbfs": -19.28,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "52_drive_crush_hot@48k",
+      "state": "52_drive_crush_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "d01d643af4d99772",
+      "peak_dbfs": -0.09,
+      "rms_dbfs": -9.06,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "53_drive_hard_0.3@48k",
+      "state": "53_drive_hard_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "56c34b56aa2a6b77",
+      "peak_dbfs": -7.42,
+      "rms_dbfs": -15.29,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "53_drive_hard_0.8@48k",
+      "state": "53_drive_hard_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "aae81bfb57dc6b79",
+      "peak_dbfs": -9.55,
+      "rms_dbfs": -17.17,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "53_drive_hard_hot@48k",
+      "state": "53_drive_hard_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "4f3dc085eb5b307b",
+      "peak_dbfs": -7.26,
+      "rms_dbfs": -17.54,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "54_drive_tape_0.3@48k",
+      "state": "54_drive_tape_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "ce7601ea8b1e4a98",
+      "peak_dbfs": -8.43,
+      "rms_dbfs": -17.2,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "54_drive_tape_0.8@48k",
+      "state": "54_drive_tape_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "5acb76fa68049f38",
+      "peak_dbfs": -9.14,
+      "rms_dbfs": -17.45,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "54_drive_tape_hot@48k",
+      "state": "54_drive_tape_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "8db3e96de4704b23",
+      "peak_dbfs": -6.37,
+      "rms_dbfs": -16.28,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "55_drive_transformer_0.3@48k",
+      "state": "55_drive_transformer_0.3.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "e078301f15958b83",
+      "peak_dbfs": -6.44,
+      "rms_dbfs": -18.67,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "55_drive_transformer_0.8@48k",
+      "state": "55_drive_transformer_0.8.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "cb792209aae13c91",
+      "peak_dbfs": -6.66,
+      "rms_dbfs": -19.01,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "55_drive_transformer_0.8@44.1k",
+      "state": "55_drive_transformer_0.8.state",
+      "rate": 44100.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "7b1021442ec6f828",
+      "peak_dbfs": -6.64,
+      "rms_dbfs": -19.0,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "55_drive_transformer_0.8@96k",
+      "state": "55_drive_transformer_0.8.state",
+      "rate": 96000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "8696a563a1a587e4",
+      "peak_dbfs": -6.93,
+      "rms_dbfs": -19.0,
+      "midi_events": 0,
+      "latency": 8
+    },
+    {
+      "name": "55_drive_transformer_hot@48k",
+      "state": "55_drive_transformer_hot.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "5ef8d9598ff52eac",
+      "peak_dbfs": -0.12,
+      "rms_dbfs": -11.61,
+      "midi_events": 0,
+      "latency": 9
+    },
+    {
+      "name": "90_live_e2e@48k",
+      "state": "90_live_e2e.state",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "12cbac43b06327a1",
+      "peak_dbfs": -10.17,
+      "rms_dbfs": -25.23,
+      "midi_events": 0,
+      "latency": 4
+    },
+    {
+      "name": "92_au_vibe_lanes@48k",
+      "state": "92_au_vibe_lanes.aupreset",
+      "rate": 48000.0,
+      "block": 512,
+      "clip": "chord",
+      "offline": false,
+      "restore_while_playing": false,
+      "hash": "bfd3820522132adc",
+      "peak_dbfs": 2.2,
+      "rms_dbfs": -13.12,
+      "midi_events": 290,
+      "latency": 9
+    }
+  ],
+  "states": [
+    {
+      "state": "00_defaults.state",
+      "resave": "7ec3828dea055adf",
+      "resave_render": "c21f866b9897145f"
+    },
+    {
+      "state": "10_factory_bass_e1.state",
+      "resave": "6e5ca85359355798",
+      "resave_render": "70097083850b666a"
+    },
+    {
+      "state": "10_factory_bass_e2.state",
+      "resave": "7d8aebe89daaf15d",
+      "resave_render": "3b87279ce4a94532"
+    },
+    {
+      "state": "10_factory_bass_e3.state",
+      "resave": "cd3e0a48d354ae9a",
+      "resave_render": "395a5efdeabc1570"
+    },
+    {
+      "state": "10_factory_bass_e4.state",
+      "resave": "2a7e69bb67c3785f",
+      "resave_render": "20c58768bbcabf3d"
+    },
+    {
+      "state": "10_factory_bass_e5.state",
+      "resave": "7512185c22b286a4",
+      "resave_render": "def7d83211903971"
+    },
+    {
+      "state": "11_factory_acid_e1.state",
+      "resave": "cd36af57722d6897",
+      "resave_render": "9f17e76da598b254"
+    },
+    {
+      "state": "11_factory_acid_e2.state",
+      "resave": "3dbbd53590c7c5b8",
+      "resave_render": "73010126adc087a5"
+    },
+    {
+      "state": "11_factory_acid_e3.state",
+      "resave": "c588a5c463042915",
+      "resave_render": "1659b5a2f6a1bc7c"
+    },
+    {
+      "state": "11_factory_acid_e4.state",
+      "resave": "2f9db8ad30bd8dd6",
+      "resave_render": "1659b5a2f6a1bc7c"
+    },
+    {
+      "state": "11_factory_acid_e5.state",
+      "resave": "404a34a0158bc803",
+      "resave_render": "f39a87d4515a7a8e"
+    },
+    {
+      "state": "12_factory_pad_e1.state",
+      "resave": "5af6ee605e8d52a1",
+      "resave_render": "25f8818d198172fa"
+    },
+    {
+      "state": "12_factory_pad_e2.state",
+      "resave": "a71b91a78c987eb8",
+      "resave_render": "baf88d8fe2e0a868"
+    },
+    {
+      "state": "12_factory_pad_e3.state",
+      "resave": "f667dd956a46374f",
+      "resave_render": "984676f6536aefc0"
+    },
+    {
+      "state": "12_factory_pad_e4.state",
+      "resave": "2107de930e933ffe",
+      "resave_render": "374aa0e93079ad59"
+    },
+    {
+      "state": "12_factory_pad_e5.state",
+      "resave": "8a1ee2e20a1d46bd",
+      "resave_render": "66a0ac390d0a8139"
+    },
+    {
+      "state": "20_vibe_lanes.state",
+      "resave": "646b9f0483b65b9c",
+      "resave_render": "bfd3820522132adc"
+    },
+    {
+      "state": "21_vibe_solo_keys.state",
+      "resave": "8b0db2d1ffc101d9",
+      "resave_render": "482fcfccd62dc3d5"
+    },
+    {
+      "state": "30_sample_layer.state",
+      "resave": "a7b82a8a5438099d",
+      "resave_render": "bb12323d93d9bd0f"
+    },
+    {
+      "state": "40_mpe.state",
+      "resave": "246c431cdac77f80",
+      "resave_render": "61ba6c8501231505"
+    },
+    {
+      "state": "50_drive_tube_0.3.state",
+      "resave": "89fb086633e8d904",
+      "resave_render": "a3e3109b91eb1229"
+    },
+    {
+      "state": "50_drive_tube_0.8.state",
+      "resave": "acce76581e390667",
+      "resave_render": "438c90d7658fda6d"
+    },
+    {
+      "state": "50_drive_tube_hot.state",
+      "resave": "1f3ee41fe6480276",
+      "resave_render": "9950c1618102b9d0"
+    },
+    {
+      "state": "51_drive_fold_0.3.state",
+      "resave": "1ba79ad5cfc7278f",
+      "resave_render": "7a7cc363afc1bfc9"
+    },
+    {
+      "state": "51_drive_fold_0.8.state",
+      "resave": "4c982387b0859f7c",
+      "resave_render": "9ccb513c6029c93d"
+    },
+    {
+      "state": "51_drive_fold_hot.state",
+      "resave": "5693215ce6077b51",
+      "resave_render": "d4350fb05854e252"
+    },
+    {
+      "state": "52_drive_crush_0.3.state",
+      "resave": "81919f84092bcbea",
+      "resave_render": "c8f3e773da97e76f"
+    },
+    {
+      "state": "52_drive_crush_0.8.state",
+      "resave": "cbd9d851a2c2d8ad",
+      "resave_render": "5617a8e541bda37a"
+    },
+    {
+      "state": "52_drive_crush_hot.state",
+      "resave": "82fbf83b5e8efe00",
+      "resave_render": "d01d643af4d99772"
+    },
+    {
+      "state": "53_drive_hard_0.3.state",
+      "resave": "b1316fc8080f6d35",
+      "resave_render": "56c34b56aa2a6b77"
+    },
+    {
+      "state": "53_drive_hard_0.8.state",
+      "resave": "c5399b16ddb06782",
+      "resave_render": "aae81bfb57dc6b79"
+    },
+    {
+      "state": "53_drive_hard_hot.state",
+      "resave": "a7cce7d5967c41ab",
+      "resave_render": "4f3dc085eb5b307b"
+    },
+    {
+      "state": "54_drive_tape_0.3.state",
+      "resave": "92bcdd8a05667590",
+      "resave_render": "ce7601ea8b1e4a98"
+    },
+    {
+      "state": "54_drive_tape_0.8.state",
+      "resave": "37b90576a158e493",
+      "resave_render": "5acb76fa68049f38"
+    },
+    {
+      "state": "54_drive_tape_hot.state",
+      "resave": "632b03790bfd4f6a",
+      "resave_render": "8db3e96de4704b23"
+    },
+    {
+      "state": "55_drive_transformer_0.3.state",
+      "resave": "bbb0e61e5f892dbb",
+      "resave_render": "e078301f15958b83"
+    },
+    {
+      "state": "55_drive_transformer_0.8.state",
+      "resave": "d31581c9bdda1ba8",
+      "resave_render": "cb792209aae13c91"
+    },
+    {
+      "state": "55_drive_transformer_hot.state",
+      "resave": "876e8bd7fad30015",
+      "resave_render": "5ef8d9598ff52eac"
+    },
+    {
+      "state": "90_live_e2e.state",
+      "resave": "58fb82ae707a27f0",
+      "resave_render": "12cbac43b06327a1"
+    },
+    {
+      "state": "92_au_vibe_lanes.aupreset",
+      "resave": "646b9f0483b65b9c",
+      "resave_render": "bfd3820522132adc"
+    }
+  ]
+}

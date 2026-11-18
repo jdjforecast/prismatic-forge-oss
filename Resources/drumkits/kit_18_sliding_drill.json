@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "kitId": "sliding_drill",
+ "name": "Sliding Drill",
+ "kick": {
+  "startHz": 800,
+  "endHz": 42,
+  "pitchDecayMs": 16,
+  "bodyDecayMs": 700,
+  "drive": 0.4,
+  "click": 0.9
+ },
+ "snare": {
+  "mode": "rim",
+  "toneHz": 260,
+  "noiseMix": 0.65,
+  "decayMs": 90,
+  "noiseHpHz": 4500
+ },
+ "hat": {
+  "source": "metallic6",
+  "hpHz": 9500,
+  "closedDecayMs": 25,
+  "openDecayMs": 195.0
+ },
+ "perc": {
+  "mode": "bell",
+  "freqHz": 560,
+  "ratio": 1.48,
+  "decayMs": 260
+ }
+}

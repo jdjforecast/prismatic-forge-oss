@@ -1,0 +1,180 @@
+# Golden prompt corpus: prompt <TAB> has current sound (0/1) <TAB> expectations (space separated)
+# role=K / role@N=K     top role of sound N (0 = first)        roles=K,K,...  top role of every sound, in order
+# genre=K / nogenre     top genre (with evidence) / no genre evidence
+# ref=K / noref@N=K     reference present / absent in sound N   mood=K / nomood=K
+# kit / nokit           drum kit expansion                       sounds=N  number of sounds
+# tweak=DIM+ / tweak=DIM-   tweak along a dimension              newsound  not a tweak
+# spanish / english     language flag                            shape=N   oscillator shape word
+# dim:K<X / dim:K>X     dimension target (weight > 0)            nodim:K / nodim@N:K  no weight on that dimension
+# noevidence            nothing recognised at all (false-positive guard)
+# noflag:K              flag probability 0 (glide, acid_resonance, vocal, pitch_drop)
+# flag:K                flag probability > 0.5                  negated:K  the user negated that dimension
+# key=K / nokey         key named in the prompt (VIBE Key name: C, C#, ... B)   scale=K  (minor, major, dorian, harmonic_minor ...)
+# bpm=N                 tempo named in the prompt ("95 bpm")
+
+# ---- roles, genres, languages
+punchy tech house bass	0	role=bass genre=tech_house dim:punch>0.7 english
+dark rolling techno bass	0	role=bass dim:brightness<0.3 english
+sad lofi keys	0	role=keys genre=lofi english
+bajo oscuro de reggaeton	0	role=bass genre=reggaeton dim:brightness<0.3 spanish
+pad calido y sonador	0	role=pad dim:warmth>0.6 spanish
+teclado triste de lofi	0	role=keys genre=lofi spanish
+perreo pluck bien sucio	0	role=pluck genre=reggaeton dim:grit>0.6 spanish
+sonido de campana para trap	0	role=bell genre=trap spanish
+cold pads	0	role=pad mood=cold english
+bright lead	0	role=lead dim:brightness>0.7 english
+liquid dnb reese	0	role=reese genre=liquid_dnb
+uk garage organ bass	0	role=organ_bass genre=uk_garage
+hardstyle screech lead	0	role=lead genre=hard_dance
+melodic techno arp like anyma	0	role=arp ref=anyma
+dubstep growl like skrillex	0	role=growl ref=skrillex genre=dubstep
+something like a juno	0	ref=juno_pad role=pad
+dreamy	0	role=pad mood=dreamy
+chill beats	0	kit
+trap beat	0	kit genre=trap
+
+# ---- artists, misspellings, combinations
+deadmau5 bass	0	role=bass ref=deadmau5
+deadma5 bass	0	role=bass ref=deadmau5
+dead mau5 lead	0	role=lead ref=deadmau5
+funk tribu pluck	0	role=pluck ref=funk_tribu
+funk tribe pluck	0	role=pluck ref=funk_tribu
+armin van buuren pads	0	role=pad ref=armin_van_buuren
+armin van buren pads	0	role=pad ref=armin_van_buuren
+acid line like charlotte de witte	0	ref=charlotte_de_witte
+metro boomin 808	0	role=sub_808 ref=metro_boomin
+deadmau5	0	ref=deadmau5 genre=progressive_house
+deadmau5 bass, funk tribu pluck, armin van buuren pads	0	roles=bass,pluck,pad sounds=3
+armin pads + deadmau5 bass	0	roles=pad,bass noref@0=deadmau5 noref@1=armin_van_buuren nodim@0:pump
+deadmau5 bass and cold drums	0	role@0=bass kit noref@1=deadmau5 nodim@1:pump sounds=4
+moog bass	0	role=bass ref=minimoog
+909 hats	0	role=hihat
+gated reverb snare	0	role=snare nogenre
+detuned saw lead	0	role=lead shape=0 nomood=woozy dim:thickness>0.6
+
+# ---- imagery and moods
+space dive ambient	0	mood=img_space mood=img_dive
+cold techno drums	0	kit mood=cold sounds=4
+happy techy 80s lead	0	role=lead mood=happy mood=techy mood=80s
+futuristic cyberpunk arp	0	role=arp mood=futuristic mood=cyberpunk
+
+# ---- kits and multi-sound
+drums with a 909 kick	0	kit sounds=4 role@0=kick
+amapiano log drum with a jazzy keys	0	roles=log_drum,keys nokit
+deep sub bass	0	role=sub_808 nogenre dim:brightness<0.4
+
+# ---- negation and less / too / enough (new sounds)
+kick with less reverb	0	role=kick dim:space<0.3 newsound
+pad with no reverb	0	role=pad dim:space<0.3
+bright but not harsh lead	0	role=lead dim:brightness>0.7 dim:grit<0.4
+not too dark pad	0	role=pad
+
+# ---- tweaks (with a current sound)
+make it brighter	1	tweak=brightness+
+darker	1	tweak=brightness-
+too bright	1	tweak=brightness-
+its too bright	1	tweak=brightness-
+it's way too dark	1	tweak=brightness+
+not bright enough	1	tweak=brightness+
+not dark enough	1	tweak=brightness-
+less reverb	1	tweak=space-
+more reverb	1	tweak=space+
+less dark	1	tweak=brightness+
+too much reverb	1	tweak=space-
+make it wider	1	tweak=width+
+more punch	1	tweak=punch+
+too harsh	1	tweak=grit-
+mas brillante	1	tweak=brightness+
+menos reverb	1	tweak=space-
+deeper	1	tweak=brightness-
+
+# ---- words that must NOT be read as styles (false-positive guard)
+later	0	noevidence
+layer	0	noevidence
+start	0	noevidence
+front	0	noevidence
+tempo	0	noevidence
+sweet	0	noevidence
+belly	0	noevidence
+faster	0	noevidence
+think	0	noevidence
+level	0	noevidence
+bonito	0	noevidence
+water	0	noevidence
+sample	0	noevidence
+clear	0	noevidence
+kicky	0	noevidence
+I will do it later	0	noflag:pitch_drop noevidence
+
+# ---- style names (GEN-09): the words of a style name are not sound types
+happy future bass chords	0	role=keys ref=marshmello
+log drum amapiano	0	role=log_drum ref=kabza_de_small genre=amapiano
+organ bass garage house	0	role=organ_bass ref=disclosure
+organ bass garage house stab	0	role=stab ref=disclosure
+
+# ---- Weight vs Thickness (GEN-10)
+subby bass	0	role=bass dim:weight>0.7 nodim:thickness
+bajo con cuerpo	0	role=bass dim:weight>0.7 spanish
+lightweight pluck	0	role=pluck dim:weight<0.3
+fat lead	0	role=lead dim:thickness>0.8
+full body pad	0	role=pad dim:weight>0.7
+
+# ---- golden prompts (SOUND_ENGINE_V2 §5.5, GEN-06)
+dark rolling techno bass with acid squelch	0	sounds=1 role=bass flag:acid genre=acid_techno dim:brightness<0.4
+808 with a pad	0	sounds=2
+bass with sub	0	sounds=1
+dreamy reggaeton pluck	0	role=pluck genre=reggaeton dim:space>0.6
+dark reggaeton in F# minor	0	genre=reggaeton key=F# scale=minor dim:brightness<0.4
+bajo reggaeton en la menor 95 bpm	0	role=bass genre=reggaeton key=A scale=minor bpm=95 spanish
+808 deslizante estilo drill	0	role=sub_808 genre=drill flag:glide spanish
+pad oscuro sin reverb	0	role=pad dim:brightness<0.4 negated:space
+very bright punchy ukg stab 130 bpm	0	role=stab genre=uk_garage dim:brightness>0.7 dim:punch>0.7 bpm=130 nokey
+metro boomin bells	0	role=bell ref=metro_boomin
+happy house chords	0	mood=happy
+not too distorted reese	0	role=reese negated:grit
+
+# ---- vocabulary gaps from GEN_MERGE §4 (GEN-06)
+sd	0	role=snare
+hh roll	0	role=hihat
+ep chords	0	role=keys
+linea de bajo	0	role=bass spanish
+sub bajo	0	role=sub_808 spanish
+atmosfera oscura	0	role=atmos spanish
+piano electrico	0	role=keys spanish
+punteo brillante	0	role=pluck spanish
+caja de musica	0	role=bell spanish
+percusion latina	0	kit spanish
+ocho cero ocho	0	role=sub_808
+latin trap bass	0	role=bass genre=trap
+trap latino	0	genre=trap spanish
+melodic house pad	0	role=pad genre=progressive_house
+ukdrill 808	0	genre=drill
+bk drill 808	0	genre=drill
+bass music lead	0	role=lead genre=dubstep
+bajo saturado	0	role=bass dim:grit>0.6 spanish
+bajo pegado	0	role=bass dim:punch>0.6 spanish
+pad ambiental	0	role=pad dim:space>0.6 spanish
+teclas polvorientas	0	role=keys dim:vintage>0.5 spanish
+pad evolutivo	0	role=pad dim:movement>0.6 spanish
+pad aireado	0	role=pad dim:brightness>0.6 spanish
+pad siniestro	0	role=pad mood=eerie spanish
+bajo acido	0	flag:acid spanish
+hypersaw	0	role=supersaw_lead
+filtered pad	0	role=pad dim:brightness<0.45
+
+# ---- review of GEN-06: no false keys, kits keep the 808, "along with" means "and"
+a dorian pad	0	role=pad nokey
+a pentatonic pluck	0	role=pluck nokey
+a major festival lead	0	nokey
+do minor tweaks to the bass	0	nokey
+bajo con la mayor pegada	0	nokey
+pad con la menor distorsion	0	nokey
+808 in F	0	role=sub_808 key=F noscale
+melodic techno in Am	0	key=A scale=minor
+bb minor trap bass	0	key=A# scale=minor
+fa# menor reggaeton	0	nokey
+en fa sostenido menor reggaeton	0	key=F# scale=minor spanish
+124-bpm techno bass	0	bpm=124
+trap drums with 808	0	kit sounds=4 role@3=sub_808
+a sub along with a reese	0	sounds=2
+reese with a hoover	0	sounds=2

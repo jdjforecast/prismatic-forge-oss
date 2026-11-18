@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "grooveId": "uk_garage_shuffle",
+ "name": "UK Garage Shuffle",
+ "timeSignature": "4/4",
+ "swingPercent": 64,
+ "steps": [
+  {
+   "index": 0,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 1,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 2,
+   "velocity": 0.9,
+   "microTimingMs": 0
+  },
+  {
+   "index": 3,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 4,
+   "velocity": 0.9,
+   "microTimingMs": 0
+  },
+  {
+   "index": 5,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 6,
+   "velocity": 1.0,
+   "microTimingMs": -4
+  },
+  {
+   "index": 7,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 8,
+   "velocity": 0.9,
+   "microTimingMs": 0
+  },
+  {
+   "index": 9,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 10,
+   "velocity": 1.0,
+   "microTimingMs": 0
+  },
+  {
+   "index": 11,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 12,
+   "velocity": 0.9,
+   "microTimingMs": 0
+  },
+  {
+   "index": 13,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  },
+  {
+   "index": 14,
+   "velocity": 0.9,
+   "microTimingMs": -4
+  },
+  {
+   "index": 15,
+   "velocity": 0.8,
+   "microTimingMs": 0
+  }
+ ]
+}

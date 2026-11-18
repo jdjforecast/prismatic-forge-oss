@@ -1,0 +1,12 @@
+build/
+build-*/
+external/
+# downloaded validators (pluginval) - keep tools/*.cpp tracked
+tools/*.app/
+.DS_Store
+*.swp
+.cache/
+compile_commands.json
+# Claude Code: only the shared agents are tracked (worktrees, settings and caches stay local)
+.claude/*
+!.claude/agents/

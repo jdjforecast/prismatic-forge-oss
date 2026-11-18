@@ -1,0 +1,1554 @@
+{
+  "schema_version": "3.0.0",
+  "$comment": "SOURCE MATERIAL, not loaded by the plugin. The runtime catalog is Resources/styles.json (code schema). GEN tickets merge from here. Converted from artist_dna_matrix_full.json v2.0.0 by build_data.py. Values are the maintainer's; enums, modulation amounts and pattern hints are Claude's proposals (marked in HANDOFF). display_name is what the UI shows; inspired_by and prompt_aliases are never displayed (decision D1).",
+  "dimensions": [
+    {
+      "name": "brightness",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.5,
+      "description": "Target spectral centroid. centroid_hz = 200 * 60^x (200 Hz .. 12 kHz)."
+    },
+    {
+      "name": "warmth",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.5,
+      "description": "Low-mid weight and even-harmonic saturation (200-500 Hz)."
+    },
+    {
+      "name": "transient_snap",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.5,
+      "description": "Attack sharpness: energy concentrated in the first 25 ms."
+    },
+    {
+      "name": "space_decay",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.3,
+      "description": "Reverb/delay send and tail length."
+    },
+    {
+      "name": "drive_level",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.3,
+      "description": "Non-linear saturation amount."
+    },
+    {
+      "name": "rhythm_subdiv",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.5,
+      "description": "Sequencer grid. <0.2 1/4, <0.4 1/8, <0.7 1/16, <0.85 1/16T, else 1/32."
+    },
+    {
+      "name": "swing_bias",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.0,
+      "description": "Swing. swing_percent = 50 + 25 * x (50% .. 75%)."
+    },
+    {
+      "name": "sub_weight",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.5,
+      "description": "Fundamental energy 30-80 Hz vs harmonic bite."
+    },
+    {
+      "name": "pitch_env_depth",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.3,
+      "description": "Pitch envelope drop amount (kicks, toms, 808 punch)."
+    },
+    {
+      "name": "glide_amount",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.0,
+      "description": "Portamento amount. 0 = none, 1 = long slides. Renamed from glide_rate (the old name read as 'speed', the values meant 'amount')."
+    },
+    {
+      "name": "metallic_inharmonicity",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.1,
+      "description": "Non-integer FM ratios and ring-mod content."
+    },
+    {
+      "name": "noise_mix",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.2,
+      "description": "Noise vs tonal body."
+    },
+    {
+      "name": "stereo_spread",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.4,
+      "description": "Unison spread and width above 120 Hz. Never affects content below 120 Hz."
+    },
+    {
+      "name": "motion_rate",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.3,
+      "description": "LFO / trance-gate / sidechain-pump activity."
+    }
+  ],
+  "enums": {
+    "genre_category": [
+      "Electronic",
+      "House",
+      "Techno",
+      "HipHop",
+      "Trap",
+      "Drill",
+      "LatinUrban",
+      "UKBass",
+      "Ambient",
+      "Synthwave",
+      "Other"
+    ],
+    "reverb_type": [
+      "hall",
+      "plate",
+      "room",
+      "spring",
+      "shimmer"
+    ],
+    "hat_rolls": [
+      "none",
+      "triplet",
+      "32nd",
+      "32nd_triplet",
+      "32nd_ramp"
+    ],
+    "pattern_hint": [
+      "four_on_floor",
+      "ukg_2step",
+      "trap_halftime",
+      "hiphop",
+      "boombap",
+      "dembow",
+      "drill",
+      "breakbeat"
+    ],
+    "modulation_keys": [
+      "sidechain_pump",
+      "analog_drift",
+      "trance_gate",
+      "tape_wobble"
+    ]
+  },
+  "styles": {
+    "melodic_drift_house": {
+      "display_name": "Melodic Drift House",
+      "legacy_id": "rufus_du_sol",
+      "inspired_by": "Rüfüs Du Sol",
+      "prompt_aliases": [
+        "rufus du sol",
+        "rufus"
+      ],
+      "genre_category": "House",
+      "genre_text": "Melodic House / Live Electronic",
+      "tempo_range_bpm": [
+        120,
+        126
+      ],
+      "dna": {
+        "brightness": 0.42,
+        "warmth": 0.88,
+        "transient_snap": 0.55,
+        "space_decay": 0.85,
+        "drive_level": 0.4,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.15,
+        "sub_weight": 0.75,
+        "pitch_env_depth": 0.35,
+        "glide_amount": 0.2,
+        "metallic_inharmonicity": 0.1,
+        "noise_mix": 0.25,
+        "stereo_spread": 0.78,
+        "motion_rate": 0.6
+      },
+      "dsp_profile": {
+        "filter_model": "ladder",
+        "drive_model": "tape",
+        "reverb_type": "plate",
+        "modulation": {
+          "sidechain_pump": 0.5,
+          "analog_drift": 0.4
+        },
+        "character": "Atmospheric, warm, organic analog drift, lush spatial depth"
+      },
+      "groove": {
+        "swing_percent": 53.8,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "four_on_floor"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Sine Analog",
+          "dna": {
+            "sub_weight": 0.9,
+            "stereo_spread": 0.0
+          },
+          "params": {
+            "pitch_drop_st": 24,
+            "pitch_decay_ms": 38,
+            "click": 0.3
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Pink Gated",
+          "params": {
+            "tone_hz": 185,
+            "noise_color": "pink",
+            "decay_ms": 220,
+            "reverb_send": 0.45
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 0.707,
+            "hp_hz": 7500,
+            "decay_ms": 65
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Crash Shimmer",
+          "params": {
+            "decay_ms": 2800,
+            "reverb_send": 0.7,
+            "cymbal_type": "crash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.pluck_bass",
+          "label": "Warm Analog Sub Pluck",
+          "params": {
+            "cutoff_hz": 450,
+            "drive": 0.35,
+            "mono": true
+          }
+        },
+        "pad": {
+          "archetype": "pads.warm_pad",
+          "label": "Lush Cinematic Drift",
+          "dna": {
+            "space_decay": 0.9
+          },
+          "params": {
+            "unison": 7,
+            "detune": 0.42,
+            "cutoff_hz": 1200
+          }
+        },
+        "synth": {
+          "archetype": "synths.poly_stab",
+          "label": "Analog Poly Saw",
+          "params": {
+            "filter_env_amount": 0.55,
+            "analog_drift": 0.3
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.fm_pluck",
+          "label": "Organic Kalimba Tape",
+          "params": {
+            "decay_ms": 320,
+            "wow_flutter": 0.25
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Warm FM Ethereal",
+          "dna": {
+            "space_decay": 0.8
+          },
+          "params": {
+            "fm_ratio": 2.0,
+            "cutoff_hz": 3200
+          }
+        }
+      }
+    },
+    "emotional_ukg": {
+      "display_name": "Emotional UKG",
+      "legacy_id": "fred_again",
+      "inspired_by": "Fred again..",
+      "prompt_aliases": [
+        "fred again"
+      ],
+      "genre_category": "UKBass",
+      "genre_text": "UK Garage / Emotional Club",
+      "tempo_range_bpm": [
+        126,
+        134
+      ],
+      "dna": {
+        "brightness": 0.68,
+        "warmth": 0.65,
+        "transient_snap": 0.92,
+        "space_decay": 0.4,
+        "drive_level": 0.58,
+        "rhythm_subdiv": 0.65,
+        "swing_bias": 0.62,
+        "sub_weight": 0.82,
+        "pitch_env_depth": 0.5,
+        "glide_amount": 0.3,
+        "metallic_inharmonicity": 0.2,
+        "noise_mix": 0.45,
+        "stereo_spread": 0.6,
+        "motion_rate": 0.75
+      },
+      "dsp_profile": {
+        "filter_model": "lp12",
+        "drive_model": "hard",
+        "reverb_type": "room",
+        "modulation": {
+          "sidechain_pump": 0.6,
+          "analog_drift": 0.1
+        },
+        "character": "Snappy, hyper-rhythmic, raw transient impact, vocal-cut artifacts"
+      },
+      "groove": {
+        "swing_percent": 65.5,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "ukg_2step"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Punchy 909 Drive",
+          "dna": {
+            "sub_weight": 0.85,
+            "stereo_spread": 0.0
+          },
+          "params": {
+            "pitch_drop_st": 32,
+            "pitch_decay_ms": 28
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Clipped Transient White",
+          "params": {
+            "tone_hz": 210,
+            "noise_color": "white",
+            "decay_ms": 140,
+            "reverb_duck": 0.6
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.375,
+            "hp_hz": 8500,
+            "decay_ms": 40
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Short Ride Ducked",
+          "params": {
+            "decay_ms": 900,
+            "reverb_duck": 0.8,
+            "cymbal_type": "ride"
+          }
+        },
+        "bass": {
+          "archetype": "basses.pluck_bass",
+          "label": "UKG Donk Sub",
+          "params": {
+            "cutoff_hz": 600,
+            "drive": 0.55,
+            "decay_ms": 280
+          }
+        },
+        "pad": {
+          "archetype": "pads.vocal_pad",
+          "label": "Vocal Chiff Pad",
+          "params": {
+            "unison": 4,
+            "cutoff_hz": 2200,
+            "sidechain_duck": 0.85
+          }
+        },
+        "synth": {
+          "archetype": "keys.organ_stab",
+          "label": "Stab Organ Saw",
+          "params": {
+            "filter_env_decay_ms": 180,
+            "drive": 0.6
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.saw_pluck",
+          "label": "Muted Pluck Stab",
+          "params": {
+            "decay_ms": 110
+          },
+          "unsupported": [
+            "pitch_dive_release=0.35 (no engine feature yet)"
+          ]
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "LoFi Pitch Warp Bell",
+          "params": {
+            "fm_ratio": 1.73,
+            "noise_level": 0.3
+          }
+        }
+      }
+    },
+    "neo_rave_trance": {
+      "display_name": "Neo-Rave Trance",
+      "legacy_id": "funk_tribu",
+      "inspired_by": "Funk Tribu",
+      "prompt_aliases": [
+        "funk tribu"
+      ],
+      "genre_category": "Electronic",
+      "genre_text": "Fast Trance / Hard Dance / Neo-Eurodance",
+      "tempo_range_bpm": [
+        140,
+        150
+      ],
+      "dna": {
+        "brightness": 0.9,
+        "warmth": 0.3,
+        "transient_snap": 0.88,
+        "space_decay": 0.65,
+        "drive_level": 0.85,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.0,
+        "sub_weight": 0.7,
+        "pitch_env_depth": 0.6,
+        "glide_amount": 0.15,
+        "metallic_inharmonicity": 0.45,
+        "noise_mix": 0.3,
+        "stereo_spread": 0.85,
+        "motion_rate": 0.9
+      },
+      "dsp_profile": {
+        "filter_model": "scream",
+        "drive_model": "fold",
+        "reverb_type": "hall",
+        "modulation": {
+          "trance_gate": 0.7
+        },
+        "character": "High-octane, screaming resonance, rigid 16th rolling drives, euphoric Euro-leads"
+      },
+      "groove": {
+        "swing_percent": 50.0,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "four_on_floor"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Trance Punch Hard",
+          "dna": {
+            "stereo_spread": 0.0
+          },
+          "params": {
+            "pitch_drop_st": 36,
+            "pitch_decay_ms": 22,
+            "drive": 0.75
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Bright 909 Crack",
+          "params": {
+            "tone_hz": 240,
+            "noise_color": "white",
+            "decay_ms": 160,
+            "drive": 0.65
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.57,
+            "hp_hz": 9000,
+            "decay_ms": 45
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Crash Reverse Riser",
+          "params": {
+            "decay_ms": 1800,
+            "cymbal_type": "crash"
+          },
+          "unsupported": [
+            "gated tail (use a short decay until the cymbal voice exists)"
+          ]
+        },
+        "bass": {
+          "archetype": "basses.pluck_bass",
+          "label": "Rolling Offbeat Saw Bass",
+          "params": {
+            "cutoff_hz": 850,
+            "drive": 0.8,
+            "trance_gate": 0.5
+          }
+        },
+        "pad": {
+          "archetype": "pads.supersaw_pad",
+          "label": "Supersaw Trance Gate",
+          "params": {
+            "unison": 7,
+            "detune": 0.7,
+            "trance_gate": 0.6
+          }
+        },
+        "synth": {
+          "archetype": "synths.supersaw_lead",
+          "label": "Hypersaw Lead Scream",
+          "params": {
+            "resonance": 0.8,
+            "drive": 0.85
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.saw_pluck",
+          "label": "Eurodance Trance Pluck",
+          "params": {
+            "decay_ms": 130,
+            "resonance": 0.65,
+            "delay_send": 0.5,
+            "delay_sync": "1/8d"
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Bright FM 90s Bell",
+          "params": {
+            "fm_ratio": 3.5,
+            "cutoff_hz": 8000,
+            "reverb_send": 0.6
+          }
+        }
+      }
+    },
+    "dark_cinematic_trap": {
+      "display_name": "Dark Cinematic Trap",
+      "legacy_id": "metro_boomin",
+      "inspired_by": "Metro Boomin",
+      "prompt_aliases": [
+        "metro boomin",
+        "metro"
+      ],
+      "genre_category": "Trap",
+      "genre_text": "Dark Trap / Cinematic Hip Hop",
+      "tempo_range_bpm": [
+        130,
+        148
+      ],
+      "dna": {
+        "brightness": 0.52,
+        "warmth": 0.78,
+        "transient_snap": 0.95,
+        "space_decay": 0.5,
+        "drive_level": 0.8,
+        "rhythm_subdiv": 0.75,
+        "swing_bias": 0.05,
+        "sub_weight": 0.98,
+        "pitch_env_depth": 0.7,
+        "glide_amount": 0.65,
+        "metallic_inharmonicity": 0.35,
+        "noise_mix": 0.4,
+        "stereo_spread": 0.5,
+        "motion_rate": 0.35
+      },
+      "dsp_profile": {
+        "filter_model": "ladder",
+        "drive_model": "hard",
+        "reverb_type": "room",
+        "modulation": {
+          "sidechain_pump": 0.1
+        },
+        "character": "Ominous, heavy hitting 808s, haunting minor-key bells, crisp dry claps"
+      },
+      "groove": {
+        "swing_percent": 51.2,
+        "timing_offset_ms": 0,
+        "hat_rolls": "triplet",
+        "pattern_hint": "trap_halftime"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Sub Punch Short",
+          "dna": {
+            "sub_weight": 0.95
+          },
+          "params": {
+            "pitch_drop_st": 48,
+            "pitch_decay_ms": 18,
+            "click": 0.7
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Trap Clap Snare Stack",
+          "dna": {
+            "transient_snap": 0.95
+          },
+          "params": {
+            "tone_hz": 190,
+            "noise_color": "white",
+            "decay_ms": 150
+          },
+          "unsupported": [
+            "snare+clap layer: use snare mode, add clap on the perc lane"
+          ]
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.05,
+            "hp_hz": 8000,
+            "decay_ms": 30
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Splash Choked",
+          "dna": {
+            "space_decay": 0.2
+          },
+          "params": {
+            "decay_ms": 400,
+            "cymbal_type": "splash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.bass_808",
+          "label": "Saturated Metro 808",
+          "dna": {
+            "sub_weight": 1.0,
+            "glide_amount": 0.65
+          },
+          "params": {
+            "drive": 0.82,
+            "glide_ms": 85
+          }
+        },
+        "pad": {
+          "archetype": "pads.string_pad",
+          "label": "Dark Minor String Pad",
+          "dna": {
+            "warmth": 0.85,
+            "space_decay": 0.65
+          },
+          "params": {
+            "cutoff_hz": 1400
+          }
+        },
+        "synth": {
+          "archetype": "synths.saw_lead",
+          "label": "Distorted Saw Lead",
+          "params": {
+            "drive": 0.75,
+            "osc_b_octave": 1
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.string_pluck",
+          "label": "Cinematic Pizzicato Pluck",
+          "params": {
+            "decay_ms": 160,
+            "reverb_send": 0.4
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Ominous Minor Chime",
+          "params": {
+            "fm_ratio": 2.414,
+            "decay_ms": 1200,
+            "cutoff_hz": 4200
+          }
+        }
+      }
+    },
+    "epic_analog_hiphop": {
+      "display_name": "Epic Analog Hip-Hop",
+      "legacy_id": "mike_dean",
+      "inspired_by": "Mike Dean",
+      "prompt_aliases": [
+        "mike dean"
+      ],
+      "genre_category": "HipHop",
+      "genre_text": "Epic Hip Hop / Progressive Analog Synth",
+      "tempo_range_bpm": [
+        115,
+        145
+      ],
+      "dna": {
+        "brightness": 0.75,
+        "warmth": 0.95,
+        "transient_snap": 0.7,
+        "space_decay": 0.8,
+        "drive_level": 0.92,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.1,
+        "sub_weight": 0.9,
+        "pitch_env_depth": 0.4,
+        "glide_amount": 0.8,
+        "metallic_inharmonicity": 0.25,
+        "noise_mix": 0.35,
+        "stereo_spread": 0.9,
+        "motion_rate": 0.7
+      },
+      "dsp_profile": {
+        "filter_model": "ladder",
+        "drive_model": "tube",
+        "reverb_type": "hall",
+        "modulation": {
+          "analog_drift": 0.3
+        },
+        "character": "Massive analog synthesizer solos, screaming fuzz leads, cinematic brass swarms"
+      },
+      "groove": {
+        "swing_percent": 52.5,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "hiphop"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Heavy Distorted Acoustic Hybrid",
+          "params": {
+            "pitch_drop_st": 28,
+            "pitch_decay_ms": 35,
+            "drive": 0.65
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Vintage Snare Overdrive",
+          "params": {
+            "tone_hz": 175,
+            "noise_color": "white",
+            "decay_ms": 280,
+            "drive": 0.7
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 0.809,
+            "hp_hz": 6500,
+            "decay_ms": 50,
+            "drive": 0.5
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Heavy Ride Wash",
+          "params": {
+            "decay_ms": 3200,
+            "drive": 0.4,
+            "cymbal_type": "ride"
+          }
+        },
+        "bass": {
+          "archetype": "basses.sub_bass",
+          "label": "Taurus Sub Bass",
+          "dna": {
+            "sub_weight": 0.95,
+            "warmth": 0.98
+          },
+          "params": {
+            "cutoff_hz": 350
+          }
+        },
+        "pad": {
+          "archetype": "pads.brass_pad",
+          "label": "CS80 Cinematic Brass Pad",
+          "dna": {
+            "space_decay": 0.85
+          },
+          "params": {
+            "unison": 7,
+            "detune": 0.55,
+            "cutoff_hz": 2800
+          }
+        },
+        "synth": {
+          "archetype": "synths.mono_lead",
+          "label": "Moog Screaming Solo Lead",
+          "dna": {
+            "glide_amount": 0.85
+          },
+          "params": {
+            "drive": 0.95,
+            "glide_ms": 120,
+            "delay_send": 0.6
+          }
+        },
+        "pluck": {
+          "archetype": "synths.poly_stab",
+          "label": "Overdriven Poly Stab",
+          "params": {
+            "decay_ms": 220,
+            "drive": 0.75
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Analog Sync Bell",
+          "params": {
+            "osc_sync": true,
+            "cutoff_hz": 5000,
+            "reverb_send": 0.75
+          }
+        }
+      }
+    },
+    "dusty_boombap": {
+      "display_name": "Dusty Boom Bap",
+      "legacy_id": "alchemist",
+      "inspired_by": "The Alchemist",
+      "prompt_aliases": [
+        "alchemist",
+        "the alchemist"
+      ],
+      "genre_category": "HipHop",
+      "genre_text": "Boom Bap / Vintage Lo-Fi Hip Hop",
+      "tempo_range_bpm": [
+        82,
+        94
+      ],
+      "dna": {
+        "brightness": 0.35,
+        "warmth": 0.92,
+        "transient_snap": 0.85,
+        "space_decay": 0.35,
+        "drive_level": 0.6,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.7,
+        "sub_weight": 0.8,
+        "pitch_env_depth": 0.45,
+        "glide_amount": 0.1,
+        "metallic_inharmonicity": 0.05,
+        "noise_mix": 0.6,
+        "stereo_spread": 0.4,
+        "motion_rate": 0.3
+      },
+      "dsp_profile": {
+        "filter_model": "lp12",
+        "drive_model": "crush",
+        "reverb_type": "room",
+        "modulation": {
+          "tape_wobble": 0.4
+        },
+        "character": "Gritty vinyl crackle, 12-bit crunch, acoustic thud punch, soulful Rhodes plucks"
+      },
+      "groove": {
+        "swing_percent": 67.5,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "boombap"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Acoustic Vinyl Thud",
+          "dna": {
+            "stereo_spread": 0.0
+          },
+          "params": {
+            "pitch_drop_st": 20,
+            "pitch_decay_ms": 45,
+            "bit_depth": 12
+          }
+        },
+        "snare": {
+          "archetype": "drums.snare",
+          "label": "Vinyl Chop Crack",
+          "params": {
+            "tone_hz": 160,
+            "noise_color": "white",
+            "decay_ms": 180,
+            "noise_mix": 0.7
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 0.6,
+            "hp_hz": 5500,
+            "decay_ms": 70
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Vintage Dark Crash",
+          "dna": {
+            "brightness": 0.11
+          },
+          "params": {
+            "decay_ms": 1400,
+            "cymbal_type": "crash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.pluck_bass",
+          "label": "Upright Muted Bass",
+          "dna": {
+            "warmth": 0.95
+          },
+          "params": {
+            "cutoff_hz": 280,
+            "decay_ms": 450
+          }
+        },
+        "pad": {
+          "archetype": "pads.string_pad",
+          "label": "Muted Dusty Mellotron",
+          "dna": {
+            "space_decay": 0.35
+          },
+          "params": {
+            "cutoff_hz": 950,
+            "wow_flutter": 0.4
+          }
+        },
+        "synth": {
+          "archetype": "keys.rhodes",
+          "label": "Vintage Rhodes Tine",
+          "params": {
+            "tremolo_rate_hz": 4.5,
+            "drive": 0.4
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.string_pluck",
+          "label": "Muted Vinyl Guitar Pluck",
+          "params": {
+            "decay_ms": 250,
+            "wow_flutter": 0.65
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Music Box LoFi Bell",
+          "params": {
+            "fm_ratio": 1.5,
+            "cutoff_hz": 2600,
+            "wow_flutter": 0.3
+          }
+        }
+      }
+    },
+    "neon_reggaeton": {
+      "display_name": "Neon Reggaeton",
+      "legacy_id": "tainy",
+      "inspired_by": "Tainy",
+      "prompt_aliases": [
+        "tainy"
+      ],
+      "genre_category": "LatinUrban",
+      "genre_text": "Futuristic Reggaeton / Latin Urban",
+      "tempo_range_bpm": [
+        88,
+        102
+      ],
+      "dna": {
+        "brightness": 0.72,
+        "warmth": 0.75,
+        "transient_snap": 0.94,
+        "space_decay": 0.7,
+        "drive_level": 0.55,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.12,
+        "sub_weight": 0.95,
+        "pitch_env_depth": 0.55,
+        "glide_amount": 0.45,
+        "metallic_inharmonicity": 0.3,
+        "noise_mix": 0.35,
+        "stereo_spread": 0.8,
+        "motion_rate": 0.65
+      },
+      "dsp_profile": {
+        "filter_model": "formant",
+        "drive_model": "tube",
+        "reverb_type": "hall",
+        "modulation": {
+          "sidechain_pump": 0.3,
+          "trance_gate": 0.2
+        },
+        "character": "Polished, futuristic dembow groove, neon glowing plucks, warm sub-weight"
+      },
+      "groove": {
+        "swing_percent": 53.0,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "dembow"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Dembow Punch Sub",
+          "dna": {
+            "sub_weight": 0.95,
+            "transient_snap": 0.95
+          },
+          "params": {
+            "pitch_drop_st": 38,
+            "pitch_decay_ms": 24
+          }
+        },
+        "snare": {
+          "archetype": "drums.rim",
+          "label": "Dembow Rim Wood Crack",
+          "dna": {
+            "brightness": 0.88
+          },
+          "params": {
+            "tone_hz": 260,
+            "noise_color": "white",
+            "decay_ms": 110
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.2,
+            "hp_hz": 8500,
+            "decay_ms": 35
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Neon Crash Delay",
+          "params": {
+            "decay_ms": 2200,
+            "stereo_width": 0.9,
+            "cymbal_type": "crash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.sub_bass",
+          "label": "Deep Dembow Round Sub",
+          "dna": {
+            "sub_weight": 0.98
+          },
+          "params": {
+            "cutoff_hz": 380,
+            "drive": 0.45
+          }
+        },
+        "pad": {
+          "archetype": "pads.ambient_pad",
+          "label": "Futuristic Cyber Pad",
+          "dna": {
+            "space_decay": 0.75
+          },
+          "params": {
+            "unison": 5,
+            "detune": 0.4,
+            "cutoff_hz": 2600
+          }
+        },
+        "synth": {
+          "archetype": "synths.saw_lead",
+          "label": "Latin Urban Lead",
+          "params": {
+            "glide_ms": 40,
+            "chorus": 0.5
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.saw_pluck",
+          "label": "Neon Dembow Pluck",
+          "params": {
+            "decay_ms": 150,
+            "delay_send": 0.45,
+            "delay_pingpong": true,
+            "cutoff_hz": 4800
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Crystalline Latin Chime",
+          "dna": {
+            "space_decay": 0.7
+          },
+          "params": {
+            "fm_ratio": 2.75,
+            "cutoff_hz": 7000
+          }
+        }
+      }
+    },
+    "electro_dembow_session": {
+      "display_name": "Electro Dembow Session",
+      "legacy_id": "bizarrap",
+      "inspired_by": "Bizarrap",
+      "prompt_aliases": [
+        "bizarrap",
+        "biza"
+      ],
+      "genre_category": "LatinUrban",
+      "genre_text": "Electro-Dembow / Urban Trap Sessions",
+      "tempo_range_bpm": [
+        118,
+        132
+      ],
+      "dna": {
+        "brightness": 0.88,
+        "warmth": 0.5,
+        "transient_snap": 0.96,
+        "space_decay": 0.45,
+        "drive_level": 0.88,
+        "rhythm_subdiv": 0.5,
+        "swing_bias": 0.05,
+        "sub_weight": 0.9,
+        "pitch_env_depth": 0.65,
+        "glide_amount": 0.75,
+        "metallic_inharmonicity": 0.38,
+        "noise_mix": 0.3,
+        "stereo_spread": 0.75,
+        "motion_rate": 0.8
+      },
+      "dsp_profile": {
+        "filter_model": "ladder",
+        "drive_model": "fold",
+        "reverb_type": "plate",
+        "modulation": {
+          "sidechain_pump": 0.6
+        },
+        "character": "High impact, hard compressed transient punch, aggressive electro synth stabs, sliding bass"
+      },
+      "groove": {
+        "swing_percent": 51.2,
+        "timing_offset_ms": 0,
+        "hat_rolls": "none",
+        "pattern_hint": "dembow"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Electro Club Punch",
+          "params": {
+            "pitch_drop_st": 42,
+            "pitch_decay_ms": 20,
+            "drive": 0.8,
+            "click": 0.85
+          }
+        },
+        "snare": {
+          "archetype": "drums.clap",
+          "label": "Aggressive Layered Clap",
+          "params": {
+            "tone_hz": 230,
+            "noise_color": "white",
+            "decay_ms": 130,
+            "drive": 0.75
+          },
+          "unsupported": [
+            "snare+clap layer: use snare mode, add clap on the perc lane"
+          ]
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.45,
+            "hp_hz": 9200,
+            "decay_ms": 32
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "White Noise Sweep Crash",
+          "params": {
+            "decay_ms": 1600,
+            "drive": 0.5,
+            "cymbal_type": "crash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.bass_808",
+          "label": "Aggressive Gliding 808 Reese",
+          "dna": {
+            "sub_weight": 0.92,
+            "glide_amount": 0.75
+          },
+          "params": {
+            "drive": 0.88,
+            "glide_ms": 70
+          }
+        },
+        "pad": {
+          "archetype": "pads.supersaw_pad",
+          "label": "Saw Swell Pump",
+          "params": {
+            "unison": 7,
+            "sidechain_duck": 0.9,
+            "cutoff_hz": 3500
+          }
+        },
+        "synth": {
+          "archetype": "synths.saw_lead",
+          "label": "Screaming Session Saw Lead",
+          "params": {
+            "drive": 0.9,
+            "resonance": 0.75
+          }
+        },
+        "pluck": {
+          "archetype": "synths.poly_stab",
+          "label": "Punchy Short Stab",
+          "params": {
+            "decay_ms": 95,
+            "drive": 0.65
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Metallic Hard Bell",
+          "dna": {
+            "transient_snap": 0.9
+          },
+          "params": {
+            "fm_ratio": 3.14,
+            "cutoff_hz": 8500
+          }
+        }
+      }
+    },
+    "sliding_drill": {
+      "display_name": "Sliding Drill",
+      "legacy_id": "808_melo",
+      "inspired_by": "808Melo",
+      "prompt_aliases": [
+        "808melo",
+        "808 melo"
+      ],
+      "genre_category": "Drill",
+      "genre_text": "UK / NY Drill",
+      "tempo_range_bpm": [
+        140,
+        145
+      ],
+      "dna": {
+        "brightness": 0.65,
+        "warmth": 0.6,
+        "transient_snap": 0.98,
+        "space_decay": 0.4,
+        "drive_level": 0.95,
+        "rhythm_subdiv": 0.9,
+        "swing_bias": 0.2,
+        "sub_weight": 1.0,
+        "pitch_env_depth": 0.85,
+        "glide_amount": 0.95,
+        "metallic_inharmonicity": 0.4,
+        "noise_mix": 0.45,
+        "stereo_spread": 0.45,
+        "motion_rate": 0.5
+      },
+      "dsp_profile": {
+        "filter_model": "lp12",
+        "drive_model": "hard",
+        "reverb_type": "plate",
+        "modulation": {},
+        "character": "Wild sliding 808s across 2 octaves, rapid 32nd/triplet hat rolls, crisp snare on the 3/8, cold bells"
+      },
+      "groove": {
+        "swing_percent": 55.0,
+        "timing_offset_ms": 0,
+        "hat_rolls": "32nd_triplet",
+        "pattern_hint": "drill"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Hard Clipped Thump",
+          "dna": {
+            "sub_weight": 0.88
+          },
+          "params": {
+            "pitch_drop_st": 52,
+            "pitch_decay_ms": 16,
+            "click": 0.9
+          }
+        },
+        "snare": {
+          "archetype": "drums.rim",
+          "label": "Drill Rimshot Crack",
+          "dna": {
+            "transient_snap": 0.98
+          },
+          "params": {
+            "tone_hz": 280,
+            "noise_color": "white",
+            "decay_ms": 90
+          }
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.5,
+            "hp_hz": 9500,
+            "decay_ms": 25
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Drill Crash Short",
+          "params": {
+            "decay_ms": 800,
+            "choke": true,
+            "cymbal_type": "crash"
+          }
+        },
+        "bass": {
+          "archetype": "basses.bass_808",
+          "label": "Drill Sliding 808",
+          "dna": {
+            "sub_weight": 1.0,
+            "glide_amount": 0.95
+          },
+          "params": {
+            "drive": 0.95,
+            "glide_ms": 140,
+            "pitch_bend_range_st": 24
+          }
+        },
+        "pad": {
+          "archetype": "pads.ambient_pad",
+          "label": "Cold Minor Drone Pad",
+          "dna": {
+            "warmth": 0.5,
+            "space_decay": 0.6
+          },
+          "params": {
+            "cutoff_hz": 1100
+          }
+        },
+        "synth": {
+          "archetype": "keys.piano_chop",
+          "label": "Detuned Piano Chop Synth",
+          "params": {
+            "decay_ms": 400,
+            "wow_flutter": 0.2
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.string_pluck",
+          "label": "Cold Nylon Drill Pluck",
+          "params": {
+            "decay_ms": 140,
+            "reverb_send": 0.35
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Haunting Cemetery Bell",
+          "params": {
+            "fm_ratio": 3.414,
+            "decay_ms": 1800,
+            "cutoff_hz": 4000,
+            "reverb_send": 0.5
+          }
+        }
+      }
+    },
+    "brooklyn_drill": {
+      "display_name": "Brooklyn Drill",
+      "legacy_id": "axl_beats",
+      "inspired_by": "AXL Beats",
+      "prompt_aliases": [
+        "axl beats",
+        "axl"
+      ],
+      "genre_category": "Drill",
+      "genre_text": "Brooklyn Drill / UK Grime Fusion",
+      "tempo_range_bpm": [
+        140,
+        144
+      ],
+      "dna": {
+        "brightness": 0.7,
+        "warmth": 0.55,
+        "transient_snap": 0.97,
+        "space_decay": 0.35,
+        "drive_level": 0.92,
+        "rhythm_subdiv": 0.85,
+        "swing_bias": 0.15,
+        "sub_weight": 0.98,
+        "pitch_env_depth": 0.8,
+        "glide_amount": 0.9,
+        "metallic_inharmonicity": 0.35,
+        "noise_mix": 0.5,
+        "stereo_spread": 0.5,
+        "motion_rate": 0.45
+      },
+      "dsp_profile": {
+        "filter_model": "ladder",
+        "drive_model": "hard",
+        "reverb_type": "room",
+        "modulation": {},
+        "character": "Gritty, aggressive sliding 808s, haunting minor keys, sparse spatial environment"
+      },
+      "groove": {
+        "swing_percent": 53.8,
+        "timing_offset_ms": 0,
+        "hat_rolls": "32nd_ramp",
+        "pattern_hint": "drill"
+      },
+      "anchors": {
+        "kick": {
+          "archetype": "drums.kick",
+          "label": "Click Punch Kick",
+          "dna": {
+            "sub_weight": 0.9
+          },
+          "params": {
+            "pitch_drop_st": 46,
+            "pitch_decay_ms": 18
+          }
+        },
+        "snare": {
+          "archetype": "drums.clap",
+          "label": "Metallic Rim Clap",
+          "dna": {
+            "transient_snap": 0.97
+          },
+          "params": {
+            "tone_hz": 270,
+            "noise_color": "white",
+            "decay_ms": 100
+          },
+          "unsupported": [
+            "snare+clap layer: use snare mode, add clap on the perc lane"
+          ]
+        },
+        "hat": {
+          "archetype": "drums.hat_closed",
+          "label": "",
+          "params": {
+            "metal_tune": 1.425,
+            "hp_hz": 9000,
+            "decay_ms": 28
+          }
+        },
+        "cymbal": {
+          "archetype": "drums.cymbal",
+          "label": "Choked Ride Bell",
+          "params": {
+            "decay_ms": 600,
+            "choke": true,
+            "cymbal_type": "ride"
+          }
+        },
+        "bass": {
+          "archetype": "basses.bass_808",
+          "label": "AXL Gliding Distorted 808",
+          "dna": {
+            "sub_weight": 0.98,
+            "glide_amount": 0.9
+          },
+          "params": {
+            "drive": 0.92,
+            "glide_ms": 125
+          }
+        },
+        "pad": {
+          "archetype": "pads.vocal_pad",
+          "label": "Vocal Chant Dark Pad",
+          "dna": {
+            "space_decay": 0.5
+          },
+          "params": {
+            "cutoff_hz": 1300
+          }
+        },
+        "synth": {
+          "archetype": "synths.poly_stab",
+          "label": "Minor Stab Lead",
+          "params": {
+            "decay_ms": 220,
+            "drive": 0.7
+          }
+        },
+        "pluck": {
+          "archetype": "plucks.string_pluck",
+          "label": "Dark Koto Pluck",
+          "params": {
+            "decay_ms": 160,
+            "stereo_width": 0.4
+          }
+        },
+        "bell": {
+          "archetype": "bells.fm_bell",
+          "label": "Cold Music Box Bell",
+          "params": {
+            "fm_ratio": 2.6,
+            "cutoff_hz": 4800,
+            "decay_ms": 1400
+          }
+        }
+      }
+    }
+  }
+}

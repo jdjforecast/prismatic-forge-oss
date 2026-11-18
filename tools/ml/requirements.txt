@@ -1,0 +1,5 @@
+# Dev only (D17): training and Core ML export. Never shipped. Python 3.11. Pinned 2026-10-14 (F-03); installed in C1
+# (torch 2.4.0: the newest coremltools 8.1 is tested with; 2.5.1 warned).
+torch==2.4.0
+coremltools==8.1
+numpy==1.26.4

@@ -1,0 +1,762 @@
+{
+  "schema_version": "3.0.0",
+  "$comment": "How a 0..1 DNA value moves canonical params inside the archetype range. curve: lin | log (geometric between min and max) | inv (1-x, linear) | inv_log (1-x, geometric) | step. 'within_archetype' means the target range is the archetype's min/max for that param. Mappings run after archetype defaults and before anchor params (anchor params win).",
+  "canonical_params": {
+    "osc_wave": {
+      "unit": "enum",
+      "values": [
+        "sine",
+        "triangle",
+        "saw",
+        "square",
+        "pulse",
+        "wavetable"
+      ],
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "osc_b_octave": {
+      "unit": "oct",
+      "min": -3,
+      "max": 3,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": "OSC B octave offset (used for octave doubling)"
+    },
+    "osc_sync": {
+      "unit": "bool",
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": []
+    },
+    "unison": {
+      "unit": "voices",
+      "min": 1,
+      "max": 7,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "detune": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "voice_mode": {
+      "unit": "enum",
+      "values": [
+        "poly",
+        "mono",
+        "legato"
+      ],
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "filter_model": {
+      "unit": "enum",
+      "values": [
+        "lp12",
+        "lp24",
+        "bp",
+        "hp",
+        "notch",
+        "ladder",
+        "formant",
+        "comb",
+        "diode",
+        "scream"
+      ],
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": "same names as filterTypes() in code"
+    },
+    "cutoff_hz": {
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "resonance": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "vowel": {
+      "unit": "enum",
+      "values": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": "formant filter only"
+    },
+    "filter_env_amount": {
+      "unit": "norm",
+      "min": -1,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "filter_env_decay_ms": {
+      "unit": "ms",
+      "min": 1,
+      "max": 5000,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "drive_model": {
+      "unit": "enum",
+      "values": [
+        "tube",
+        "fold",
+        "crush",
+        "hard",
+        "tape",
+        "transformer"
+      ],
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": "same names as the Drive types in code"
+    },
+    "drive": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "bit_depth": {
+      "unit": "bits",
+      "min": 4,
+      "max": 24,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": "realised with the Crush drive type"
+    },
+    "attack_ms": {
+      "unit": "ms",
+      "min": 0,
+      "max": 10000,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "decay_ms": {
+      "unit": "ms",
+      "min": 1,
+      "max": 20000,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "sustain": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "release_ms": {
+      "unit": "ms",
+      "min": 1,
+      "max": 20000,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "glide_ms": {
+      "unit": "ms",
+      "min": 0,
+      "max": 1000,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "pitch_bend_range_st": {
+      "unit": "st",
+      "min": 0,
+      "max": 48,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "pitch_drop_st": {
+      "unit": "st",
+      "min": 0,
+      "max": 60,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": "pitch envelope depth"
+    },
+    "pitch_decay_ms": {
+      "unit": "ms",
+      "min": 1,
+      "max": 500,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "sub_level": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "noise_level": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "fm_amount": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "fm_ratio": {
+      "unit": "ratio",
+      "min": 0.25,
+      "max": 16,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "stereo_width": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "reverb_send": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "delay_send": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "delay_sync": {
+      "unit": "enum",
+      "values": [
+        "1/4",
+        "1/8",
+        "1/8d",
+        "1/16",
+        "1/8t"
+      ],
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "delay_pingpong": {
+      "unit": "bool",
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": []
+    },
+    "chorus": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "sidechain_duck": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "reverb_duck": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice",
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": "reverb/delay tail ducked by the dry signal"
+    },
+    "trance_gate": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "tremolo_rate_hz": {
+      "unit": "Hz",
+      "min": 0,
+      "max": 20,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "wow_flutter": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "analog_drift": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "mono": {
+      "unit": "bool",
+      "engines": [
+        "synth_voice"
+      ],
+      "param_ids": []
+    },
+    "drum_mode": {
+      "unit": "enum",
+      "values": [
+        "kick",
+        "snare",
+        "clap",
+        "rim",
+        "hat_closed",
+        "hat_open",
+        "tom",
+        "shaker",
+        "bell",
+        "cymbal"
+      ],
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "click": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "tone_hz": {
+      "unit": "Hz",
+      "min": 40,
+      "max": 4000,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "end_hz": {
+      "unit": "Hz",
+      "min": 25,
+      "max": 120,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "noise_color": {
+      "unit": "enum",
+      "values": [
+        "white",
+        "pink"
+      ],
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "noise_mix": {
+      "unit": "norm",
+      "min": 0,
+      "max": 1,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "hp_hz": {
+      "unit": "Hz",
+      "min": 500,
+      "max": 16000,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    },
+    "metal_tune": {
+      "unit": "x",
+      "min": 0.5,
+      "max": 2.0,
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": "multiplier on the 6-oscillator set"
+    },
+    "choke": {
+      "unit": "bool",
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": []
+    },
+    "cymbal_type": {
+      "unit": "enum",
+      "values": [
+        "crash",
+        "ride",
+        "splash"
+      ],
+      "engines": [
+        "drum_voice"
+      ],
+      "param_ids": [],
+      "description": ""
+    }
+  },
+  "dimension_map": {
+    "brightness": [
+      {
+        "param": "cutoff_hz",
+        "curve": "log",
+        "range": "within_archetype"
+      },
+      {
+        "param": "hp_hz",
+        "curve": "log",
+        "range": "within_archetype",
+        "engine": "drum_voice"
+      }
+    ],
+    "warmth": [
+      {
+        "param": "drive",
+        "curve": "lin",
+        "scale": 0.25,
+        "mode": "add",
+        "only_if_drive_model": [
+          "tube",
+          "tape"
+        ]
+      }
+    ],
+    "transient_snap": [
+      {
+        "param": "attack_ms",
+        "curve": "inv_log",
+        "range": "within_archetype"
+      },
+      {
+        "param": "click",
+        "curve": "lin",
+        "range": "within_archetype"
+      },
+      {
+        "param": "filter_env_decay_ms",
+        "curve": "inv_log",
+        "range": "within_archetype"
+      }
+    ],
+    "space_decay": [
+      {
+        "param": "reverb_send",
+        "curve": "lin",
+        "range": [
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "param": "delay_send",
+        "curve": "lin",
+        "range": [
+          0.0,
+          0.35
+        ]
+      }
+    ],
+    "drive_level": [
+      {
+        "param": "drive",
+        "curve": "lin",
+        "range": "within_archetype"
+      }
+    ],
+    "rhythm_subdiv": [
+      {
+        "target": "sequencer.rate",
+        "curve": "step",
+        "steps": [
+          [
+            0.2,
+            "1/4"
+          ],
+          [
+            0.4,
+            "1/8"
+          ],
+          [
+            0.7,
+            "1/16"
+          ],
+          [
+            0.85,
+            "1/16T"
+          ],
+          [
+            1.01,
+            "1/32"
+          ]
+        ]
+      }
+    ],
+    "swing_bias": [
+      {
+        "target": "sequencer.swing_percent",
+        "formula": "50 + 25*x"
+      }
+    ],
+    "sub_weight": [
+      {
+        "param": "sub_level",
+        "curve": "lin",
+        "range": "within_archetype"
+      },
+      {
+        "param": "end_hz",
+        "curve": "inv",
+        "range": "within_archetype",
+        "engine": "drum_voice"
+      }
+    ],
+    "pitch_env_depth": [
+      {
+        "param": "pitch_drop_st",
+        "curve": "lin",
+        "range": "within_archetype"
+      }
+    ],
+    "glide_amount": [
+      {
+        "param": "glide_ms",
+        "curve": "lin",
+        "range": "within_archetype",
+        "only_if_voice_mode": [
+          "mono",
+          "legato"
+        ]
+      }
+    ],
+    "metallic_inharmonicity": [
+      {
+        "param": "fm_amount",
+        "curve": "lin",
+        "range": "within_archetype"
+      },
+      {
+        "param": "metal_tune",
+        "curve": "lin",
+        "range": "within_archetype",
+        "engine": "drum_voice"
+      }
+    ],
+    "noise_mix": [
+      {
+        "param": "noise_level",
+        "curve": "lin",
+        "range": [
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "param": "noise_mix",
+        "curve": "lin",
+        "range": "within_archetype",
+        "engine": "drum_voice"
+      }
+    ],
+    "stereo_spread": [
+      {
+        "param": "detune",
+        "curve": "lin",
+        "range": "within_archetype"
+      },
+      {
+        "param": "stereo_width",
+        "curve": "lin",
+        "range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "motion_rate": [
+      {
+        "param": "trance_gate",
+        "curve": "lin",
+        "range": "within_archetype"
+      },
+      {
+        "target": "lfo1.depth_to_cutoff",
+        "curve": "lin",
+        "range": [
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "param": "sidechain_duck",
+        "curve": "lin",
+        "range": [
+          0.0,
+          0.8
+        ],
+        "only_if_style_modulation": "sidechain_pump"
+      }
+    ]
+  },
+  "macros": {
+    "$comment": "Generated patches always leave the 8 macros at 0.5 (neutral). The generator writes base parameters only."
+  }
+}
