@@ -20,7 +20,7 @@ has been checked for this use; code under a non-commercial, GPL / AGPL or unknow
 | Inter, JetBrains Mono, Space Grotesk | `Resources/fonts/` | SIL Open Font License 1.1 | licence texts beside the fonts (`OFL-*.txt`) |
 | Basic Pitch model (Spotify) | `Tests/fixtures/ml/basic_pitch*` | Apache-2.0, © 2022 Spotify AB | `basic_pitch-LICENSE.txt`, `basic_pitch-NOTICE.txt`; test fixture, also in the optional AI pack |
 | LAION-CLAP tokenizer files (`laion/clap-htsat-unfused`) | `Tests/fixtures/ml/clap/` | Apache-2.0 (LAION) | test fixture; `tools/ml/licences/Apache-2.0.txt` |
-| sound_to_patch, toy_cutoff, tiny_dense models | `Tests/fixtures/ml/` | ours (MIT) | trained only on this synth's own renders of its factory sounds (`tools/ml/cards/`) |
+| sound_to_patch, toy_cutoff, tiny_dense models | `Tests/fixtures/ml/` | ours (MIT) | trained only on this synth's own renders of its factory sounds (training is not part of the public repository) |
 
 ## Optional packs (separate downloads, never in the repository)
 
@@ -29,13 +29,11 @@ has been checked for this use; code under a non-commercial, GPL / AGPL or unknow
 | AI pack | Basic Pitch (Apache-2.0), LAION-CLAP HTSAT unfused (Apache-2.0), our own models | as listed |
 | Vocals pack | built by `tools/vocals/build_vocals_pack.py` from ACE Studio's "License Free" premade singers | ACE Studio Terms of Use §2.2 (the builder states the rules it follows) |
 
-## Dev tools only (never shipped in the plug-in)
+## Development tools outside the public repository
 
-| Name | Licence | Use |
-|---|---|---|
-| PyTorch, coremltools, NumPy | BSD-3-Clause | `tools/ml` training and Core ML export |
-| Hugging Face transformers, tokenizers, huggingface_hub | Apache-2.0 | `tools/ml/convert_clap.py` |
-| A local Qwen 3.5 9B model or a fine-tune of it (GGUF, run in LM Studio on the developer's Mac), pinned by its SHA-256 | Apache-2.0 (base and fine-tune model cards) | text data for tests and the artist-name blocklist stress test; never called by the plug-in, never a cloud API |
+Model training, dataset generation and the local language-model tools are kept outside the public repository. They use
+PyTorch, coremltools and NumPy (BSD-3-Clause), Hugging Face transformers / tokenizers / huggingface_hub (Apache-2.0) and
+a local Apache-2.0 Qwen 3.5 9B model; the plug-in never calls any of them.
 
 ## Papers (methods implemented from the paper, no code copied)
 

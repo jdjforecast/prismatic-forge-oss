@@ -175,13 +175,16 @@ target_link_libraries(VibeForgeImporter
 # Data engine for our own models (C1): streams labelled renders to tools/ml; also compiles and checks Core ML models
 # Usage: VibeForgeDataset --recipe cutoff --seed S --count N | --compile src dir | --check model.mlmodelc
 # ---------------------------------------------------------------------------
-juce_add_console_app(VibeForgeDataset PRODUCT_NAME "VibeForgeDataset")
-target_sources(VibeForgeDataset PRIVATE tools/Dataset.cpp)
-target_link_libraries(VibeForgeDataset
-    PRIVATE
-        VibeForgeShared
-    PUBLIC
-        juce::juce_recommended_config_flags)
+# Not in the public repository (tools/export_public.sh drops it with tools/ml).
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/Dataset.cpp")
+    juce_add_console_app(VibeForgeDataset PRODUCT_NAME "VibeForgeDataset")
+    target_sources(VibeForgeDataset PRIVATE tools/Dataset.cpp)
+    target_link_libraries(VibeForgeDataset
+        PRIVATE
+            VibeForgeShared
+        PUBLIC
+            juce::juce_recommended_config_flags)
+endif()
 
 # ---------------------------------------------------------------------------
 # Sound-quality harness: renders the engine offline and measures it against SOUND_ENGINE_V2 §1 (SQ-01)

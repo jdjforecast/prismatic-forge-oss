@@ -33,8 +33,8 @@ Read `ARCHITECTURE.md` first (layout and the rules below, explained). Third-part
 
 ## Never
 - Run Core ML or any model on the audio thread. Models load only through `Source/ml/ModelHost`, on worker threads,
-  from a pack; training code lives only in `tools/ml/` and never ships.
-- Call a language model from `Source/`; local LLMs are dev tools in `tools/ml/` only.
+  from a pack. Model training and dataset generation are not part of this repository.
+- Call a language model from `Source/`.
 - Use a model, dataset or sample source whose licence doesn't allow this use (list it in `docs/THIRD_PARTY.md`); never
   read or copy non-commercial / GPL / unknown-licence code you reimplement (clean-room from papers); never decompile
   other plug-ins or use their audio.

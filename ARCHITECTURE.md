@@ -24,7 +24,7 @@ on the user's Mac; there are no network calls.
 | `Source/ui/` | Pages, widgets, help, the preset browser; colours, fonts and sizes come only from `ui/Theme.h` |
 | `Resources/` | Fonts (SIL OFL), style catalog, drum kits, grooves |
 | `Tests/` | One console app (`VibeForgeTests`) with every unit test; fixtures include frozen saved-set states and golden renders |
-| `tools/` | Dev tools: sound-quality harness (`VibeForgeSQ`), importer, snapshotter, dataset streamer, VST3 / AU null test; `tools/ml` holds the Python training code (never shipped) |
+| `tools/` | Dev tools: sound-quality harness (`VibeForgeSQ`), importer, snapshotter, VST3 / AU null test. Model training and dataset tools are not part of the public repository |
 
 ## Rules the code follows
 
@@ -35,8 +35,8 @@ on the user's Mac; there are no network calls.
   IDs and order. The golden test (`VibeForgeTests Prismatic`) pins the table.
 - **Saved sets** are frozen: `Tests/fixtures/sets` holds states saved by earlier builds and their reference renders,
   pinned by a digest. A change that alters them is a deliberate, reviewed decision.
-- **Models** load only through `Source/ml/ModelHost`, on worker threads, from a pack. Training code lives in `tools/ml`
-  and never ships. Every model has a card (`tools/ml/cards/`) and a golden input checked by the tests.
+- **Models** load only through `Source/ml/ModelHost`, on worker threads, from a pack. Model training is not part of
+  the public repository and nothing of it ships; every model has a golden input checked by the tests.
 - **Every number the UI shows is real**: measured, or a parameter's value.
 - **Sound-quality claims** come with numbers from the SQ harness (`VibeForgeSQ`, compare with `docs/SQ_BASELINE.csv`).
 
