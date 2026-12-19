@@ -46,7 +46,6 @@ Also check that data shared between threads uses the documented hand-offs: FIFOs
 
 ### E. AI and models
 - Prompt parser coverage per genre and role, negation, intensity, typos; no artist names shown in the UI
-- Models load only through `Source/ml/ModelHost` on worker threads; each has a card and a golden input
 - Sample matcher: perceptually sensible distance, convergence, time budget
 
 ### F. Code quality and tests

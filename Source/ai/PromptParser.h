@@ -40,6 +40,9 @@ namespace prompt
     // are found as whole words in the text the vocabulary reads (protectNames, then Vocabulary::normalise), so in any
     // case and punctuation ("Deadmau5!", "dead-mau5", "a.v.b", "Mr. Fingers", "Above&Beyond", "Lo-Fi Girl",
     // "skrillex's", the vocabulary's plural), never across a separator segment() splits on (, ; + / | new line).
+    // ML-6: also with a name's words joined ("NinaKraviz", "Charlotte DeWitte"), a typed "&" inside a name with a number
+    // ("Lane & 8"), and one edit from a name of 6 letters or more ("Avicci"); "mk" before a roman numeral is gear
+    // (isGearVersion).
     // The first listed name in text, as listed ("" if none).
     juce::String findArtist (const juce::String& text);
     // What parse() reads: each listed name swapped for its style's token (artistToken), so the style still comes through
@@ -50,6 +53,10 @@ namespace prompt
     juce::String withoutArtists (const juce::String& text);
     // The single word markArtists puts in place of blocked name k: the vocabulary reads it as that name's style.
     juce::String artistToken (int k);
+    // ML-6: "mk" before a roman numeral from II to IX is a gear version ("Rhodes Mk II", "Mk-IV"), never the artist MK:
+    // markArtists leaves it as typed and the vocabulary does not read it as his style. A single letter or a digit after
+    // "MK" still names him ("MK I think", "MK x Dom Dolla", "MK 2 step"). Both words in lower case.
+    bool isGearVersion (const juce::String& word, const juce::String& next);
 }
 
 } // namespace vf

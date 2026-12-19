@@ -1,0 +1,63 @@
+# Linux build of the engine and its tests, without the plug-in, the GUI or the model code (VF_HEADLESS=ON,
+# VF_WITH_ML=OFF). Only JUCE is fetched; nothing else is installed (the build needs no desktop libraries).
+name: Linux headless
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headless:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler:
+          - { cc: gcc, cxx: g++ }
+          - { cc: clang, cxx: clang++ }
+    name: headless (${{ matrix.compiler.cc }})
+    timeout-minutes: 45
+    env:
+      CC: ${{ matrix.compiler.cc }}
+      CXX: ${{ matrix.compiler.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch JUCE 9.0.2
+        run: git clone --depth 1 --branch 9.0.2 https://github.com/juce-framework/JUCE external/JUCE
+
+      - name: Configure
+        run: cmake -S . -B build-headless -DCMAKE_BUILD_TYPE=Release -DVF_HEADLESS=ON -DVF_WITH_ML=OFF
+
+      - name: Build
+        run: cmake --build build-headless --parallel 4
+
+      - name: Unit tests
+        run: ./build-headless/VibeForgeTests_artefacts/Release/VibeForgeTests
+
+  # Like the outside machine: a plain Ubuntu with only compilers, CMake, git and Python (no pkg-config, curl, X11,
+  # freetype or ALSA development files), so a new system dependency fails here first.
+  bare:
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 45
+    steps:
+      - name: Compilers and CMake only
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends g++ make cmake git python3 ca-certificates
+
+      - uses: actions/checkout@v4
+
+      - name: Fetch JUCE 9.0.2
+        run: git clone --depth 1 --branch 9.0.2 https://github.com/juce-framework/JUCE external/JUCE
+
+      - name: Configure, build, test
+        run: |
+          cmake -S . -B build-headless -DCMAKE_BUILD_TYPE=Release -DVF_HEADLESS=ON -DVF_WITH_ML=OFF
+          cmake --build build-headless --parallel 4
+          ./build-headless/VibeForgeTests_artefacts/Release/VibeForgeTests

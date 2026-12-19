@@ -376,7 +376,7 @@ void SampleInfo::refresh()
     extract.setEnabled (hasSample && ! loading);
     extract.setVisible (! matching && ! extracting);
     // Extract notes: "Needs the AI pack" without it (PROGRAM 3.1); a drag button once the sample's notes are in.
-    const bool aiPack = ml::transcribe::basicPitchModel().isDirectory();
+    const bool aiPack = SampleService::notesAvailable();
     const bool haveNotes = hasSample && ! s.notes().empty();
     extractNotes.setButtonText (aiPack ? "Extract notes" : "Notes: needs the AI pack");
     extractNotes.setTooltip (aiPack ? "Hear the sample's notes (Basic Pitch, on this Mac) and make a MIDI clip of them to drag into Live."

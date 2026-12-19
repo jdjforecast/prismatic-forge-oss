@@ -11,23 +11,22 @@ has been checked for this use; code under a non-commercial, GPL / AGPL or unknow
 |---|---|---|
 | JUCE 9 (`external/JUCE`, fetched separately) | AGPLv3 or a commercial JUCE licence | MIT covers this project's own code only, not JUCE or binaries linked with it. Official binaries are built under a JUCE licence |
 | VST3 SDK (ships with JUCE) | MIT (Steinberg) | VST is a registered trademark of Steinberg Media Technologies GmbH |
-| Apple frameworks (Core ML, AudioToolbox, ...) | Apple SDK terms | system frameworks on macOS, not redistributed |
+| Apple frameworks (AudioToolbox, ...) | Apple SDK terms | system frameworks on macOS, not redistributed (none on Linux) |
 
 ## In the repository
 
 | Name | Where | Licence | Notes |
 |---|---|---|---|
 | Inter, JetBrains Mono, Space Grotesk | `Resources/fonts/` | SIL Open Font License 1.1 | licence texts beside the fonts (`OFL-*.txt`) |
-| Basic Pitch model (Spotify) | `Tests/fixtures/ml/basic_pitch*` | Apache-2.0, © 2022 Spotify AB | `basic_pitch-LICENSE.txt`, `basic_pitch-NOTICE.txt`; test fixture, also in the optional AI pack |
-| LAION-CLAP tokenizer files (`laion/clap-htsat-unfused`) | `Tests/fixtures/ml/clap/` | Apache-2.0 (LAION) | test fixture; `tools/ml/licences/Apache-2.0.txt` |
-| sound_to_patch, toy_cutoff, tiny_dense models | `Tests/fixtures/ml/` | ours (MIT) | trained only on this synth's own renders of its factory sounds (training is not part of the public repository) |
 
 ## Optional packs (separate downloads, never in the repository)
 
 | Pack | Contents | Licence |
 |---|---|---|
-| AI pack | Basic Pitch (Apache-2.0), LAION-CLAP HTSAT unfused (Apache-2.0), our own models | as listed |
 | Vocals pack | built by `tools/vocals/build_vocals_pack.py` from ACE Studio's "License Free" premade singers | ACE Studio Terms of Use §2.2 (the builder states the rules it follows) |
+
+This copy of the source has no model code (`Source/ml`) and no model files: it builds with `VF_WITH_ML=OFF`, and the
+features that would use the optional AI pack take their path without it.
 
 ## Development tools outside the public repository
 
@@ -38,8 +37,6 @@ a local Apache-2.0 Qwen 3.5 9B model; the plug-in never calls any of them.
 ## Papers (methods implemented from the paper, no code copied)
 
 - Cherep et al., "Creative Text-to-Audio Generation via Synthesizer Programming" (CTAG), ICML 2024
-- Bittner et al., "A Lightweight Instrument-Agnostic Model for Polyphonic Note Transcription" (Basic Pitch), ICASSP 2022
-- Wu et al., "Large-scale Contrastive Language-Audio Pretraining" (CLAP), ICASSP 2023
 - Barkan et al., "InverSynth: Deep Estimation of Synthesizer Parameter Configurations from Audio Signals", 2019
 - Sound matching with Audio Spectrogram Transformers, DAFx 2024
 - Engel et al., "DDSP: Differentiable Digital Signal Processing", ICLR 2020

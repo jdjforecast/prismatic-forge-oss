@@ -1,7 +1,9 @@
 // PF-047: LFO phase and smooth. The display draws what the engine plays.
 #include "TestHelpers.h"
 #include "dsp/Lfo.h"
+#if ! VF_HEADLESS
 #include "ui/Visualizers.h"
+#endif
 
 using namespace vf;
 
@@ -102,6 +104,7 @@ public:
             }
         }
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("the LFO display draws the engine's curve (phase and smooth in)");
         {
             for (auto [shape, phase, smooth] : std::initializer_list<std::tuple<LfoShape, float, float>> {
@@ -114,6 +117,7 @@ public:
                 expect (worst < 0.03f, "shape " + juce::String ((int) shape) + ": differs by " + juce::String (worst, 3));
             }
         }
+       #endif
     }
 };
 

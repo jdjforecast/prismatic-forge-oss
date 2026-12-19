@@ -1,6 +1,5 @@
 #include "PromptMatch.h"
 #include "StyleCatalog.h"
-#include "../ml/ClapJudge.h"
 #include "../render/Guards.h"
 #include "../render/OfflineRenderer.h"
 #include <cmath>
@@ -14,7 +13,6 @@ namespace
 {
     double nowMs() { return juce::Time::getMillisecondCounterHiRes(); }
 
-    constexpr float kSoftClipDb = -1.0f;                 // the output's soft clip starts at -0.92 dBFS
 
     // What CLAP should hear for each sound type, in its own (English, everyday) words.
     const char* soundWords (Role r)
@@ -58,80 +56,6 @@ namespace
         return v;
     }
 
-    bool samePatchButLevel (const Patch& a, const Patch& b)
-    {
-        for (size_t i = 0; i < a.v.size(); ++i)
-            if (i != (size_t) idx (P::PatchLevel) && std::memcmp (&a.v[i], &b.v[i], sizeof (float)) != 0)
-                return false;
-        return true;
-    }
-
-    // The candidates' renders (12 per prompt, ~36 ms each) run on the calling thread and on this pool's three low-priority
-    // threads, besides the AI pool's two (B3: on two threads alone the judge took the slowest prompt to ~1.14 s). Created
-    // on first use, deleted when the plug-in module unloads; its jobs watch the generation's cancel flag.
-    std::mutex renderPoolLock;
-
-    struct RenderPool : public juce::DeletedAtShutdown
-    {
-        juce::ThreadPool pool { juce::ThreadPoolOptions{}
-                                    .withThreadName ("Prismatic Forge CLAP")
-                                    .withNumberOfThreads (3)
-                                    .withDesiredThreadPriority (juce::Thread::Priority::low) };
-        ~RenderPool() override
-        {
-            std::lock_guard<std::mutex> l (renderPoolLock);
-            instance = nullptr;
-            closing = true;                               // a generation still running finishes on its own thread
-        }
-        static inline RenderPool* instance = nullptr;
-        static inline bool closing = false;
-    };
-
-    // Runs job (0 .. count-1) here and on up to three helpers; returns when all are done (a helper that starts late
-    // finds the work done and leaves, as in AiService::parallel). Once the module is unloading: here only.
-    void parallel (int count, const std::function<void (int)>& job)
-    {
-        juce::ThreadPool* pool = nullptr;
-        {
-            std::lock_guard<std::mutex> l (renderPoolLock);
-            if (RenderPool::instance == nullptr && ! RenderPool::closing)
-                RenderPool::instance = new RenderPool();
-            pool = RenderPool::instance != nullptr ? &RenderPool::instance->pool : nullptr;
-        }
-        struct State
-        {
-            std::atomic<int> next { 0 }, done { 0 };
-            int count = 0;
-            const std::function<void (int)>* job = nullptr;
-            juce::WaitableEvent finished;
-        };
-        auto state = std::make_shared<State>();
-        state->count = count;
-        state->job = &job;
-        auto work = [] (State& st)
-        {
-            for (int i = st.next++; i < st.count; i = st.next++)
-            {
-                (*st.job) (i);
-                if (++st.done == st.count)
-                    st.finished.signal();
-            }
-        };
-        for (int h = 0; pool != nullptr && h < std::min (3, count - 1); ++h)
-            pool->addJob ([state, work] { work (*state); });
-        work (*state);
-        if (count > 0)
-            state->finished.wait();
-    }
-
-    std::array<float, 512> normalised (std::array<float, 512> e)
-    {
-        double n = 0.0;
-        for (float x : e) n += (double) x * x;
-        const float k = n > 0.0 ? (float) (1.0 / std::sqrt (n)) : 0.0f;
-        for (auto& x : e) x *= k;
-        return e;
-    }
 }
 
 juce::String describe (const SoundIntent& in)
@@ -192,171 +116,19 @@ PromptText textFor (const SoundIntent& in, const juce::String& typed)
 }
 
 //==============================================================================
-struct Judge::Pending
-{
-    juce::String key;
-    std::shared_ptr<ml::clap::EmbeddingJob> described, typed;
-};
+// Built without the model code (VF_WITH_ML=0): no CLAP, so there is never a judge and the generator's sounds stay as it
+// makes them without one (the no-AI-pack path).
+struct Judge::Pending {};
 
-std::unique_ptr<Judge> Judge::make (const ParsedPrompt& parsed, const juce::String& text, float engineVersion,
-                                    const std::atomic<bool>* cancel)
+std::unique_ptr<Judge> Judge::make (const ParsedPrompt&, const juce::String&, float, const std::atomic<bool>*)
 {
-    if (parsed.tweak || parsed.sounds.empty() || ! ml::clap::available())
-        return nullptr;
-    std::unique_ptr<Judge> j (new Judge());
-    j->prompt = parsed;
-    j->typed = text;
-    j->engine = engineVersion;
-    j->cancel = cancel;
-    j->deadline = nowMs() + kBudgetMs;
-    if (! parsed.multi)
-    {
-        const auto t = textFor (parsed.sounds.front(), text);
-        j->pending = std::make_shared<Pending>();
-        j->pending->key = t.described + "\n" + t.typed;
-        j->pending->described = ml::clap::startText (t.described);
-        if (t.typed.isNotEmpty())
-            j->pending->typed = ml::clap::startText (t.typed);
-    }
-    return j;
+    return nullptr;
 }
 
-std::optional<std::array<float, 512>> Judge::textEmbedding (const SoundIntent& in)
-{
-    const auto t = textFor (in, prompt.multi ? in.segmentText : typed);
-    const auto key = t.described + "\n" + t.typed;
-    if (const auto it = texts.find (key); it != texts.end())
-        return it->second;
-    const double t0 = nowMs();
-    std::optional<ml::clap::Embedding> a, b;
-    if (pending != nullptr && pending->key == key)
-    {
-        a = pending->described->wait (cancel, remaining());
-        if (pending->typed != nullptr)
-            b = a ? pending->typed->wait (cancel, remaining()) : std::nullopt;
-        if (! a || (pending->typed != nullptr && ! b))
-            for (const auto& job : { pending->described, pending->typed })
-                if (job != nullptr && job->job != nullptr)
-                    job->job->cancel();
-    }
-    else if (! over())
-    {
-        a = ml::clap::embedText (t.described, nullptr, cancel, remaining());
-        if (a && t.typed.isNotEmpty())
-            b = ml::clap::embedText (t.typed, nullptr, cancel, remaining());
-    }
-    costs.text += nowMs() - t0;
-    if (! a || (t.typed.isNotEmpty() && ! b))
-    {
-        expired = true;                                  // no text: nothing can be scored
-        return std::nullopt;
-    }
-    auto e = *a;
-    if (b)
-        for (size_t i = 0; i < e.size(); ++i) e[i] += (*b)[i];
-    texts[key] = normalised (e);
-    return texts[key];
-}
-
-void Judge::embed (std::vector<GeneratedPatch*>& sounds, bool setFeatures)
-{
-    // Each sound's embedding is queued on ModelHost's worker as soon as its log-mel is ready, so CLAP runs while the
-    // next sounds render.
-    auto stopped = [this] { return over(); };
-    if (stopped() || sounds.empty())
-        return;
-    const double t0 = nowMs();
-    std::vector<std::shared_ptr<ml::clap::EmbeddingJob>> jobs (sounds.size());
-    std::vector<Patch> rendered (sounds.size());
-    std::vector<float> peaks (sounds.size(), 0.0f);
-    parallel ((int) sounds.size(), [&] (int i)
-    {
-        if (stopped()) return;
-        auto& g = *sounds[(size_t) i];
-        Patch p = g.patch;
-        p[P::EngineVersion] = engine;
-        auto spec = guards::testSpec (g.role);
-        spec.cancel = cancel;
-        auto audio = offline::render (p, spec);
-        if (setFeatures)
-            if (const auto m = guards::measure (audio, spec); m.finite)
-                g.features = { m.logOnset, std::log2 (std::max (20.0f, m.centroidHz)), m.flux, m.logDecay };
-        peaks[(size_t) i] = offline::peakDb (audio);
-        // Loudness-normalised (the target loudness), so the match does not move with Patch Level.
-        if (const float loud = offline::loudnessDb (audio, spec.sampleRate); loud > -70.0f)
-            audio.applyGain (juce::Decibels::decibelsToGain (juce::jlimit (-40.0f, 40.0f, offline::kTargetLoudness - loud)));
-        jobs[(size_t) i] = ml::clap::startMel (ml::clap::melOf (audio));
-        rendered[(size_t) i] = p;
-    });
-    costs.render += nowMs() - t0;
-    costs.rendered += (int) sounds.size();
-
-    const auto text = stopped() ? std::nullopt : textEmbedding (sounds.front()->intent);
-    const double t1 = nowMs();
-    std::vector<std::optional<ml::clap::Embedding>> audio;
-    for (const auto& job : jobs)
-    {
-        audio.push_back (job != nullptr && ! stopped() ? job->wait (cancel, remaining()) : std::nullopt);
-        if (job != nullptr && ! audio.back())
-            expired = true;
-    }
-    costs.embed += nowMs() - t1;                         // what was left once the renders were done
-    if (stopped())
-    {
-        // Out of time or cancelled: the queued predictions are dropped and nothing is scored (A-D stay today's).
-        for (const auto& job : jobs)
-            if (job != nullptr && job->job != nullptr) job->job->cancel();
-        return;
-    }
-    for (size_t i = 0; i < sounds.size(); ++i)
-    {
-        if (! audio[i])
-            continue;
-        scored.push_back ({ rendered[i], *audio[i], peaks[i] });
-        const auto t = prompt.multi ? textEmbedding (sounds[i]->intent) : text;
-        if (t)
-            sounds[i]->match = ml::clap::cosine (*audio[i], *t);
-    }
-}
-
-void Judge::score (std::vector<GeneratedPatch>& sounds)
-{
-    std::vector<GeneratedPatch*> all;
-    for (auto& g : sounds) all.push_back (&g);
-    embed (all, true);
-}
-
-void Judge::finish (std::vector<GeneratedPatch>& sounds)
-{
-    const double t0 = nowMs();
-    std::vector<GeneratedPatch*> again;
-    for (auto& g : sounds)
-    {
-        g.match = std::numeric_limits<float>::quiet_NaN();
-        Patch p = g.patch;
-        p[P::EngineVersion] = engine;
-        // Patch Level is a plain gain under the output's soft clip: an embedding is kept only when the judge's render
-        // stayed under it, and stays under it at the delivered level.
-        const auto it = std::find_if (scored.begin(), scored.end(), [&p] (const Scored& s)
-        {
-            return samePatchButLevel (s.patch, p) && s.peakDb < kSoftClipDb
-                   && s.peakDb + (p[P::PatchLevel] - s.patch[P::PatchLevel]) < kSoftClipDb;
-        });
-        const auto text = it != scored.end() ? textEmbedding (g.intent) : std::nullopt;
-        if (it != scored.end() && text)
-        {
-            g.match = ml::clap::cosine (it->audio, *text);
-            ++costs.reused;
-        }
-        else
-            again.push_back (&g);
-    }
-    if (! again.empty() && ! over())
-        embed (again, false);
-    if (over())                                          // all or nothing: a half-scored set shows no numbers
-        for (auto& g : sounds) g.match = std::numeric_limits<float>::quiet_NaN();
-    costs.finish += nowMs() - t0;
-}
+std::optional<std::array<float, 512>> Judge::textEmbedding (const SoundIntent&) { return std::nullopt; }
+void Judge::embed (std::vector<GeneratedPatch*>&, bool) { juce::ignoreUnused (engine); }   // set by make() only
+void Judge::score (std::vector<GeneratedPatch>&) {}
+void Judge::finish (std::vector<GeneratedPatch>&) {}
 
 Judge::Timing Judge::timing() const
 {

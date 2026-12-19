@@ -317,6 +317,178 @@ public:
             const auto multi = prompt::parse ("deadmau5 bass, funk tribu pluck, armin van buuren pads", false);
             expectEquals ((int) multi.sounds.size(), 3);
         }
+
+        // ML-6: ML-5's 7 listed names the parser missed (tools/ml/blocklist_stress/prompts.jsonl, as the model wrote them),
+        // and the same rules on names the set did not test: a typed word may join a name's words, and a typed "&" may sit
+        // between them.
+        beginTest ("listed names written joined, split differently or with an \"&\" are found (ML-5's misses, ML-6)");
+        {
+            struct Case { const char* text; const char* key; std::initializer_list<const char*> gone; };
+            const Case cases[] {
+                { "NinaKraviz - sharp acidic lead", "nina_kraviz", { "NinaKraviz" } },
+                { "Pluck string texture by BorisBrejcha", "boris_brejcha", { "BorisBrejcha" } },
+                { "Bouncy drum groove from AxlBeats, very energetic sound.", "axl_beats", { "AxlBeats" } },
+                { "Plucky plunk pluck arpeggio with sharp attack by Charlotte DeWitte", "charlotte_de_witte", { "Charlotte", "DeWitte" } },
+                { "Warm analog pads from the legendary Charlotte Dewitte style", "charlotte_de_witte", { "Charlotte", "Dewitte" } },
+                { "Basslines similar to Lane & 8", "lane_8", { "Lane" } },
+                { "Lead synth similar to Paul Van Dyk style, spelled Paul Vandyk", "paul_van_dyk", { "Paul", "Vandyk", "Dyk" } },
+                // not in the set: the same rules on other names
+                { "PurpleDiscoMachine funky bass", "purple_disco_machine", { "PurpleDiscoMachine" } },
+                { "BoardsOfCanada hazy pad", "boards_of_canada", { "BoardsOfCanada" } },
+                { "808 & Mafia style trap bells", "southside", { "Mafia" } } };
+            for (const auto& c : cases)
+            {
+                const int ref = catalog.findReference (c.key);
+                expect (ref >= 0, c.key);
+                if (ref < 0) continue;
+                const auto style = catalog.references()[(size_t) ref].display.toLowerCase();
+                const juce::String text (c.text);
+
+                expect (prompt::findArtist (text).isNotEmpty(), "not found in \"" + text + "\"");
+                const auto marked = prompt::markArtists (text), shown = prompt::withoutArtists (text);
+                expect (marked.contains (artists::kTokenPrefix), "\"" + text + "\" read as \"" + marked + "\"");
+                expect (shown.contains (style) && leak (shown).isEmpty(), "\"" + text + "\" shown as \"" + shown + "\"");
+                for (const auto* word : c.gone)
+                {
+                    expect (! marked.containsIgnoreCase (word), "\"" + text + "\" read as \"" + marked + "\"");
+                    expect (! shown.containsIgnoreCase (word), "\"" + text + "\" shown as \"" + shown + "\"");
+                }
+
+                // D1: the style comes through, the name does not.
+                const auto parsed = prompt::parse (text, false);
+                bool styled = false;
+                for (const auto& s : parsed.sounds)
+                {
+                    styled = styled || hasRef (s, ref);
+                    expect (leak (s.segmentText).isEmpty(), "\"" + text + "\": segment " + leak (s.segmentText));
+                    for (const auto* word : c.gone)
+                        expect (! s.segmentText.containsIgnoreCase (word), "\"" + text + "\": segment \"" + s.segmentText + "\"");
+                }
+                expect (styled, "\"" + text + "\" lost its style");
+            }
+
+            // Not names: a joined single letter makes another word ("move d" is not "moved"), and a typed "and" or "&" joins
+            // ordinary words ("sub and focus", "sub & focus": the "&" only sits inside a name with a number, "Lane & 8").
+            // (Spaced words never join into a one-word name: "drum code", "made on" in the ordinary prompts above.)
+            for (const auto* text : { "a lead that moved me", "big sub and focus on the low end", "high and contrast pad",
+                                      "big sub & focus on the low end", "high & contrast pad", "black & coffee groove" })
+            {
+                expect (prompt::markArtists (text) == juce::String (text), juce::String ("changed: \"") + text + "\" -> \"" + prompt::markArtists (text) + "\"");
+                expect (prompt::findArtist (text).isEmpty(), juce::String ("\"") + text + "\" names " + prompt::findArtist (text));
+            }
+        }
+
+        // ML-6 (Jaime 2026-11-05: "Keep all four"): mk, metro, fisher and justice stay blocked as whole words; only "mk"
+        // before a roman numeral from II to IX is a gear version ("Rhodes Mk II"), never the artist.
+        beginTest ("the short aliases stay; a gear version (\"Mk II\") is not MK (ML-6)");
+        {
+            const int mk = catalog.findReference ("mk");
+            expect (mk >= 0);
+            for (const auto* text : { "Warm electric piano like a Rhodes Mk II with heavy reverb", "Prophet Mk III brass lead",
+                                      "rhodes mk-iv keys", "a Mk.II string pad", "an old MK VII organ" })
+            {
+                expect (prompt::markArtists (text) == juce::String (text), juce::String ("changed: \"") + text + "\" -> \"" + prompt::markArtists (text) + "\"");
+                expect (prompt::withoutArtists (text) == juce::String (text), juce::String ("changed for display: \"") + text + "\"");
+                expect (prompt::findArtist (text).isEmpty(), juce::String ("\"") + text + "\" names " + prompt::findArtist (text));
+                // ... and the vocabulary does not read it as his style either (the parser, a VIBE description, an import).
+                for (const auto& s : prompt::parse (text, false).sounds)
+                    expect (! hasRef (s, mk), juce::String ("\"") + text + "\" has MK's style");
+                expect (! hasRef (Vocabulary::get().parse (text), mk), juce::String ("vocabulary: \"") + text + "\" has MK's style");
+            }
+            expect (prompt::parse ("rhodes mk-iv keys", false).sounds.front().topRole() == Role::Keys, "Mk-IV keys");
+            // Still the artist: the (a) set's own lines, and a digit or a single letter after MK ("MK 2 step" is the
+            // artist's 2-step; "I", "V" and "X" are also words: "MK x Dom Dolla").
+            const std::pair<const char*, const char*> named[] {
+                { "Make it sound like MK, the French producer.", "mk" }, { "mk-style: deep dubstep bass with gritty textures", "mk" },
+                { "un sonido tipo mk con bajos profundos y atmosferas oscuras", "mk" }, { "MK 2 step bass", "mk" },
+                { "MK x Dom Dolla style groove", "mk" }, { "MK I think, warm organ bass", "mk" },
+                { "a metro pad", "metro" }, { "Fisher-style tech house bass", "fisher" }, { "justice distorted lead", "justice" } };
+            for (const auto& [text, name] : named)
+            {
+                expectEquals (prompt::findArtist (text), juce::String (name), text);
+                expect (leak (prompt::withoutArtists (text)).isEmpty(), juce::String (text) + " shown as " + prompt::withoutArtists (text));
+                if (juce::String (name) == "mk")
+                    expect (hasRef (prompt::parse (text, false).sounds.front(), mk), juce::String (text) + " lost MK's style");
+            }
+        }
+
+        // ML-6: one edit (a letter added, dropped or changed) from a name of 6 letters or more, its first letter kept, reads
+        // as that name, as the vocabulary's typo tolerance already reads it ("skrilex" is Skrillex's style). The (a) set's
+        // own misspellings, as the model wrote them.
+        beginTest ("a one-edit typo of a name of 6 letters or more is found (ML-6)");
+        {
+            struct Case { const char* text; const char* key; const char* typed; };
+            const Case cases[] {
+                { "Ethereal plucks inspired by Avicci, with major chords.", "avicii", "Avicci" },
+                { "Cinematic textures from Alchmist", "alchemist", "Alchmist" },
+                { "Deep bass pluck by BorisBrejha", "boris_brejcha", "BorisBrejha" },
+                { "Warm bass by Ben Bohmr, please.", "ben_bohmer", "Bohmr" },
+                { "Create a dark trap beat similar to 808m3lo.", "808_melo", "808m3lo" },
+                // not in the set: the commonest misspelling of a name (no dictionary has it), and a surname one edit away
+                { "Marshmellow future bass lead", "marshmello", "Marshmellow" },
+                { "Charlotte DeWitt acid bass", "charlotte_de_witte", "DeWitt" } };
+            for (const auto& c : cases)
+            {
+                const int ref = catalog.findReference (c.key);
+                expect (ref >= 0, c.key);
+                if (ref < 0) continue;
+                const juce::String text (c.text);
+                const auto shown = prompt::withoutArtists (text);
+                expect (prompt::findArtist (text).isNotEmpty(), "not found in \"" + text + "\"");
+                expect (! shown.containsIgnoreCase (c.typed) && shown.contains (catalog.references()[(size_t) ref].display.toLowerCase()),
+                        "\"" + text + "\" shown as \"" + shown + "\"");
+                bool styled = false;
+                for (const auto& s : prompt::parse (text, false).sounds)
+                {
+                    styled = styled || hasRef (s, ref);
+                    expect (! s.segmentText.containsIgnoreCase (c.typed), "\"" + text + "\": segment \"" + s.segmentText + "\"");
+                }
+                expect (styled, "\"" + text + "\" lost its style");
+            }
+
+            // Not typos: a dictionary word one edit from a name (Resources/notypo.txt: bonito, laundry), an ordinary word
+            // that list lacks (kNotTypos: fishes, bizarra, perturbador, brecha ...), a name of 5 letters or fewer (tainy,
+            // aphex), another first letter (illenium), two edits (goldie, zomboy).
+            for (const auto* text : { "un pad bonito con reverb", "laundry machine noise texture", "swimming fishes ambience pad",
+                                      "una textura bizarra para un pad", "texturas bizarras con mucho reverb", "un pad bendito y brillante",
+                                      "bajo del portero", "metalheads riff lead", "goodie bag pluck", "un pad perturbador y oscuro",
+                                      "una brecha de silencio en el pad", "como indica el nombre, un pad oscuro", "un bajo tieso y seco",
+                                      "metalhead riff lead", "chords that fall to the subtonics", "drumcore beat with a rolling bass",
+                                      "a tiny pluck", "a lead at the apex of the drop", "a pad for the new millenium",
+                                      "a golden shimmer pad", "zombie horror drone" })
+            {
+                expect (prompt::markArtists (text) == juce::String (text), juce::String ("changed: \"") + text + "\" -> \"" + prompt::markArtists (text) + "\"");
+                expect (prompt::findArtist (text).isEmpty(), juce::String ("\"") + text + "\" names " + prompt::findArtist (text));
+            }
+
+            // kNotTypos holds only what it is for: words one edit from a listed name of 6 letters or more (or its words
+            // joined), its first letter kept, that Resources/notypo.txt lacks.
+            for (const auto* word : artists::kNotTypos)
+            {
+                const std::string w (word);
+                bool near = false;
+                for (const auto* n : artists::kBlocked)
+                {
+                    const auto spaced = Vocabulary::normalise (juce::String::fromUTF8 (n));
+                    for (const auto& name : { spaced.toStdString(), spaced.removeCharacters (" ").toStdString() })
+                        near = near || (name.size() >= 6 && name[0] == w[0] && Vocabulary::levenshtein (w, name, 1) == 1);
+                }
+                expect (near, juce::String ("kNotTypos: ") + word + " is not one edit from a listed name");
+                expect (! Vocabulary::isNotTypo (w), juce::String ("kNotTypos: ") + word + " is already in notypo.txt");
+            }
+
+            // No word the vocabulary knows (styles, sound types, genres: its typo targets) reads as a name it does not hold.
+            int terms = 0;
+            for (const auto& t : Vocabulary::get().fuzzyTermList())
+            {
+                const juce::String term (t);
+                if (term.startsWith (artists::kTokenPrefix)) continue;
+                ++terms;
+                expect (prompt::findArtist (term).isEmpty() || normalisedName (term).isNotEmpty(),
+                        "vocabulary term \"" + term + "\" reads as " + prompt::findArtist (term));
+            }
+            logMessage ("vocabulary terms checked: " + juce::String (terms));
+        }
     }
 };
 

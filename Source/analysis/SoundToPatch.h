@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../ml/ModelHost.h"
 #include "../params/Patch.h"
+#include <juce_audio_basics/juce_audio_basics.h>
 #include <optional>
 
 // C2 (MODELS §C2): our sound -> patch network. It reads 2 s of a sound (ml::soundToPatchFeatures) and predicts the
@@ -15,11 +15,9 @@ namespace vf::soundtopatch
 const std::vector<FilterType>& filters();
 int filterClass (int filterType);           // anything not in the list reads as LP24
 
-// The model of the installed AI pack (invalid without it).
+// The model of the installed AI pack (invalid without it, and always in a build without the model code: VF_WITH_ML=0).
 juce::File model (juce::String* error = nullptr);
 
-// Network outputs ("params", "table", "filter") -> a patch: the defaults, time-based effects off, the predicted values.
-Patch fromOutputs (const ml::Features& outputs);
 
 // The network's guess for a sound (first 2 s used); nullopt when the model is missing or fails.
 std::optional<Patch> guess (const juce::AudioBuffer<float>& audio, double sampleRate, const juce::File& modelDir);

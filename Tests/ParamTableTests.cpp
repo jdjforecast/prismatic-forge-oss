@@ -60,8 +60,10 @@ public:
             for (auto p : automatableInPlace())
                 expect (seen.count (idx (p)) == 0, "in place, not in the host order: " + spec (p).id);
 
+           #if ! VF_HEADLESS
             auto layout = createParameterLayout();
             juce::ignoreUnused (layout);
+           #endif
         }
 
         beginTest ("scopes");

@@ -8,7 +8,9 @@
 #include "analysis/SoundMatcher.h"
 #include "analysis/SampleIO.h"
 #include "analysis/SampleService.h"
+#if ! VF_HEADLESS
 #include "PluginProcessor.h"
+#endif
 #include "presets/LibraryImport.h"
 #include "presets/LocalFolders.h"
 #include "render/OfflineRenderer.h"
@@ -496,6 +498,7 @@ public:
             expect (sampleio::load (juce::File ("/nonexistent/file.wav"), error) == nullptr && error.isNotEmpty());
         }
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("sample state: the sample is embedded in the plugin state and restored");
         {
             juce::MemoryBlock state;
@@ -523,7 +526,9 @@ public:
             b.setStateInformation (empty.getData(), (int) empty.getSize());
             expect (b.getSample() == nullptr);
         }
+       #endif
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("sample state: open, save and open again 3 times keeps the sample bit-identical (FIX-01)");
         {
             // A saw at -1 dBFS: re-encoding the decoded floats took 1 LSB off every sample above 0.5 on each save.
@@ -584,6 +589,7 @@ public:
             const auto back = flac.fromBase64Encoding (text) ? sampleio::decodeFlac (flac, "my lead", {}) : nullptr;
             expect (back != nullptr && back->channels() == 1 && back->length() == 22050);
         }
+       #endif
 
         beginTest ("sample route: Direct bypasses the synth filter");
         {

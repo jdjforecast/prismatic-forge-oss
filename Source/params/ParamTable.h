@@ -1,6 +1,12 @@
 #pragma once
 
-#include <juce_audio_processors/juce_audio_processors.h>
+#if VF_HEADLESS
+ // OSS-04: the headless build has JUCE's parameter classes but not the parameter tree (juce_audio_processors needs the GUI).
+ #include <juce_audio_processors_headless/juce_audio_processors_headless.h>
+ #include <juce_data_structures/juce_data_structures.h>
+#else
+ #include <juce_audio_processors/juce_audio_processors.h>
+#endif
 #include <array>
 
 namespace vf
@@ -173,7 +179,9 @@ const std::vector<P>& hostOrder();
 // D7: parameters that are automatable where they already sit in the list (appended after the host order was full of
 // older ones; moving them into hostOrder() would renumber the rest). hostOrder() + these stay within Live's 64.
 const std::vector<P>& automatableInPlace();
+#if ! VF_HEADLESS
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+#endif
 
 // Shared choice lists (other modules depend on these orders).
 namespace choices

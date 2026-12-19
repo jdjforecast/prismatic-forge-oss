@@ -1,7 +1,9 @@
 // AL-05: groove and chords from audio. The acceptance uses 10 loops the maintainer picks (onset F >= 0.8, chords >= 70 %); these
 // synthetic loops have known answers: the drum engine's hits with set micro-timing, the synth playing a progression.
 #include "TestHelpers.h"
+#if ! VF_HEADLESS
 #include "PluginProcessor.h"
+#endif
 #include "analysis/LoopAnalysis.h"
 #include "dsp/drums/DrumEngine.h"
 #include "render/OfflineRenderer.h"
@@ -258,6 +260,7 @@ public:
             expect (! vibe::sequencerFromXml (*vibe::toXml (vibe::Sequencer {})).loopGroove.active());
         }
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("the processor applies a loop: drum lane, From loop groove, Swing, key, chord track, Vibe on, Jam off");
         {
             std::vector<Hit> hits;
@@ -302,6 +305,7 @@ public:
             failed.error = "no hits or chords found";
             expect (proc.applyLoop (failed) == failed.error && proc.getSequencer() == s);
         }
+       #endif
     }
 };
 

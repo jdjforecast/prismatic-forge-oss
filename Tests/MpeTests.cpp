@@ -3,7 +3,9 @@
 #include "TestHelpers.h"
 #include "midi/MidiLearn.h"
 #include "theory/VibeEngine.h"
+#if ! VF_HEADLESS
 #include "PluginProcessor.h"
+#endif
 
 using namespace vf;
 
@@ -227,6 +229,7 @@ public:
             expect (levelAt (bent, hzOf (50.0), 0.3, 0.5) > 10.0 * levelAt (bent, hzOf (48.0), 0.3, 0.5), "A follows the master bend (+2)");
         }
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("through the plug-in: two fingers on one pitch are two notes; lifting one leaves the other (review I1)");
         {
             auto procOwner = std::make_unique<VibeForgeProcessor>(); auto& proc = *procOwner;
@@ -258,6 +261,7 @@ public:
             expect (level < 1.0e-4f, "and stops when it lifts: " + juce::String (level, 6));
             proc.releaseResources();
         }
+       #endif
 
         beginTest ("Mono + MPE: the note it falls back to plays its own finger's bend (review I2)");
         {

@@ -32,7 +32,8 @@ namespace match
         // generator makes without a judge. A first prompt loads both models (~0.6-0.9 s on the M4).
         static constexpr double kBudgetMs = 4000.0;
 
-        // Null without the AI pack's CLAP. Starts the single-sound prompt's text embedding on ModelHost's worker at once.
+        // Null without the AI pack's CLAP (always in a build without the model code, VF_WITH_ML=0). Starts the
+        // single-sound prompt's text embedding on ModelHost's worker at once.
         // engineVersion: the set's engine (the sounds are rendered with it, as the guards do).
         static std::unique_ptr<Judge> make (const ParsedPrompt& prompt, const juce::String& text, float engineVersion,
                                             const std::atomic<bool>* cancel);

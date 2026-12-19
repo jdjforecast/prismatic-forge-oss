@@ -118,6 +118,20 @@ namespace vf::artists
         "zapateo", "tribal colombiano", "afrobeats", "nightcall", "blade runner", "cs80", "cs 80", "interstellar",
     };
 
+    // ML-6: ordinary words one edit from a listed name of 6 letters or more (or its words joined) that Resources/notypo.txt
+    // (generated from the system word list) lacks; the typo match leaves them as typed. Every such word the macOS English
+    // or Spanish spell checker accepted (all 78,270 one-edit letter strings, 2026-12-02), less names (DeWitt, Rainier,
+    // Burnaby, Whizkid: in a prompt more likely a misspelt artist) and strings it passes unchecked (roman-numeral letters,
+    // split compounds like "virtualiot");
+    // with inflections and words found by probes and review (fishes, goodie, drumcore). The vocabulary's own typo
+    // tolerance still reads them as the artist's style.
+    inline constexpr const char* kNotTypos[] {
+        "ballin", "bendito", "bento", "besito", "bizarra", "bizarras", "brecha", "buenito", "calibra", "calibren", "calibro",
+        "drumcore", "fishes", "fishier", "garrid", "garrir", "goodie", "indica", "indina", "indiza", "jadee", "justicie",
+        "metalhead", "metalheads", "perturbador", "portar", "porte", "portea", "portear", "portee", "porten", "porteo",
+        "portera", "portero", "portes", "subtonics", "testo", "tiento", "tieso", "tiesta", "tuesto",
+    };
+
     inline constexpr int kNumBlocked = (int) std::size (kBlocked);
 
     // prompt::artistToken (k) is this followed by k: one word the parser and the vocabulary pass around, never shown.

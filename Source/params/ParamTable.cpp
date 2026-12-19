@@ -606,6 +606,7 @@ const std::vector<P>& hostOrder()
     return order;
 }
 
+#if ! VF_HEADLESS
 juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 {
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
@@ -652,5 +653,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     return layout;
 }
+#endif
 
 } // namespace vf

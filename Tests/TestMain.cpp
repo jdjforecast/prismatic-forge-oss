@@ -11,9 +11,11 @@ int main (int argc, char** argv)
     vf::packs::setFolders ({ none.getChildFile ("Packs"), none.getChildFile ("Expansions"),
                              none.getChildFile ("styles.user.json"), none.getChildFile (".pack-hashes.json") });
 
-    // EXP-02's tool modes (--make-sets, --render-set, --diff-set): Tests/SetFixtures.h.
+   #if ! VF_HEADLESS
+    // EXP-02's tool modes (--make-sets, --render-set, --diff-set): Tests/SetFixtures.h. They need the processor.
     if (const int code = vftest::sets::runTool (argc, argv); code >= 0)
         return code;
+   #endif
 
     juce::UnitTestRunner runner;
     runner.setAssertOnFailure (false);

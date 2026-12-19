@@ -46,7 +46,7 @@ struct Result
     juce::String summary;         // "2 bars at 120 BPM · 24 hits, swing 58 % · Am F C G (A minor)"
 };
 
-// A note heard in the loop (B2: Basic Pitch through ml::transcribe), seconds from the loop's start.
+// A note heard in the loop (B2: Basic Pitch, AI pack), seconds from the loop's start.
 struct HeardNote { double start = 0.0, end = 0.0; int pitch = 60; float amplitude = 0.0f; };
 
 // hostBpm: the tempo to read the loop at when its length fits whole bars there (else one that does, nearest to it).

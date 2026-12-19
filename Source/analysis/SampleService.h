@@ -4,7 +4,6 @@
 #include "SampleIO.h"
 #include "SoundMatcher.h"
 #include "../ai/PatchGenerator.h"
-#include "../ml/NoteTranscriber.h"
 #include <juce_events/juce_events.h>
 
 namespace vf
@@ -25,6 +24,8 @@ public:
 
     enum class State { Idle, Loading, Matching, Extracting, Transcribing };
 
+    using Note = loops::HeardNote;              // the same fields; never filled in a build without the model code
+
     explicit SampleService (Host host);
     ~SampleService() override;
 
@@ -37,7 +38,9 @@ public:
     void extractLoop (double hostBpm);
     // B2: the sample's notes (Basic Pitch, AI pack). False, and nothing runs, without the AI pack.
     bool extractNotes();
-    const std::vector<ml::transcribe::Note>& notes() const noexcept { return heard; }
+    // Whether extractNotes can run: the AI pack's Basic Pitch model is installed (never with VF_WITH_ML=0).
+    static bool notesAvailable();
+    const std::vector<Note>& notes() const noexcept { return heard; }
     juce::String notesSummary() const noexcept { return notesText; }
     int notesCount() const noexcept { return notesExtracted; }        // extractions delivered so far
     // A MIDI clip of the notes at `bpm` in Music/VibeForge/Clips; an invalid File when there are none.
@@ -72,7 +75,7 @@ private:
     float matchPercent = -1.0f;
     juce::String loopText;
     int loopsExtracted = 0;
-    std::vector<ml::transcribe::Note> heard;
+    std::vector<Note> heard;
     juce::String notesText;
     int notesExtracted = 0;
 

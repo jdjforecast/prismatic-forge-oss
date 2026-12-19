@@ -274,8 +274,9 @@ namespace
         return s;
     }
 
-    // A word of that text: [from, to) in the typed text; glued: nothing but punctuation since the word before ("a.v.b").
-    struct Word { juce::String text; int from = 0, to = 0; bool glued = false; };
+    // A word of that text: [from, to) in the typed text; glued: nothing but punctuation since the word before ("a.v.b");
+    // ampersand: the "and" a typed "&" reads as.
+    struct Word { juce::String text; int from = 0, to = 0; bool glued = false, ampersand = false; };
 
     std::vector<Word> wordsOf (const std::vector<juce::juce_wchar>& chars, bool protect = true)
     {
@@ -306,6 +307,8 @@ namespace
             if (ch.c == kBreak)
                 out.push_back ({ juce::String::charToString (kBreak), ch.from, ch.to, false });
         }
+        for (auto& w : out)
+            w.ampersand = w.text == "and" && w.to == w.from + 1 && chars[(size_t) w.from] == '&';
         return out;
     }
 
@@ -318,12 +321,35 @@ namespace
 
     // The blocked names as the vocabulary reads them, joined (protectNames) and not, longest first ("armin van buuren"
     // wins over "armin"). Left out: a form that is also a kept word ("&me" read as "and me"), and letters joined by "and"
-    // ("a&b" read as "a and b", as in "osc A and B"; "A&B" is still found, joined).
-    struct Listed { std::vector<juce::String> words; int index = 0; };
+    // ("a&b" read as "a and b", as in "osc A and B"; "A&B" is still found, joined). number: a word of it is a number.
+    struct Listed { std::vector<juce::String> words; int index = 0; bool number = false; };
 
     bool lettersAndConnectors (const std::vector<juce::String>& words)
     {
         return std::all_of (words.begin(), words.end(), [] (const juce::String& w) { return w.length() <= 1 || w == "and" || w == "y"; });
+    }
+
+    // ML-6: a name's words as they may also be typed, neighbours joined into one word ("NinaKraviz", "Charlotte DeWitte",
+    // "Paul Vandyk"): every way of joining, less the name as listed. A word of one letter or digit is never joined: it
+    // makes other words ("move d" is "moved").
+    std::vector<std::vector<juce::String>> joinedForms (const std::vector<juce::String>& words)
+    {
+        std::vector<std::vector<juce::String>> out;
+        const int gaps = (int) words.size() - 1;
+        for (int joins = 1; gaps > 0 && joins < (1 << gaps); ++joins)        // bit g set: words g and g + 1 are one word
+        {
+            std::vector<juce::String> form { words[0] };
+            bool ok = true;
+            for (int g = 0; g < gaps && ok; ++g)
+            {
+                const auto& next = words[(size_t) g + 1];
+                if ((joins & (1 << g)) == 0) { form.push_back (next); continue; }
+                ok = form.back().length() > 1 && next.length() > 1;
+                form.back() += next;
+            }
+            if (ok) out.push_back (std::move (form));
+        }
+        return out;
     }
 
     const std::vector<Listed>& listed()
@@ -335,15 +361,23 @@ namespace
                 for (const bool protect : { false, true })
                     kept.push_back (textOf (wordsOf (charsOf (juce::String::fromUTF8 (name)), protect)));
             std::vector<Listed> l;
+            auto add = [&] (std::vector<juce::String> words, int k)
+            {
+                const bool known = std::any_of (l.begin(), l.end(), [&] (const Listed& o) { return o.words == words; });
+                if (! words.empty() && ! known && std::find (kept.begin(), kept.end(), words) == kept.end()
+                    && ! (words.size() > 1 && lettersAndConnectors (words)))
+                {
+                    const bool number = std::any_of (words.begin(), words.end(), [] (const juce::String& w) { return w.containsOnly ("0123456789"); });
+                    l.push_back ({ std::move (words), k, number });
+                }
+            };
             for (int k = 0; k < artists::kNumBlocked; ++k)
                 for (const bool protect : { false, true })
-                {
-                    Listed e { textOf (wordsOf (charsOf (juce::String::fromUTF8 (artists::kBlocked[k])), protect)), k };
-                    const bool known = std::any_of (l.begin(), l.end(), [&] (const Listed& o) { return o.words == e.words; });
-                    if (! e.words.empty() && ! known && std::find (kept.begin(), kept.end(), e.words) == kept.end()
-                        && ! (e.words.size() > 1 && lettersAndConnectors (e.words)))
-                        l.push_back (std::move (e));
-                }
+                    add (textOf (wordsOf (charsOf (juce::String::fromUTF8 (artists::kBlocked[k])), protect)), k);
+            for (int k = 0; k < artists::kNumBlocked; ++k)                     // after every listed form: those win
+                for (const bool protect : { false, true })
+                    for (auto& form : joinedForms (textOf (wordsOf (charsOf (juce::String::fromUTF8 (artists::kBlocked[k])), protect))))
+                        add (std::move (form), k);
             std::stable_sort (l.begin(), l.end(), [] (const Listed& a, const Listed& b) { return a.words.size() > b.words.size(); });
             return l;
         }();
@@ -358,10 +392,56 @@ namespace
         return -1;
     }
 
+    // ML-6: the blocked name a word is a typo of: one edit (a letter added, dropped or changed) from a one-word form of 6
+    // letters or more (joined forms too), the first letter kept, and not an ordinary word that close to a term
+    // (Vocabulary::isNotTypo: "bonito", "laundry"; artists::kNotTypos: "fishes", "brecha"). Narrower than the
+    // vocabulary's own typo tolerance (Vocabulary::fuzzyLookup also reads 5-letter names, and 2 edits from 12 letters).
+    // -1 if none.
+    int typoOf (const juce::String& word)
+    {
+        static const auto targets = []
+        {
+            std::vector<std::pair<std::string, int>> t;
+            for (const auto& e : listed())
+                if (e.words.size() == 1 && e.words[0].length() >= 6)
+                    t.push_back ({ e.words[0].toStdString(), e.index });
+            return t;
+        }();
+        if (word.length() < 5 || word.startsWith (artists::kTokenPrefix))
+            return -1;
+        const auto w = word.toStdString();
+        if (Vocabulary::isNotTypo (w)
+            || std::any_of (std::begin (artists::kNotTypos), std::end (artists::kNotTypos), [&] (const char* t) { return w == t; }))
+            return -1;
+        for (const auto& [form, index] : targets)
+            if (form[0] == w[0] && Vocabulary::levenshtein (w, form, 1) == 1)
+                return index;
+        return -1;
+    }
+
     // "and" and "y" inside a name are the same word ("Wisin & Yandel" is "wisin y yandel").
     bool sameWord (const juce::String& typed, const juce::String& listedWord, bool inside)
     {
         return typed == listedWord || (inside && (typed == "and" || typed == "y") && (listedWord == "and" || listedWord == "y"));
+    }
+
+    // How many typed words from words[i] listed form e spans (0: it is not there). A typed "&" may also sit between the
+    // words of a name with a number ("Lane & 8", "808 & Mafia", ML-6); between ordinary words it joins two things ("sub &
+    // focus", "black & coffee"), and so does a typed "and".
+    int spanOf (const std::vector<Word>& words, int i, const Listed& e)
+    {
+        const int n = (int) words.size(), m = (int) e.words.size();
+        int j = i;
+        for (int k = 0; k < m; ++k, ++j)
+        {
+            const bool inside = k > 0 && k < m - 1;
+            if (k > 0 && e.number && j < n && words[(size_t) j].ampersand
+                && ! sameWord (words[(size_t) j].text, e.words[(size_t) k], inside))
+                ++j;
+            if (j >= n || ! sameWord (words[(size_t) j].text, e.words[(size_t) k], inside))
+                return 0;
+        }
+        return j - i;
     }
 
     struct Found { int first = 0, count = 0, index = -1; };       // words [first, first + count) are blocked name index
@@ -374,13 +454,7 @@ namespace
         {
             Found f { i, 0, -1 };
             for (const auto& e : listed())
-            {
-                const int m = (int) e.words.size();
-                bool same = i + m <= n;
-                for (int k = 0; k < m && same; ++k)
-                    same = sameWord (words[(size_t) (i + k)].text, e.words[(size_t) k], k > 0 && k < m - 1);
-                if (same) { f.count = m; f.index = e.index; break; }
-            }
+                if (const int span = spanOf (words, i, e); span > 0) { f.count = span; f.index = e.index; break; }
             // A one-word name split by punctuation only ("a.v.b", "dead-mau5"); the vocabulary's own joins of spaced
             // words read the first word first, so spaced words are not joined here ("made on" is not "madeon").
             for (int m = std::min (3, n - i); m >= 2 && f.index < 0; --m)
@@ -398,6 +472,13 @@ namespace
             // The vocabulary's plural ("skrillexs").
             if (const auto& w = words[(size_t) i].text; f.index < 0 && w.length() > 3 && w.endsWithChar ('s'))
                 if (const int index = singleWordName (w.dropLastCharacters (1)); index >= 0) { f.count = 1; f.index = index; }
+            // A typo of a long name ("Avicci", "BorisBrejha").
+            if (f.index < 0)
+                if (const int index = typoOf (words[(size_t) i].text); index >= 0) { f.count = 1; f.index = index; }
+            // "Mk II" is a gear version, not the artist (isGearVersion).
+            if (f.index >= 0 && i + f.count < n
+                && isGearVersion (juce::String::fromUTF8 (artists::kBlocked[f.index]), words[(size_t) (i + f.count)].text))
+                f.index = -1;
 
             if (f.index >= 0) { out.push_back (f); i += f.count; }
             else ++i;
@@ -460,6 +541,16 @@ namespace
 juce::String artistToken (int k)
 {
     return artists::kTokenPrefix + juce::String (k);
+}
+
+bool isGearVersion (const juce::String& word, const juce::String& next)
+{
+    if (word != "mk")
+        return false;
+    for (const char* numeral : { "ii", "iii", "iv", "vi", "vii", "viii", "ix" })
+        if (next == numeral)
+            return true;
+    return false;
 }
 
 juce::String findArtist (const juce::String& text)

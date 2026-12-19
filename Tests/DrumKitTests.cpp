@@ -1,6 +1,8 @@
 // PF-042: built-in drum kits (SPEC 11.2): kit files, their validation, Auto per drum style, the kit in the saved set.
 #include "TestHelpers.h"
+#if ! VF_HEADLESS
 #include "PluginProcessor.h"
+#endif
 #include "dsp/drums/DrumEngine.h"
 #include "dsp/drums/Kits.h"
 #include "theory/Pattern.h"
@@ -136,6 +138,7 @@ public:
             expectEquals ((int) vibe::makeDrumStyle (3, s.drums).kit, findKit ("uk_garage"));
         }
 
+       #if ! VF_HEADLESS   // needs the processor (not in the headless build)
         beginTest ("the processor hands the lane's kit to the drum engine: its own, or Auto's for the style");
         {
             auto procOwner = std::make_unique<VibeForgeProcessor>(); auto& proc = *procOwner;
@@ -148,6 +151,7 @@ public:
             proc.setSequencer (s);
             expectEquals (proc.currentDrumKit(), findKit ("dembow"));
         }
+       #endif
     }
 };
 

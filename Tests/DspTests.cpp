@@ -4,7 +4,9 @@
 #include "dsp/Filter.h"
 #include "dsp/Envelope.h"
 #include "dsp/Wavetables.h"
+#if ! VF_HEADLESS
 #include "ui/Visualizers.h"
+#endif
 
 using namespace vf;
 using namespace vftest;
@@ -289,6 +291,7 @@ public:
             expect (std::abs (gainDb (FilterType::LP12, 1000.0, 0.0f, 3, 0.5f)) < 0.5, "BP at the cutoff");
             expect (gainDb (FilterType::LP12, 100.0, 0.0f, 3, 0.5f) < -10.0 && gainDb (FilterType::LP12, 10000.0, 0.0f, 3, 0.5f) < -10.0, "a wide (Q 0.5) band-pass at zero resonance");
             expect (gainDb (FilterType::LP12, 100.0, 0.0f, 3, 1.0f) < -30.0 && std::abs (gainDb (FilterType::LP12, 10000.0, 0.0f, 3, 1.0f)) < 0.5);
+           #if ! VF_HEADLESS   // the display is UI code
             // The FILTER display draws what plays (engine 3, morph): within 1 dB of the measured level.
             for (auto [type, res, morph] : std::initializer_list<std::tuple<FilterType, float, float>> {
                      { FilterType::LP12, 0.6f, 0.0f }, { FilterType::LP12, 0.3f, 0.3f }, { FilterType::LP12, 0.3f, 0.8f },
@@ -300,6 +303,7 @@ public:
                     expect (std::abs (shown - heard) < 1.0, "type " + juce::String ((int) type) + " res " + juce::String (res) + " morph "
                             + juce::String (morph) + " at " + juce::String (hz) + " Hz: shown " + juce::String (shown, 2) + ", heard " + juce::String (heard, 2));
                 }
+           #endif
             // Other types ignore the morph.
             expectWithinAbsoluteError (gainDb (FilterType::LP24, 100.0, 0.3f, 3, 0.8f), gainDb (FilterType::LP24, 100.0, 0.3f, 3, 0.0f), 1.0e-6);
             // Bass at resonance 0.9 re resonance 0: kept on engine 3 (Ladder, LP12, LP24); engine 2's Ladder drops ~6 dB.

@@ -21,6 +21,9 @@ public:
 
     static juce::String normalise (const juce::String& text);   // lowercase, accents folded, punctuation removed
     static int levenshtein (const std::string& a, const std::string& b, int maxDistance);
+    // A dictionary word one edit from a term (Resources/notypo.txt): never read as a typo of one. Needs no Vocabulary, so
+    // the artist blocklist can ask while the vocabulary is being built (ML-6).
+    static bool isNotTypo (const std::string& normalisedWord);
 
     int numEntries() const { return (int) entries.size(); }
     // Terms that can be matched with typos (names, genres, roles, multi-word terms).
@@ -69,7 +72,6 @@ private:
     std::vector<std::string> singleWords;                       // for fuzzy matching
     std::vector<std::pair<std::string, int>> fuzzyTerms;        // term, word count (names only)
     std::unordered_set<std::string> spanishTerms;               // Spanish-only words
-    std::unordered_set<std::string> notTypos;                   // dictionary words near a term: never fuzzy
     int maxPhraseWords = 1;
 };
 

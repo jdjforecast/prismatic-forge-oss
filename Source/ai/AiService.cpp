@@ -1,6 +1,4 @@
 #include "AiService.h"
-#include "../ml/ModelHost.h"
-#include "../ml/ClapJudge.h"
 #include "StyleCatalog.h"
 #include "../presets/PresetManager.h"
 #include "../render/Guards.h"
@@ -116,7 +114,6 @@ AiService::AiService (Host h) : host (std::move (h))
 {
     // The model host first, then the pool: JUCE deletes them in reverse, so at shutdown the pool's jobs (which may be
     // inside ModelHost::predictNow) finish before the model host goes (review 2026-10-14 I2).
-    ml::ModelHost::shared();
     pool();   // created on the message thread
 }
 
@@ -243,12 +240,6 @@ AiService::Result AiService::run (const Request& req, const std::atomic<bool>* c
 
 void AiService::warmUpJudge()
 {
-    static std::atomic<double> last { -1.0e9 };
-    const double now = juce::Time::getMillisecondCounterHiRes();
-    if (now - last.load() < 10000.0)
-        return;
-    last = now;
-    pool().addJob ([] { if (ml::clap::available()) ml::clap::warmUp(); });
 }
 
 //==============================================================================

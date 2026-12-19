@@ -147,17 +147,6 @@ void SampleService::extractLoop (double hostBpm)
     {
         // B2: with the AI pack, the chords come from the notes (93 % of the bars on the reference loops, 60 % from chroma).
         std::vector<loops::HeardNote> notes;
-        if (const auto model = ml::transcribe::basicPitchModel(); model.isDirectory())
-        {
-            std::vector<float> mono ((size_t) sample->length(), 0.0f);
-            for (int ch = 0; ch < sample->channels(); ++ch)
-                for (int i = 0; i < sample->length(); ++i)
-                    mono[(size_t) i] += sample->buffer.getSample (ch, i) / (float) sample->channels();
-            const auto heardNotes = ml::transcribe::transcribe (mono.data(), (int) mono.size(), sample->sampleRate, model,
-                                                                ml::transcribe::Options::forChords(), &cancelFlag);
-            for (const auto& n : heardNotes.notes)
-                notes.push_back ({ n.start, n.end, n.pitch, n.amplitude });
-        }
         auto found = loops::analyse (*sample, hostBpm, &cancelFlag, notes.empty() ? nullptr : &notes);
         // A superseded job (new sample / match) is dropped; a stopped one only goes idle.
         const bool superseded = threadShouldExit(), stopped = cancelFlag.load();
@@ -184,47 +173,14 @@ void SampleService::extractLoop (double hostBpm)
     }, State::Extracting);
 }
 
+bool SampleService::notesAvailable()
+{
+    return false;
+}
+
 bool SampleService::extractNotes()
 {
-    if (current == nullptr)
-        return false;
-    const auto model = ml::transcribe::basicPitchModel();
-    if (! model.isDirectory())
-        return false;
-    auto sample = current;
-    juce::WeakReference<SampleService> weak (this);
-    startJob ([weak, sample, model, this]
-    {
-        std::vector<float> mono ((size_t) sample->length(), 0.0f);
-        for (int ch = 0; ch < sample->channels(); ++ch)
-            for (int i = 0; i < sample->length(); ++i)
-                mono[(size_t) i] += sample->buffer.getSample (ch, i) / (float) sample->channels();
-        auto result = ml::transcribe::transcribe (mono.data(), (int) mono.size(), sample->sampleRate, model, {}, &cancelFlag);
-        const bool superseded = threadShouldExit(), stopped = cancelFlag.load();
-        juce::MessageManager::callAsync ([weak, sample, r = std::move (result), superseded, stopped]
-        {
-            auto* self = weak.get();
-            if (self == nullptr || superseded)
-                return;
-            self->currentState = State::Idle;
-            if (! stopped && self->current == sample)
-            {
-                if (r.ok && ! r.notes.empty())
-                {
-                    self->heard = r.notes;
-                    int lo = 127, hi = 0;
-                    for (const auto& n : r.notes) { lo = std::min (lo, n.pitch); hi = std::max (hi, n.pitch); }
-                    self->notesText = juce::String ((int) r.notes.size()) + " notes, " + juce::MidiMessage::getMidiNoteName (lo, true, true, 3)
-                                    + " to " + juce::MidiMessage::getMidiNoteName (hi, true, true, 3);
-                    ++self->notesExtracted;
-                }
-                else
-                    self->errorText = r.ok ? juce::String ("No notes heard") : "No notes: " + r.error;
-            }
-            self->sendChangeMessage();
-        });
-    }, State::Transcribing);
-    return true;
+    return false;                                   // no model code: the no-AI-pack path
 }
 
 juce::File SampleService::writeNotesMidi (double bpm) const

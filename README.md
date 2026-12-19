@@ -28,6 +28,26 @@ Use VST3 Plug-In Custom Folder* (or the system folder) → *Rescan*, then drag *
 
 Run the tests: `cmake --build build --target VibeForgeTests && ./build/VibeForgeTests_artefacts/Release/VibeForgeTests`
 
+## Linux / headless build (engine and tests only)
+
+The engine, its unit tests and the sound-quality harness also build without the plug-in, the editor or any desktop
+library (no X11, GTK, WebKit, freetype or ALSA headers), with gcc or clang on Linux or macOS. `VF_HEADLESS=ON` uses
+only JUCE's non-GUI modules and configures JUCE without its juceaide helper; `VF_WITH_ML=OFF` (the default outside
+macOS) leaves out the Core ML model code. Nothing is downloaded at build time once JUCE 9.0.2 is in `external/JUCE`
+(on an offline machine, copy a JUCE 9.0.2 checkout there).
+
+```bash
+git clone --depth 1 --branch 9.0.2 https://github.com/juce-framework/JUCE external/JUCE
+cmake -S . -B build-headless -DCMAKE_BUILD_TYPE=Release -DVF_HEADLESS=ON -DVF_WITH_ML=OFF
+cmake --build build-headless --parallel 4
+./build-headless/VibeForgeTests_artefacts/Release/VibeForgeTests
+```
+
+Tests that need the plug-in processor, the editor or MIDI hardware are left out of this build (the list is in
+`CMakeLists.txt`). Warnings are errors only when `VF_WARNINGS_AS_ERRORS=ON` (the default on macOS).
+`.github/workflows/linux-headless.yml` runs this build on Ubuntu with gcc and clang, and in a bare Ubuntu container
+with only a compiler, CMake, git and Python.
+
 ## Quick tour
 
 | Where | What you do |
@@ -44,7 +64,9 @@ Run the tests: `cmake --build build --target VibeForgeTests && ./build/VibeForge
 ## AI, privacy and your data
 
 - The AI (vocabulary, styles, artists, generator, sample matching, chords, Jam) runs
-  entirely on your Mac, offline. Optional AI models come as a separate pack.
+  entirely on your Mac, offline, without machine-learning models. This copy of the source has no model code
+  (`Source/ml` is left out and the build's `VF_WITH_ML` switch is off): the features that use the optional AI models
+  (note transcription, CLAP scoring, the sound-to-patch network) take their path without them.
 - There is no online path: no network calls, no API keys.
 - Sample matching and library import analyse audio locally. Imported presets are Prismatic Forge synth
   patches — no audio from another library (or its previews) is copied into them. They're for

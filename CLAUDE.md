@@ -7,6 +7,9 @@ Read `ARCHITECTURE.md` first (layout and the rules below, explained). Third-part
 - Build: `cmake --build build-dev` (configure once: `cmake -S . -B build-dev -G Ninja -DCMAKE_BUILD_TYPE=Release`;
   JUCE 9 in `external/JUCE`, see `README.md`)
 - Unit tests: `./build-dev/VibeForgeTests_artefacts/Release/VibeForgeTests` (exit 0 = pass)
+- Headless (Linux, no GUI): `cmake -S . -B build-headless -DCMAKE_BUILD_TYPE=Release -DVF_HEADLESS=ON -DVF_WITH_ML=OFF`,
+  `cmake --build build-headless`, then `./build-headless/VibeForgeTests_artefacts/Release/VibeForgeTests`. Engine code
+  must keep building there: no Objective-C or Apple-only headers outside `#if VF_WITH_ML` and the plug-in / UI sources
 - Param golden test: `./build-dev/VibeForgeTests_artefacts/Release/VibeForgeTests Prismatic`; after appending params only:
   `VF_UPDATE_GOLDEN=1 ./build-dev/VibeForgeTests_artefacts/Release/VibeForgeTests Prismatic`
 - pluginval: `tools/pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process <installed .vst3 / .component>`
@@ -32,8 +35,8 @@ Read `ARCHITECTURE.md` first (layout and the rules below, explained). Third-part
 - Buffers, voices and oversamplers are allocated in `prepareToPlay`.
 
 ## Never
-- Run Core ML or any model on the audio thread. Models load only through `Source/ml/ModelHost`, on worker threads,
-  from a pack. Model training and dataset generation are not part of this repository.
+- Add model inference code. This copy has no `Source/ml` and builds with `VF_WITH_ML=OFF`; model training and dataset
+  generation are not part of it either.
 - Call a language model from `Source/`.
 - Use a model, dataset or sample source whose licence doesn't allow this use (list it in `docs/THIRD_PARTY.md`); never
   read or copy non-commercial / GPL / unknown-licence code you reimplement (clean-room from papers); never decompile

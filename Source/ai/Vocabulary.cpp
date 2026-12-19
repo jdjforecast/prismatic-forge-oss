@@ -404,16 +404,25 @@ void Vocabulary::index()
                      "saturado", "saturada", "pegado", "pegada", "polvoriento", "polvorienta", "polvorientas", "atmosfera", "latino", "acido", "acida",
                      "grave", "graves", "cuerpo", "filtrado", "filtrada", "sostenido", "bemol", "menor", "mayor" })
         spanishTerms.insert (t);
+}
 
+bool Vocabulary::isNotTypo (const std::string& normalisedWord)
+{
     // Dictionary words that sit one edit away from a term (generated from the system word list).
-    int size = 0;
-    if (const auto* data = VibeForgeData::getNamedResource ("notypo_txt", size))
+    static const std::unordered_set<std::string> words = []
     {
-        const juce::String text (juce::CharPointer_UTF8 (data), (size_t) size);
-        for (const auto& line : juce::StringArray::fromLines (text))
-            if (line.isNotEmpty())
-                notTypos.insert (line.trim().toStdString());
-    }
+        std::unordered_set<std::string> w;
+        int size = 0;
+        if (const auto* data = VibeForgeData::getNamedResource ("notypo_txt", size))
+        {
+            const juce::String text (juce::CharPointer_UTF8 (data), (size_t) size);
+            for (const auto& line : juce::StringArray::fromLines (text))
+                if (line.isNotEmpty())
+                    w.insert (line.trim().toStdString());
+        }
+        return w;
+    }();
+    return words.count (normalisedWord) > 0;
 }
 
 std::vector<std::string> Vocabulary::fuzzyTermList() const
@@ -619,6 +628,13 @@ SoundIntent Vocabulary::parse (const juce::String& text, bool hasCurrentSound) c
         if (contains (kIntensityUp, w))   { intensity = 1.45f; intensityAge = 0; ++i; continue; }
         if (contains (kIntensityDown, w)) { intensity = 0.55f; intensityAge = 0; ++i; continue; }
         if (contains (kNegation, w))      { negateAge = 0; ++i; continue; }
+        // ML-6: "mk" before a roman numeral is a gear version ("Rhodes Mk II"), not the artist (prompt::isGearVersion).
+        if (w == "mk" && i + 1 < words.size() && prompt::isGearVersion ("mk", juce::String (words[i + 1])))
+        {
+            ++intensityAge; ++negateAge; ++tooAge;
+            ++i;
+            continue;
+        }
 
         // Longest phrase match first.
         bool matched = false;
@@ -655,7 +671,7 @@ SoundIntent Vocabulary::parse (const juce::String& text, bool hasCurrentSound) c
             if (auto it = lookup.find (joined); it != lookup.end()) hit = &it->second;
             bool allDictionary = true;
             for (int k = 0; k < n; ++k)
-                allDictionary = allDictionary && notTypos.count (words[i + (size_t) k]) > 0;
+                allDictionary = allDictionary && isNotTypo (words[i + (size_t) k]);
             if (hit == nullptr && ! contains (kStopwords, words[i]) && ! allDictionary)
                 hit = fuzzyLookup (spaced, n);
             if (hit != nullptr)
@@ -673,7 +689,7 @@ SoundIntent Vocabulary::parse (const juce::String& text, bool hasCurrentSound) c
         if (w.size() > 3 && w.back() == 's')
             if (auto it = lookup.find (w.substr (0, w.size() - 1)); it != lookup.end())
                 hit = &it->second;
-        if (hit == nullptr && ! contains (kStopwords, w) && notTypos.count (w) == 0)
+        if (hit == nullptr && ! contains (kStopwords, w) && ! isNotTypo (w))
             hit = fuzzyLookup (w, 1);
         if (hit != nullptr)
             for (int idx : *hit)
