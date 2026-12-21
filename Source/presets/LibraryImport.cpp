@@ -4,6 +4,7 @@
 #include "../analysis/SoundMatcher.h"
 #include "../ai/StyleCatalog.h"
 #include "../render/OfflineRenderer.h"
+#include <cstdio>
 #include <set>
 
 namespace vf::libraryimport

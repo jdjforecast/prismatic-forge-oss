@@ -49,7 +49,7 @@ if(VF_HEADLESS)
     include(external/JUCE/extras/Build/CMake/JUCEModuleSupport.cmake)
     set(vf_juce_modules "")
     foreach(module IN ITEMS juce_core juce_events juce_data_structures juce_audio_basics juce_audio_formats
-                            juce_audio_processors_headless juce_dsp)
+                            juce_audio_processors_headless juce_dsp juce_cryptography)
         list(APPEND vf_juce_modules "${CMAKE_CURRENT_SOURCE_DIR}/external/JUCE/modules/${module}")
     endforeach()
     juce_add_modules(ALIAS_NAMESPACE juce ${vf_juce_modules})
@@ -137,6 +137,9 @@ else()
         juce::juce_audio_utils
         juce::juce_audio_formats
         juce::juce_dsp)
+endif()
+if(VF_HEADLESS OR NOT APPLE)
+    target_link_libraries(VibeForgeShared INTERFACE juce::juce_cryptography)   # the packs' SHA-256 (macOS: CommonCrypto)
 endif()
 if(VF_WITH_ML)
     target_link_libraries(VibeForgeShared INTERFACE "-framework CoreFoundation" "-framework CoreML")

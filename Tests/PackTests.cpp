@@ -87,6 +87,33 @@ public:
         {
             expectEquals (packs::sha256 ("abc", 3), juce::String ("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
             expectEquals (packs::sha256 ("", 0), juce::String ("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"));
+
+            // Known digests (Python's hashlib) around the 56 / 64-byte padding steps, from memory and from a file.
+            juce::TemporaryFile temp { "sha256" };
+            const auto file = temp.getFile();
+            const auto check = [&] (const juce::MemoryBlock& data, const char* digest)
+            {
+                expect (file.deleteFile() && file.create().wasOk());   // (replaceWithData leaves no file for empty data)
+                expect (data.isEmpty() || file.appendData (data.getData(), data.getSize()));
+                expectEquals (packs::sha256 (data.getData(), data.getSize()), juce::String (digest));
+                expectEquals (packs::sha256 (file), juce::String (digest));
+            };
+            const auto letters = [] (size_t n) { juce::MemoryBlock m (n); m.fillWith ('a'); return m; };
+            check ({}, "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+            check (letters (55), "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318");
+            check (letters (56), "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a");
+            check (letters (63), "7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34");
+            check (letters (64), "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb");
+            check (letters (65), "635361c48bb9eab14198e76ea8ab7f1a41685d6ad62aa9146d301d4f17eb0ae0");
+            check (letters (1000000), "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0");
+            juce::MemoryBlock big ((size_t) (2 << 20) + 13);   // files are read in 1 MB pieces
+            for (size_t i = 0; i < big.getSize(); ++i)
+                big[i] = (char) (unsigned char) (i % 251);
+            check (big, "d4b84f165a592acd5d38c4d143104d24f5e5928dd81b13b38c64a53a6c0c01f9");
+            const std::atomic<bool> cancel { true };
+            expect (packs::sha256 (file, &cancel).isEmpty(), "cancelled: no digest");
+            expect (file.deleteFile() && packs::sha256 (file).isEmpty(), "no file: no digest");
+
             expect (packs::compareVersions ("1.2", "1.10") < 0, "1.2 < 1.10");
             expect (packs::compareVersions ("0.2.0", "0.2") == 0);
             expect (packs::compareVersions ("1.0.1", "1.0") > 0);

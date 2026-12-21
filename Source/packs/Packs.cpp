@@ -1,8 +1,16 @@
 #include "Packs.h"
 #include "../ai/AiService.h"
-#include <CommonCrypto/CommonDigest.h>
 #include <VibeForgeData.h>
+#ifndef VF_JUCE_SHA256
+ #define VF_JUCE_SHA256 (! JUCE_MAC)   // macOS: CommonCrypto; elsewhere juce_cryptography (the same digest)
+#endif
+#if VF_JUCE_SHA256
+ #include <juce_cryptography/juce_cryptography.h>
+#else
+ #include <CommonCrypto/CommonDigest.h>
+#endif
 #include <atomic>
+#include <cstring>
 #include <map>
 #include <mutex>
 #include <set>
@@ -65,6 +73,66 @@ namespace
         return false;
     }
 
+   #if VF_JUCE_SHA256
+    // What juce::SHA256 reads. It takes any read shorter than its 64-byte block as the end and can't handle a read error,
+    // so this always fills the block, reads the file in kHashChunk pieces, and reports an error or a cancel in `stopped`.
+    class HashInput final : public juce::InputStream
+    {
+    public:
+        HashInput (juce::InputStream& s, const std::function<bool()>& c) : source (s), cancelled (c), buffer (kHashChunk) {}
+
+        bool stopped = false;
+
+        int read (void* dest, int maxBytes) override
+        {
+            int done = 0;
+            while (done < maxBytes)
+            {
+                if (at == filled && ! refill())
+                    break;
+                const int n = std::min (maxBytes - done, filled - at);
+                std::memcpy (static_cast<char*> (dest) + done, buffer.data() + at, (size_t) n);
+                at += n;
+                done += n;
+            }
+            return done;
+        }
+
+        juce::int64 getTotalLength() override      { return -1; }
+        juce::int64 getPosition() override         { return -1; }
+        bool setPosition (juce::int64) override    { return false; }
+        bool isExhausted() override                { return ended && at == filled; }
+
+    private:
+        bool refill()
+        {
+            if (ended)
+                return false;
+            at = filled = 0;
+            const int n = cancelled && cancelled() ? -1 : source.read (buffer.data(), (int) buffer.size());
+            stopped = n < 0;
+            ended = n <= 0;
+            filled = std::max (0, n);
+            return ! ended;
+        }
+
+        juce::InputStream& source;
+        const std::function<bool()>& cancelled;
+        std::vector<char> buffer;
+        int at = 0, filled = 0;
+        bool ended = false;
+    };
+
+    juce::String hashFile (const juce::File& file, const std::function<bool()>& cancelled)
+    {
+        juce::FileInputStream in (file);
+        if (! in.openedOk())
+            return {};
+        HashInput input (in, cancelled);
+        const juce::SHA256 hash (input);
+        return input.stopped ? juce::String() : hash.toHexString();
+    }
+   #else
     juce::String hex (const unsigned char* digest)
     {
         return juce::String::toHexString (digest, CC_SHA256_DIGEST_LENGTH, 0).toLowerCase();
@@ -93,6 +161,7 @@ namespace
         CC_SHA256_Final (digest, &ctx);
         return hex (digest);
     }
+   #endif
 
     bool isSha256 (const juce::String& s)
     {
@@ -826,6 +895,9 @@ juce::String sha256 (const juce::File& file, const std::atomic<bool>* cancel)
 
 juce::String sha256 (const void* data, size_t size)
 {
+   #if VF_JUCE_SHA256
+    return juce::SHA256 (data, size).toHexString();
+   #else
     CC_SHA256_CTX ctx;
     CC_SHA256_Init (&ctx);
     const auto* bytes = static_cast<const unsigned char*> (data);
@@ -838,6 +910,7 @@ juce::String sha256 (const void* data, size_t size)
     unsigned char digest[CC_SHA256_DIGEST_LENGTH];
     CC_SHA256_Final (digest, &ctx);
     return hex (digest);
+   #endif
 }
 
 juce::String summary (const Snapshot& s)

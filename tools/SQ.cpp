@@ -54,10 +54,12 @@
 #include <juce_dsp/juce_dsp.h>
 #include <juce_events/juce_events.h>
 #include <complex>
+#include <cstdio>
 #include <cstring>
 #include <limits>
 #include <map>
 #include <random>
+#include <tuple>
 
 namespace
 {
