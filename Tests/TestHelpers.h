@@ -9,6 +9,18 @@
 #include "dsp/fx/FxChain.h"
 #include "params/Macros.h"
 
+// The C++ standard fixes what std::mt19937 returns, but not how std::normal_distribution and
+// std::uniform_int_distribution use it. libstdc++ (Linux) and libc++ (macOS) differ, so one seed makes a slightly
+// different sound on each. The limits that were measured on macOS and are too tight for the Linux sounds have a Linux
+// value next to them. Define this as 1 to test with libstdc++'s draws on another system.
+#ifndef VF_LINUX_RANDOM
+ #if JUCE_LINUX
+  #define VF_LINUX_RANDOM 1
+ #else
+  #define VF_LINUX_RANDOM 0
+ #endif
+#endif
+
 namespace vftest
 {
 
